@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Home</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div id="languageSelectorContainer"></div>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html" data-translate="common.login">Login</a>
+                        <a href="register.html" data-translate="common.register">Register</a>
+                        <a href="#" onclick="logout()" data-translate="common.logout">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item active" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span data-translate="common.home">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span data-translate="common.courses">Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span data-translate="common.lessons">Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span data-translate="navigation.my_learning">My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item active" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+<span>Assessments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span data-translate="common.settings">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span data-translate="navigation.blog">Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <h1 class="page-title" data-translate="pages.home.title">Welcome to SkillSpark</h1>
+            <p class="page-subtitle" data-translate="pages.home.subtitle">Transform your learning journey with our comprehensive courses</p>
+        </div>
+
+        <!-- Quick Stats -->
+        <div class="content-section">
+            <h2 class="section-title" data-translate="dashboard.your_learning_dashboard">Your Learning Dashboard</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-book-open" style="color: #667eea; margin-right: 10px;"></i>
+                        <span data-translate="dashboard.courses_enrolled">Courses Enrolled</span>
+                    </div>
+                    <div class="card-description">
+                        <span id="coursesEnrolledCount" style="font-size: 32px; font-weight: bold; color: #667eea;">0</span>
+                        <span style="color: #28a745; margin-left: 10px;">+2 <span data-translate="dashboard.this_month">this month</span></span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-trophy" style="color: #ffc107; margin-right: 10px;"></i>
+                        <span data-translate="dashboard.courses_completed">Courses Completed</span>
+                    </div>
+                    <div class="card-description">
+                        <span style="font-size: 32px; font-weight: bold; color: #ffc107;">3</span>
+                        <span style="color: #28a745; margin-left: 10px;">100% <span data-translate="dashboard.completion_rate">completion rate</span></span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-fire" style="color: #17a2b8; margin-right: 10px;"></i>
+                        <span data-translate="dashboard.active_courses">Active Courses</span>
+                    </div>
+                    <div class="card-description">
+                        <span id="activeCoursesCount" style="font-size: 32px; font-weight: bold; color: #17a2b8;">0</span>
+                        <span style="color: #28a745; margin-left: 10px;" data-translate="dashboard.currently_learning">Currently learning</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Continue Learning -->
+        <div class="content-section">
+            <h2 class="section-title" data-translate="dashboard.continue_learning">Continue Learning</h2>
+            <div class="cards-grid" id="continueLearningGrid">
+                <div class="card">
+                    <div class="card-title" data-translate="courses.advanced_javascript_concepts">Advanced JavaScript Concepts</div>
+                    <div class="card-description" data-translate="courses.advanced_javascript_desc">
+                        Master asynchronous programming, closures, and advanced ES6+ features.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%;"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>75% <span data-translate="common.complete">Complete</span></span>
+                        <a href="lessons.html?course=${enrollment.course_id}" class="btn" data-translate="common.continue">Continue</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" data-translate="courses.react_development_fundamentals">React Development Fundamentals</div>
+                    <div class="card-description" data-translate="courses.react_development_desc">
+                        Build modern web applications with React hooks, components, and state management.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%;"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>45% <span data-translate="common.complete">Complete</span></span>
+                        <a href="lessons.html" class="btn" data-translate="common.continue">Continue</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title" data-translate="courses.css_grid_flexbox_mastery">CSS Grid and Flexbox Mastery</div>
+                    <div class="card-description" data-translate="courses.css_grid_flexbox_desc">
+                        Create responsive layouts with modern CSS layout techniques.
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%;"></div>
+                    </div>
+                    <div class="card-meta">
+                        <span>90% <span data-translate="common.complete">Complete</span></span>
+                        <a href="lessons.html" class="btn" data-translate="common.continue">Continue</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Courses -->
+        <div class="content-section">
+            <h2 class="section-title" data-translate="dashboard.featured_courses">Featured Courses</h2>
+            <div class="cards-grid" id="featuredCoursesGrid">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fab fa-python" style="color: #3776ab; margin-right: 10px;"></i>
+                        <span data-translate="courses.python_for_data_science">Python for Data Science</span>
+                    </div>
+                    <div class="card-description" data-translate="courses.python_for_data_science_desc">
+                        Learn Python programming with a focus on data analysis, visualization, and machine learning fundamentals.
+                    </div>
+                    <div class="card-meta">
+                        <span><i class="fas fa-star"></i> 4.8 (1,234 <span data-translate="common.reviews">reviews</span>)</span>
+                        <a href="courses.html" class="btn" data-translate="common.enroll_now">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fab fa-node-js" style="color: #68a063; margin-right: 10px;"></i>
+                        <span data-translate="courses.full_stack_web_development">Full-Stack Web Development</span>
+                    </div>
+                    <div class="card-description" data-translate="courses.full_stack_web_development_desc">
+                        Master both frontend and backend development with Node.js, Express, and modern JavaScript frameworks.
+                    </div>
+                    <div class="card-meta">
+                        <span><i class="fas fa-star"></i> 4.9 (987 <span data-translate="common.reviews">reviews</span>)</span>
+                        <a href="courses.html" class="btn" data-translate="common.enroll_now">Enroll Now</a>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-mobile-alt" style="color: #007bff; margin-right: 10px;"></i>
+                        <span data-translate="courses.mobile_app_development">Mobile App Development</span>
+                    </div>
+                    <div class="card-description" data-translate="courses.mobile_app_development_desc">
+                        Build cross-platform mobile apps using React Native and learn mobile-first design principles.
+                    </div>
+                    <div class="card-meta">
+                        <span><i class="fas fa-star"></i> 4.7 (756 <span data-translate="common.reviews">reviews</span>)</span>
+                        <a href="courses.html" class="btn" data-translate="common.enroll_now">Enroll Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="content-section">
+            <h2 class="section-title" data-translate="dashboard.recent_activity">Recent Activity</h2>
+            <div class="activity-feed">
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                    </div>
+                    <div class="activity-content">
+                        <strong data-translate="activity.completed_lesson">Completed lesson:</strong> <span data-translate="lessons.javascript_promises_async_await">"JavaScript Promises and Async/Await"</span>
+                        <small data-translate="activity.two_hours_ago">2 hours ago</small>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-star" style="color: #ffc107;"></i>
+                    </div>
+                    <div class="activity-content">
+                        <strong data-translate="activity.earned_certificate">Earned certificate:</strong> <span data-translate="certificates.html_css_fundamentals">"HTML & CSS Fundamentals"</span>
+                        <small data-translate="activity.one_day_ago">1 day ago</small>
+                    </div>
+                </div>
+                
+                <div class="activity-item">
+                    <div class="activity-icon">
+                        <i class="fas fa-users" style="color: #17a2b8;"></i>
+                    </div>
+                    <div class="activity-content">
+                        <strong data-translate="activity.joined_discussion">Joined discussion:</strong> <span data-translate="discussions.react_components_best_practices">"Best Practices for React Components"</span>
+                        <small data-translate="activity.three_days_ago">3 days ago</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p data-translate="footer.skillspark_description">Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footer.quick_links">Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html" data-translate="footer.browse_courses">Browse Courses</a></li>
+                    <li><a href="blog.html" data-translate="footer.learning_blog">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()" data-translate="footer.help_center">Help Center</a></li>
+                    <li><a href="settings.html" data-translate="footer.account_settings">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footer.learning">Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html" data-translate="footer.my_progress">My Progress</a></li>
+                    <li><a href="assignments.html" data-translate="footer.assignments">Assignments</a></li>
+                    <li><a href="lessons.html" data-translate="footer.latest_lessons">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')" data-translate="footer.free_courses">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4 data-translate="footer.support">Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')" data-translate="footer.contact_us">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')" data-translate="footer.faq">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')" data-translate="footer.community">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')" data-translate="footer.feedback">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p data-translate="footer.copyright">&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')" data-translate="footer.privacy_policy">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')" data-translate="footer.terms_of_service">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')" data-translate="footer.cookie_policy">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+<script src="js/translation-service.js"></script>
+<script src="js/translation-init.js"></script>
+<script src="script.js"></script>
+<script>
+    // Check authentication status on home page load
+    document.addEventListener('DOMContentLoaded', function() {
+        updateUserInterface();
+    });
+
+    function updateUserInterface() {
+        const userDropdown = document.getElementById('userDropdown');
+        if (isAuthenticated()) {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const username = userData.username || userData.email || 'User';
+            if (userDropdown) {
+                userDropdown.innerHTML = `
+                    <a href="my-learning.html">My Learning</a>
+                    <a href="settings.html">Settings</a>
+                    <a href="#" onclick="logout()">Logout</a>
+                `;
+            }
+            const userBtn = document.getElementById('userBtn');
+            if (userBtn) {
+                userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+            }
+        } else {
+            if (userDropdown) {
+                userDropdown.innerHTML = `
+                    <a href="login.html">Login</a>
+                    <a href="register.html">Register</a>
+                `;
+            }
+        }
+    }
+
+    // Enhanced logout function
+    async function logout() {
+        if (confirm('Are you sure you want to logout?')) {
+            try {
+                await API.auth.logout();
+            } catch (error) {
+                console.error('Logout error:', error);
+            }
+            localStorage.clear();
+            updateUserInterface();
+            showAlert('Logged out successfully!', 'success');
+            setTimeout(() => {
+                window.location.href = 'index.html';
+            }, 1500);
+        }
+    }
+    window.logout = logout;
+
+    // Dashboard stats
+    document.addEventListener('DOMContentLoaded', async function() {
+        if (window.API && API.users && API.users.getProfile) {
+            try {
+                const profile = await API.users.getProfile();
+                if (profile) {
+                    document.getElementById('coursesEnrolledCount').textContent = profile.courses_enrolled_count || 0;
+                    document.querySelector('#coursesEnrolledCount + span').textContent = `+${profile.courses_enrolled_this_month || 0} this month`;
+                    const completedCount = Array.isArray(profile.enrollments)
+                        ? profile.enrollments.filter(e => e.completed).length
+                        : 0;
+                    document.querySelector('.card-title i.fa-trophy').parentElement.nextElementSibling
+                        .querySelector('span').textContent = completedCount;
+                    document.querySelector('.card-title i.fa-trophy').parentElement.nextElementSibling
+                        .querySelector('span + span').textContent = `${profile.completion_rate || 0}% completion rate`;
+                    document.getElementById('activeCoursesCount').textContent = profile.active_courses_count || 0;
+                }
+            } catch (err) {
+                console.error('Failed to fetch user profile:', err);
+            }
+        }
+    });
+
+    // Continue Learning cards
+    document.addEventListener('DOMContentLoaded', async function() {
+        if (window.API && API.users && API.users.getProfile) {
+            try {
+                const profile = await API.users.getProfile();
+                if (profile && Array.isArray(profile.enrollments)) {
+                    const uncompleted = profile.enrollments.filter(e => !e.completed);
+                    const continueGrid = document.getElementById('continueLearningGrid');
+                    if (continueGrid) {
+                        continueGrid.innerHTML = '';
+                        // Render, then recalc progress from lessons
+                        for (const enrollment of uncompleted) {
+                            const courseName = enrollment.course.name;
+                            let progress = enrollment.progress_percentage || 0;
+                            const card = document.createElement('div');
+                            card.className = 'card';
+                            card.innerHTML = `
+                                <div class="card-title">${courseName}</div>
+                                <div class="card-description">
+                                    Continue your learning journey in ${courseName}.
+                                </div>
+                                <div class="progress-bar">
+                                    <div class="progress-fill"></div>
+                                </div>
+                                <div class="card-meta">
+                                    <span class="pct-text"></span>
+                                    <a href="lessons.html?course=${enrollment.course_id}" class="btn">Continue</a>
+                                </div>
+                            `;
+                            continueGrid.appendChild(card);
+                            try {
+                                const pct = await computeCourseProgressFromLessons(enrollment.course_id || enrollment.course.id);
+                                progress = pct;
+                            } catch {}
+                            const fill = card.querySelector('.progress-fill');
+                            const pctText = card.querySelector('.pct-text');
+                            if (fill) fill.style.width = `${progress}%`;
+                            if (pctText) pctText.textContent = `${Math.round(progress)}% Complete`;
+                        }
+                    }
+                }
+            } catch (err) {
+                console.error('Failed to fetch user profile:', err);
+            }
+        }
+    });
+
+    // Featured Courses: show "Enrolled" and disable button if enrolled
+    document.addEventListener('DOMContentLoaded', async function() {
+        try {
+            const response = await fetch('http://127.0.0.1:8000/api/courses/latest/');
+            const latestCourses = await response.json();
+
+            // Get enrolled course IDs
+            let enrolledCourseIds = [];
+            if (isAuthenticated() && window.API && API.users && API.users.getProfile) {
+                try {
+                    const profile = await API.users.getProfile();
+                    if (profile && Array.isArray(profile.enrollments)) {
+                        enrolledCourseIds = profile.enrollments.map(e => e.course_id);
+                    }
+                } catch (err) {
+                    // Not logged in or error fetching profile
+                }
+            }
+
+            const featuredGrid = document.getElementById('featuredCoursesGrid');
+            if (featuredGrid) {
+                featuredGrid.innerHTML = '';
+                latestCourses.forEach(course => {
+                    const isEnrolled = enrolledCourseIds.includes(course.id);
+                    const card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <div class="card-title">
+                            <span class="badge badge-new">New</span>
+                            ${course.name}
+                        </div>
+                        <div class="card-description">
+                            ${course.description}
+                        </div>
+                        <div class="card-meta">
+                            <span><i class="fas fa-star"></i> ${course.rating || 'N/A'} (${course.review_count || 0} reviews)</span>
+                            <button class="btn enroll-btn" data-course-id="${course.id}" ${isEnrolled ? 'disabled' : ''}>
+    ${isEnrolled ? 'Enrolled' : 'Enroll Now'}
+</button>
+                        </div>
+                    `;
+                    featuredGrid.appendChild(card);
+                });
+
+                // Enroll button handler
+                featuredGrid.querySelectorAll('.enroll-btn').forEach(btn => {
+                    if (btn.disabled) return; // Skip already enrolled
+                    btn.addEventListener('click', async function(e) {
+                        e.preventDefault();
+                        const courseId = btn.getAttribute('data-course-id');
+                        const token = getAuthToken();
+                        const headers = {
+                            'Content-Type': 'application/json',
+                            ...(token && { 'Authorization': `Token ${token}` })
+                        };
+                        try {
+                            const enrollResponse = await fetch(`http://127.0.0.1:8000/api/courses/${courseId}/enroll/`, {
+                                method: 'POST',
+                                headers: headers
+                            });
+                            if (enrollResponse.status === 401) {
+                                showAlert('You must be logged in to enroll.', 'error');
+                                setTimeout(() => {
+                                    window.location.href = 'login.html';
+                                }, 1500);
+                                return;
+                            }
+                            const enrollResult = await enrollResponse.json();
+                            if (enrollResponse.ok) {
+                                showAlert('Enrolled successfully!', 'success');
+                                btn.textContent = 'Enrolled';
+                                btn.disabled = true;
+                                setTimeout(() => {
+                                    window.location.href = 'courses.html';
+                                }, 1000);
+                            } else {
+                                showAlert(enrollResult.status || 'Failed to enroll.', 'error');
+                            }
+                        } catch (err) {
+                            showAlert('Failed to enroll. Try again.', 'error');
+                        }
+                    });
+                });
+            }
+        } catch (err) {
+            console.error('Failed to fetch latest courses:', err);
+        }
+    });
+
+    function showAlert(message, type) {
+        alert(message); // Replace with custom UI if needed
+    }
+
+// Helpers to compute course progress from lessons
+function getLessonProgressMap(){
+    try { return JSON.parse(localStorage.getItem('lessonProgress') || '{}'); } catch { return {}; }
+}
+async function fetchLessonsByCourse(courseId){
+    try{
+        const token = getAuthToken();
+        const headers = { 'Content-Type': 'application/json', ...(token && { 'Authorization': `Token ${token}` }) };
+        const resp = await fetch(`http://127.0.0.1:8000/api/lessons/?course=${courseId}`, { headers });
+        return resp.ok ? await resp.json() : [];
+    }catch{ return []; }
+}
+async function computeCourseProgressFromLessons(courseId){
+    const lessons = await fetchLessonsByCourse(courseId);
+    if (!lessons || lessons.length === 0) return 0;
+    const lp = getLessonProgressMap();
+    const completed = lessons.filter(l => lp[String(l.id ?? l.lesson_id ?? l.pk)]?.completed).length;
+    return Math.round((completed / lessons.length) * 100);
+}
+
+document.addEventListener('DOMContentLoaded', async function() {
+    if (isAuthenticated() && window.API && API.activities && API.activities.getAll) {
+        try {
+            const activities = await API.activities.getAll();
+            const activityFeed = document.querySelector('.activity-feed');
+            if (activityFeed) {
+                activityFeed.innerHTML = '';
+                activities.forEach(activity => {
+                    const item = document.createElement('div');
+                    item.className = 'activity-item';
+                    item.innerHTML = `
+                        <div class="activity-icon">
+                            <!-- Choose icon based on activity_type -->
+                            <i class="fas fa-check-circle" style="color: #28a745;"></i>
+                        </div>
+                        <div class="activity-content">
+                            <strong>${activity.description}</strong>
+                            <small>${new Date(activity.timestamp).toLocaleString()}</small>
+                        </div>
+                    `;
+                    activityFeed.appendChild(item);
+                });
+            }
+        } catch (err) {
+            console.error('Failed to fetch activities:', err);
+        }
+    }
+});
+</script>
+</body>
+</html>

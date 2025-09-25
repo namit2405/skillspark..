@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Download Test - SkillSpark</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <div style="padding: 20px;">
+        <h1>Download System Test</h1>
+        
+        <div style="margin: 20px 0;">
+            <h3>Test Download Service</h3>
+            <button class="btn-download" onclick="testDownloadService()">
+                <i class="fas fa-download"></i> Test Download Service
+            </button>
+            <button class="btn-download" onclick="testStorage()">
+                <i class="fas fa-database"></i> Test Storage
+            </button>
+        </div>
+        
+        <div style="margin: 20px 0;">
+            <h3>Mock Download Tests</h3>
+            <button class="btn-download" onclick="testLessonDownload()">
+                <i class="fas fa-play-circle"></i> Test Lesson Download
+            </button>
+            <button class="btn-download" onclick="testCourseDownload()">
+                <i class="fas fa-book"></i> Test Course Download
+            </button>
+        </div>
+        
+        <div id="testResults" style="margin: 20px 0; padding: 20px; background: #f8f9fa; border-radius: 8px;">
+            <h4>Test Results:</h4>
+            <div id="resultsContent">Click a test button to see results...</div>
+        </div>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script src="download-service.js"></script>
+    <script>
+        function log(message) {
+            const resultsContent = document.getElementById('resultsContent');
+            resultsContent.innerHTML += '<div>' + new Date().toLocaleTimeString() + ': ' + message + '</div>';
+        }
+
+        function testDownloadService() {
+            log('Testing download service initialization...');
+            
+            if (typeof window.downloadService === 'undefined') {
+                log('❌ Download service is not defined');
+                return;
+            }
+            
+            log('✅ Download service is defined');
+            log('Download service type: ' + typeof window.downloadService);
+            
+            if (window.downloadService.offlineStorage) {
+                log('✅ Offline storage is available');
+            } else {
+                log('❌ Offline storage is not available');
+            }
+        }
+
+        function testStorage() {
+            log('Testing IndexedDB support...');
+            
+            if (!window.indexedDB) {
+                log('❌ IndexedDB is not supported');
+                return;
+            }
+            
+            log('✅ IndexedDB is supported');
+            
+            // Test opening a database
+            const request = indexedDB.open('TestDB', 1);
+            
+            request.onsuccess = function() {
+                log('✅ Successfully opened test database');
+                request.result.close();
+            };
+            
+            request.onerror = function() {
+                log('❌ Failed to open test database: ' + request.error);
+            };
+        }
+
+        async function testLessonDownload() {
+            log('Testing lesson download function...');
+            
+            if (typeof window.downloadLesson === 'undefined') {
+                log('❌ downloadLesson function is not defined');
+                return;
+            }
+            
+            log('✅ downloadLesson function is defined');
+            
+            // Create a mock lesson object
+            const mockLesson = {
+                id: 999,
+                title: 'Test Lesson',
+                text_content: 'This is a test lesson content for download testing.',
+                video1: null,
+                image1: null
+            };
+            
+            try {
+                // Mock the API call
+                window.API = window.API || {};
+                window.API.lessons = window.API.lessons || {};
+                window.API.lessons.getById = function(id) {
+                    return Promise.resolve(mockLesson);
+                };
+                
+                // Mock authentication
+                window.isAuthenticated = function() { return true; };
+                window.getAuthToken = function() { return 'test-token'; };
+                
+                log('Starting mock lesson download...');
+                await window.downloadLesson(999);
+                log('✅ Lesson download function executed successfully');
+                
+            } catch (error) {
+                log('❌ Lesson download failed: ' + error.message);
+            }
+        }
+
+        async function testCourseDownload() {
+            log('Testing course download function...');
+            
+            if (typeof window.downloadCourse === 'undefined') {
+                log('❌ downloadCourse function is not defined');
+                return;
+            }
+            
+            log('✅ downloadCourse function is defined');
+            
+            // Create mock data
+            const mockCourse = {
+                id: 888,
+                name: 'Test Course',
+                description: 'This is a test course for download testing.',
+            };
+            
+            const mockLessons = [{
+                id: 999,
+                title: 'Test Lesson 1',
+                text_content: 'Test lesson content',
+                video1: null,
+                image1: null
+            }];
+            
+            try {
+                // Mock the API calls
+                window.API = window.API || {};
+                window.API.courses = window.API.courses || {};
+                window.API.lessons = window.API.lessons || {};
+                
+                window.API.courses.getById = function(id) {
+                    return Promise.resolve(mockCourse);
+                };
+                
+                window.API.lessons.getByCourse = function(courseId) {
+                    return Promise.resolve(mockLessons);
+                };
+                
+                // Mock authentication
+                window.isAuthenticated = function() { return true; };
+                window.getAuthToken = function() { return 'test-token'; };
+                
+                log('Starting mock course download...');
+                await window.downloadCourse(888);
+                log('✅ Course download function executed successfully');
+                
+            } catch (error) {
+                log('❌ Course download failed: ' + error.message);
+            }
+        }
+
+        // Wait for download service to initialize
+        function waitForDownloadService() {
+            if (typeof window.downloadService !== 'undefined') {
+                log('✅ Download service is ready for testing');
+                return;
+            }
+            
+            log('⏳ Waiting for download service to initialize...');
+            setTimeout(waitForDownloadService, 100);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            log('Page loaded, checking download service...');
+            waitForDownloadService();
+        });
+    </script>
+</body>
+</html>

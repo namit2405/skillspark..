@@ -1,0 +1,2028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Lessons</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div id="languageSelectorContainer"></div>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item active" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item active" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+<span>Assessments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <h1 class="page-title" id="pageTitle" data-translate="pages.lessons.title">Lessons</h1>
+            <p class="page-subtitle" id="pageSubtitle" data-translate="pages.lessons.subtitle">Continue your learning journey with interactive lessons</p>
+            <div class="course-breadcrumb" id="courseBreadcrumb" style="display: none;">
+                <a href="courses.html"><i class="fas fa-arrow-left"></i> <span data-translate="common.back">Back</span> to <span data-translate="common.courses">Courses</span></a>
+                <span id="currentCourseName"></span>
+            </div>
+        </div>
+
+        <!-- Learning Dashboard -->
+        <div class="content-section">
+            <h2 class="section-title">Learning Dashboard</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-play-circle" style="color: #667eea; margin-right: 10px;"></i>
+                        Total Lessons
+                    </div>
+                    <div class="card-description">
+                        <span id="totalLessonsCount" style="font-size: 32px; font-weight: bold; color: #667eea;">0</span>
+                        <span style="color: #28a745; margin-left: 10px;" id="availableLessonsText">Available to you</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-check-circle" style="color: #28a745; margin-right: 10px;"></i>
+                        Completed Lessons
+                    </div>
+                    <div class="card-description">
+                        <span id="completedLessonsCount" style="font-size: 32px; font-weight: bold; color: #28a745;">0</span>
+                        <span style="color: #666; margin-left: 10px;">Lessons finished</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-clock" style="color: #ffc107; margin-right: 10px;"></i>
+                        Learning Time
+                    </div>
+                    <div class="card-description">
+                        <span id="totalTimeSpent" style="font-size: 32px; font-weight: bold; color: #ffc107;">0h</span>
+                        <span style="color: #666; margin-left: 10px;">Total time spent</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Current/Next Lesson -->
+        <div class="content-section" id="currentLessonSection">
+            <h2 class="section-title">Continue Learning</h2>
+            <div class="current-lesson-card" id="currentLessonCard">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading your current lesson...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Progress Overview -->
+        <div class="content-section" id="courseProgressSection">
+            <h2 class="section-title">Your Enrolled Courses</h2>
+            <div class="cards-grid" id="enrolledCoursesGrid">
+                <!-- Dynamic course progress cards will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="content-section">
+            <h2 class="section-title">Find Lessons</h2>
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search lessons by title, content, or keywords..." class="form-input" id="lessonSearch">
+                    <button class="btn" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="filter-options">
+                    <select class="form-input" id="courseFilter">
+                        <option value="">All Courses</option>
+                        <!-- Dynamic course options will be loaded -->
+                    </select>
+                    <select class="form-input" id="statusFilter">
+                        <option value="">All Lessons</option>
+                        <option value="in-progress">Completed</option>
+                        <option value="not-started">Not Started</option>
+                    </select>
+                    <select class="form-input" id="typeFilter">
+                        <option value="">All Types</option>
+                        <option value="text">Text Lessons</option>
+                        <option value="images">Lessons with Images</option>
+                    </select>
+                    <button class="btn" id="clearFiltersBtn">Clear Filters</button>
+                </div>
+            </div>
+            
+            <!-- Search Results Summary -->
+            <div class="search-results-summary" id="searchResultsSummary" style="display: none;">
+                <p><span id="resultsCount">0</span> lessons found</p>
+            </div>
+        </div>
+
+        <!-- All Lessons -->
+        <div class="content-section">
+            <h2 class="section-title">Available Lessons</h2>
+            <div class="lesson-list" id="lessonsList">
+                <!-- Dynamic lesson items will be loaded here -->
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading lessons...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()">Help Center</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+    <script src="js/translation-service.js"></script>
+    <script src="js/translation-init.js"></script>
+    <script src="js/file-download-service.js"></script>
+<script src="script.js"></script>
+<script>
+// Global variables for lessons management
+let currentCourseId = null;
+let allLessons = [];
+let filteredLessons = [];
+let enrolledCourses = [];
+let userProfile = null;
+let lessonProgress = {};
+let currentLessonData = null;
+
+// Initialize lessons page with comprehensive backend integration
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    
+    // Get course ID from URL parameter if provided
+    const urlParams = new URLSearchParams(window.location.search);
+    currentCourseId = urlParams.get('course');
+    
+    await initializeLessonsPage();
+    setupEventListeners();
+});
+
+// Page-specific function called by global translation system
+function updatePageContent() {
+    // Re-display lessons with new language
+    if (typeof filteredLessons !== 'undefined' && filteredLessons && filteredLessons.length > 0) {
+        displayLessons(filteredLessons);
+    }
+    
+    // Update dashboard cards
+    if (typeof updateLearningDashboard === 'function') {
+        updateLearningDashboard();
+    }
+    
+    // Update any other dynamic content
+    if (typeof updateCurrentLesson === 'function') {
+        updateCurrentLesson();
+    }
+    
+    if (typeof displayEnrolledCourses === 'function') {
+        displayEnrolledCourses();
+    }
+}
+
+
+// Load lesson progress from localStorage and backend
+async function loadLessonProgress() {
+    try {
+        // First, load from localStorage
+        const localProgress = localStorage.getItem('lessonProgress');
+        if (localProgress) {
+            lessonProgress = JSON.parse(localProgress);
+            console.log('Loaded lesson progress from localStorage:', Object.keys(lessonProgress).length, 'lessons');
+        }
+        
+        // If user is authenticated, also fetch from backend
+        if (isAuthenticated()) {
+            try {
+                const token = getAuthToken();
+                const headers = {
+                    'Content-Type': 'application/json',
+                    'Authorization': `Token ${token}`
+                };
+                
+                const response = await fetch('http://127.0.0.1:8000/api/lesson-completions/', {
+                    method: 'GET',
+                    headers: headers
+                });
+                
+                if (response.ok) {
+                    const completions = await response.json();
+                    
+                    // Merge backend data with local data
+                    completions.forEach(completion => {
+                        const lessonId = completion.lesson.toString();
+                        lessonProgress[lessonId] = {
+                            ...lessonProgress[lessonId],
+                            completed: completion.completed,
+                            progress: completion.completed ? 100 : (lessonProgress[lessonId]?.progress || 0),
+                            completedAt: completion.completed_at
+                        };
+                    });
+                    
+                    // Save merged data back to localStorage
+                    localStorage.setItem('lessonProgress', JSON.stringify(lessonProgress));
+                    console.log('Synchronized lesson progress with backend:', completions.length, 'completions');
+                } else {
+                    console.log('Could not fetch lesson progress from backend, using local data only');
+                }
+            } catch (error) {
+                console.error('Error fetching lesson progress from backend:', error);
+                console.log('Using local progress data only');
+            }
+        }
+    } catch (error) {
+        console.error('Error loading lesson progress:', error);
+        lessonProgress = {}; // Reset to empty if loading fails
+    }
+}
+
+// Main initialization function
+async function initializeLessonsPage() {
+    try {
+        showLoadingState();
+        
+        // Load core data in parallel (lessons, profile, enrolled courses)
+        const [lessonsData, profileData, coursesData] = await Promise.all([
+            loadAllLessons(),
+            loadUserProfile(),
+            loadEnrolledCourses()
+        ]);
+        
+        // Load lesson progress (local + backend) after we have auth context
+        await loadLessonProgress();
+        
+        allLessons = lessonsData || [];
+        filteredLessons = [...allLessons];
+        userProfile = profileData || null;
+        enrolledCourses = coursesData || [];
+        
+        // Update UI with loaded data
+        await updatePageTitle();
+        await updateSectionTitles();
+        await updateLearningDashboard();
+        await updateCurrentLesson();
+        await displayEnrolledCourses();
+        await populateCourseFilter();
+        displayLessons(filteredLessons);
+        
+        hideLoadingState();
+        console.log('Lessons page initialized successfully');
+        
+    } catch (error) {
+        console.error('Failed to initialize lessons page:', error);
+        showAlert('Failed to load lessons data. Please refresh the page.', 'error');
+        hideLoadingState();
+    }
+}
+
+// Load all lessons or course-specific lessons from Django backend
+async function loadAllLessons() {
+    try {
+        let lessons;
+        
+        if (currentCourseId) {
+            // Load lessons for specific course from Django API
+            if (!isAuthenticated()) {
+                console.log('User not authenticated, cannot load course-specific lessons');
+                return [];
+            }
+            lessons = await loadCourseLessons(currentCourseId);
+        } else if (isAuthenticated()) {
+            // Load lessons from all enrolled courses
+            const enrollments = await loadUserEnrollments();
+            if (enrollments && enrollments.length > 0) {
+                const allCourseLessons = await Promise.all(
+                    enrollments.map(enrollment => 
+                        loadCourseLessons(enrollment.course.id)
+                    )
+                );
+                lessons = allCourseLessons.flat();
+            } else {
+                // If no enrollments, load all available lessons
+                lessons = await loadAllAvailableLessons();
+            }
+        } else {
+            // For non-authenticated users, show empty lessons or redirect to login
+            console.log('User not authenticated, cannot load lessons');
+            return [];
+        }
+        
+        return lessons || [];
+    } catch (error) {
+        console.error('Error loading lessons:', error);
+        return [];
+    }
+}
+
+// Load lessons for a specific course from Django backend
+async function loadCourseLessons(courseId) {
+    try {
+        // Prepare headers with authentication
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Token ${token}` })
+        };
+        
+        // First try to filter by course parameter (if your backend supports it)
+        let response = await fetch(`http://127.0.0.1:8000/api/lessons/?course=${courseId}`, {
+            method: 'GET',
+            headers: headers
+        });
+        
+        if (!response.ok) {
+            // If course filtering is not supported, load all lessons and filter client-side
+            console.log('Course filtering not supported, loading all lessons and filtering client-side');
+            response = await fetch('http://127.0.0.1:8000/api/lessons/', {
+                method: 'GET',
+                headers: headers
+            });
+            
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+            }
+            
+            const allLessons = await response.json();
+            // Filter lessons by course ID client-side
+            const courseLessons = allLessons.filter(lesson => 
+                lesson.course == courseId || lesson.course_id == courseId
+            );
+            
+            return courseLessons.map(lesson => ({
+                ...lesson,
+                course_id: courseId
+            }));
+        }
+        
+        const lessons = await response.json();
+        
+        // Add course information to each lesson for display
+        return lessons.map(lesson => ({
+            ...lesson,
+            course_id: courseId
+        }));
+    } catch (error) {
+        console.error(`Error loading lessons for course ${courseId}:`, error);
+        return [];
+    }
+}
+
+// Load all available lessons from Django backend
+async function loadAllAvailableLessons() {
+    try {
+        // Prepare headers with authentication
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Token ${token}` })
+        };
+        
+        const response = await fetch('http://127.0.0.1:8000/api/lessons/', {
+            method: 'GET',
+            headers: headers
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error('Error loading all lessons:', error);
+        return [];
+    }
+}
+
+// Load user profile and enrollment data
+async function loadUserProfile() {
+    if (!isAuthenticated()) return null;
+    
+    try {
+        return await API.users.getProfile();
+    } catch (error) {
+        console.error('Error loading user profile:', error);
+        return null;
+    }
+}
+
+// Load enrolled courses data (updated to use enrollment API)
+async function loadEnrolledCourses() {
+    if (!isAuthenticated()) return [];
+    
+    try {
+        // Use the new loadUserEnrollments function
+        const enrollments = await loadUserEnrollments();
+        
+        // enrollments already contain course data from the API
+        return enrollments.map(enrollment => ({
+            ...enrollment.course,
+            enrollment: enrollment
+        }));
+        
+    } catch (error) {
+        console.error('Error loading enrolled courses:', error);
+        return [];
+    }
+}
+
+// Load course details from Django backend
+async function loadCourseDetails(courseId) {
+    try {
+        // Note: Course details might not require authentication based on your CourseViewSet permissions
+        // But we'll include it for consistency
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Token ${token}` })
+        };
+        
+        const response = await fetch(`http://127.0.0.1:8000/api/courses/${courseId}/`, {
+            method: 'GET',
+            headers: headers
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error(`Error loading course details for course ${courseId}:`, error);
+        return null;
+    }
+}
+
+// Update page title based on context
+async function updatePageTitle() {
+    const pageTitle = document.getElementById('pageTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+    const courseBreadcrumb = document.getElementById('courseBreadcrumb');
+    const currentCourseName = document.getElementById('currentCourseName');
+    
+    if (currentCourseId) {
+        try {
+            const course = await loadCourseDetails(currentCourseId);
+            if (course) {
+                pageTitle.textContent = `Course - ${course.name}`;
+                pageSubtitle.textContent = `${course.description || 'Continue your learning journey with this course'}`;
+                courseBreadcrumb.style.display = 'block';
+                currentCourseName.textContent = course.name;
+                
+                // Store course data for later use
+                window.currentCourseData = course;
+            } else {
+                pageTitle.textContent = 'Course Lessons';
+                pageSubtitle.textContent = 'Continue your learning journey';
+            }
+        } catch (error) {
+            console.error('Error loading course details:', error);
+            pageTitle.textContent = 'Course Lessons';
+            pageSubtitle.textContent = 'Continue your learning journey';
+        }
+    } else {
+        pageTitle.textContent = 'All Lessons';
+        pageSubtitle.textContent = 'Explore lessons from your enrolled courses';
+        courseBreadcrumb.style.display = 'none';
+    }
+}
+
+// Update section titles based on context
+async function updateSectionTitles() {
+    const availableLessonsSectionTitle = document.querySelector('.content-section:last-of-type .section-title');
+    const currentLessonSection = document.getElementById('currentLessonSection');
+    const courseProgressSection = document.getElementById('courseProgressSection');
+    
+    if (currentCourseId && window.currentCourseData) {
+        // Update Available Lessons section title for course-specific view
+        if (availableLessonsSectionTitle) {
+            availableLessonsSectionTitle.textContent = `Course - ${window.currentCourseData.name} Lessons`;
+        }
+        
+        // Hide Continue Learning section when viewing specific course lessons
+        if (currentLessonSection) {
+            currentLessonSection.style.display = 'none';
+        }
+        
+        // Hide Enrolled Courses section when viewing specific course lessons
+        if (courseProgressSection) {
+            courseProgressSection.style.display = 'none';
+        }
+    } else {
+        // Reset to default titles for all lessons view
+        if (availableLessonsSectionTitle) {
+            availableLessonsSectionTitle.textContent = 'Available Lessons';
+        }
+        
+        // Show Continue Learning and Enrolled Courses sections
+        if (currentLessonSection) {
+            currentLessonSection.style.display = 'block';
+        }
+        
+        if (courseProgressSection) {
+            courseProgressSection.style.display = 'block';
+        }
+    }
+}
+
+// Helper: parse various duration formats to minutes (e.g., "1h 30m", "45m", "01:15", "PT1H30M")
+function parseDurationToMinutes(input) {
+    if (input == null) return 0;
+    if (typeof input === 'number' && !isNaN(input)) {
+        // Assume numeric durations are already in minutes
+        return Math.max(0, Math.round(input));
+    }
+    const str = String(input).trim().toLowerCase();
+    if (!str) return 0;
+
+    // HH:MM[:SS]
+    let match = str.match(/^(\d{1,3}):(\d{1,2})(?::(\d{1,2}))?$/);
+    if (match) {
+        const h = parseInt(match[1], 10) || 0;
+        const m = parseInt(match[2], 10) || 0;
+        const s = parseInt(match[3], 10) || 0;
+        return h * 60 + m + Math.round(s / 60);
+    }
+
+    // ISO-like PT#H#M#S
+    if (str.startsWith('pt')) {
+        const h = parseFloat((str.match(/(\d+(?:\.\d+)?)h/) || [])[1] || '0');
+        const m = parseFloat((str.match(/(\d+(?:\.\d+)?)m/) || [])[1] || '0');
+        const s = parseFloat((str.match(/(\d+(?:\.\d+)?)s/) || [])[1] || '0');
+        return Math.round(h * 60 + m + s / 60);
+    }
+
+    // Generic textual forms: "2h 5m", "2 hours 5 minutes", "90m", "45 min", "3600s"
+    const hours = parseFloat((str.match(/(\d+(?:\.\d+)?)\s*h(?:ours?)?/) || [])[1] || '0');
+    const minutes = parseFloat((str.match(/(\d+(?:\.\d+)?)\s*m(?:in(?:ute)?s?)?/) || [])[1] || '0');
+    const seconds = parseFloat((str.match(/(\d+(?:\.\d+)?)\s*s(?:ec(?:ond)?s?)?/) || [])[1] || '0');
+    if (hours || minutes || seconds) {
+        return Math.round(hours * 60 + minutes + seconds / 60);
+    }
+
+    // Plain number string – assume minutes
+    const num = parseFloat(str);
+    if (!isNaN(num)) return Math.max(0, Math.round(num));
+
+    return 0;
+}
+
+// Helper: format minutes into human-friendly string
+function formatMinutes(totalMinutes) {
+    const mins = Math.max(0, Math.round(totalMinutes));
+    const h = Math.floor(mins / 60);
+    const m = mins % 60;
+    if (h > 0 && m > 0) return `${h}h ${m}m`;
+    if (h > 0) return `${h}h`;
+    return `${m}m`;
+}
+
+// Helper: resiliently get a lesson's id
+function getLessonId(lesson) {
+    return lesson?.id ?? lesson?.lesson_id ?? lesson?.pk ?? null;
+}
+
+// Helper: get lesson duration in minutes from various possible fields
+function getLessonDurationMinutes(lesson) {
+    if (!lesson || typeof lesson !== 'object') return 0;
+
+    // Explicit numeric fields first
+    if (typeof lesson.duration_minutes === 'number') return Math.max(0, Math.round(lesson.duration_minutes));
+    if (typeof lesson.duration_mins === 'number') return Math.max(0, Math.round(lesson.duration_mins));
+    if (typeof lesson.length_minutes === 'number') return Math.max(0, Math.round(lesson.length_minutes));
+
+    if (typeof lesson.duration_hours === 'number') return Math.max(0, Math.round(lesson.duration_hours * 60));
+    if (typeof lesson.length_hours === 'number') return Math.max(0, Math.round(lesson.length_hours * 60));
+
+    // Generic 'duration' or 'length' fields (string or number)
+    if (lesson.duration != null) return parseDurationToMinutes(lesson.duration);
+    if (lesson.length != null) return parseDurationToMinutes(lesson.length);
+    if (lesson.estimated_duration != null) return parseDurationToMinutes(lesson.estimated_duration);
+    if (lesson.time_required != null) return parseDurationToMinutes(lesson.time_required);
+
+    return 0;
+}
+
+// Helper: get course duration in minutes as fallback
+function getCourseDurationMinutes(course) {
+    if (!course || typeof course !== 'object') return 0;
+
+    if (typeof course.duration_minutes === 'number') return Math.max(0, Math.round(course.duration_minutes));
+    if (typeof course.duration_mins === 'number') return Math.max(0, Math.round(course.duration_mins));
+    if (typeof course.length_minutes === 'number') return Math.max(0, Math.round(course.length_minutes));
+
+    if (typeof course.duration_hours === 'number') return Math.max(0, Math.round(course.duration_hours * 60));
+    if (typeof course.length_hours === 'number') return Math.max(0, Math.round(course.length_hours * 60));
+
+    if (course.duration != null) return parseDurationToMinutes(course.duration);
+    if (course.length != null) return parseDurationToMinutes(course.length);
+    if (course.estimated_duration != null) return parseDurationToMinutes(course.estimated_duration);
+    if (course.time_required != null) return parseDurationToMinutes(course.time_required);
+
+    return 0;
+}
+
+// Update learning dashboard statistics
+async function updateLearningDashboard() {
+    // Total lessons count
+    const totalLessonsElement = document.getElementById('totalLessonsCount');
+    if (totalLessonsElement) {
+        totalLessonsElement.textContent = allLessons.length;
+        
+        const availableLessonsText = document.getElementById('availableLessonsText');
+        if (availableLessonsText) {
+            if (currentCourseId) {
+                availableLessonsText.textContent = 'In this course';
+            } else {
+                availableLessonsText.textContent = 'Available to you';
+            }
+        }
+    }
+    
+    // Completed lessons (from actual progress data + completed courses)
+    const completedLessonsElement = document.getElementById('completedLessonsCount');
+    if (completedLessonsElement) {
+        // Collect completed lesson ids from explicit lessonProgress
+        const completedIdSet = new Set(
+            Object.entries(lessonProgress)
+                .filter(([_, v]) => v && v.completed)
+                .map(([k]) => String(k))
+        );
+
+        // Also treat lessons in completed courses as completed (backend may only mark course completion)
+        if (Array.isArray(enrolledCourses) && enrolledCourses.length > 0) {
+            enrolledCourses.forEach(courseData => {
+                const enrollment = courseData.enrollment;
+                if (enrollment && enrollment.completed) {
+                    const courseLessons = allLessons.filter(l => (l.course_id ?? l.course) === courseData.id);
+                    courseLessons.forEach(l => {
+                        const lid = getLessonId(l);
+                        if (lid != null) completedIdSet.add(String(lid));
+                    });
+                }
+            });
+        }
+
+        const completedCount = allLessons.filter(l => {
+            const lid = getLessonId(l);
+            return lid != null && completedIdSet.has(String(lid));
+        }).length;
+
+        completedLessonsElement.textContent = completedCount;
+    }
+    
+    // Total time spent based on durations of completed lessons
+    const totalTimeSpentElement = document.getElementById('totalTimeSpent');
+    if (totalTimeSpentElement) {
+        // Build same completed id set used above
+        const completedIdSet = new Set(
+            Object.entries(lessonProgress)
+                .filter(([_, v]) => v && v.completed)
+                .map(([k]) => String(k))
+        );
+        if (Array.isArray(enrolledCourses) && enrolledCourses.length > 0) {
+            enrolledCourses.forEach(courseData => {
+                const enrollment = courseData.enrollment;
+                if (enrollment && enrollment.completed) {
+                    const courseLessons = allLessons.filter(l => (l.course_id ?? l.course) === courseData.id);
+                    courseLessons.forEach(l => {
+                        const lid = getLessonId(l);
+                        if (lid != null) completedIdSet.add(String(lid));
+                    });
+                }
+            });
+        }
+
+        const completedLessons = allLessons.filter(l => {
+            const lid = getLessonId(l);
+            return lid != null && completedIdSet.has(String(lid));
+        });
+
+        // Sum lesson minutes and track by course
+        const minutesByCourse = new Map();
+        let totalMinutes = 0;
+        completedLessons.forEach(lesson => {
+            const courseId = (lesson.course_id ?? lesson.course) ?? null;
+            const mins = getLessonDurationMinutes(lesson);
+            totalMinutes += mins;
+            if (courseId != null) {
+                minutesByCourse.set(courseId, (minutesByCourse.get(courseId) || 0) + mins);
+            }
+        });
+
+        // Fallback: if a course is completed but its lessons sum to 0 min (no lesson durations), add the course duration once
+        if (Array.isArray(enrolledCourses) && enrolledCourses.length > 0) {
+            enrolledCourses.forEach(courseData => {
+                const enrollment = courseData.enrollment;
+                if (enrollment && enrollment.completed) {
+                    const cid = courseData.id;
+                    const courseMinutes = minutesByCourse.get(cid) || 0;
+                    if (courseMinutes === 0) {
+                        totalMinutes += getCourseDurationMinutes(courseData);
+                    }
+                }
+            });
+        }
+
+        totalTimeSpentElement.textContent = formatMinutes(totalMinutes);
+    }
+}
+
+// Load user's enrolled courses from Django backend
+async function loadUserEnrollments() {
+    if (!isAuthenticated()) return [];
+    
+    try {
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Token ${token}` })
+        };
+        
+        const response = await fetch('http://127.0.0.1:8000/api/enrollments/', {
+            method: 'GET',
+            headers: headers
+        });
+        
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        
+        return await response.json();
+    } catch (error) {
+        console.error('Error loading user enrollments:', error);
+        return [];
+    }
+}
+
+// Update current/next lesson section with real enrollment data
+async function updateCurrentLesson() {
+    const currentLessonCard = document.getElementById('currentLessonCard');
+    
+    // If viewing a specific course, don't show the continue learning section
+    if (currentCourseId) {
+        return;
+    }
+    
+    if (!isAuthenticated()) {
+        currentLessonCard.innerHTML = `
+            <div class="no-current-lesson">
+                <i class="fas fa-graduation-cap" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3>Please login to continue learning</h3>
+                <p>Login to access your personalized learning dashboard and continue your courses</p>
+                <a href="login.html" class="btn"><i class="fas fa-sign-in-alt"></i> Login</a>
+            </div>
+        `;
+        return;
+    }
+    
+    try {
+        // Show loading state
+        currentLessonCard.innerHTML = `
+            <div class="loading-placeholder">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                <p>Loading your courses...</p>
+            </div>
+        `;
+        
+        // Load user's enrollments
+        const enrollments = await loadUserEnrollments();
+        
+        if (!enrollments || enrollments.length === 0) {
+            currentLessonCard.innerHTML = `
+                <div class="no-current-lesson">
+                    <i class="fas fa-book-open" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                    <h3>No Course Pending</h3>
+                    <p>You haven't enrolled in any courses yet. Start your learning journey by browsing our available courses!</p>
+                    <a href="courses.html" class="btn"><i class="fas fa-search"></i> Browse Courses</a>
+                </div>
+            `;
+            return;
+        }
+        
+        // Filter to get only pending (incomplete) courses
+        const pendingCourses = enrollments.filter(enrollment => !enrollment.completed);
+        
+        if (pendingCourses.length === 0) {
+            currentLessonCard.innerHTML = `
+                <div class="no-current-lesson">
+                    <i class="fas fa-trophy" style="font-size: 3rem; color: #ffc107; margin-bottom: 1rem;"></i>
+                    <h3>All Courses Completed!</h3>
+                    <p>Congratulations! You've completed all your enrolled courses. Explore more courses to continue learning!</p>
+                    <a href="courses.html" class="btn"><i class="fas fa-plus"></i> Explore More Courses</a>
+                </div>
+            `;
+            return;
+        }
+        
+        // Sort by enrollment date (latest first) and get the most recent pending course
+        const latestPendingCourse = pendingCourses.sort((a, b) => 
+            new Date(b.enrolled_at) - new Date(a.enrolled_at)
+        )[0];
+        
+        // Display the latest pending course
+        await displayContinueLearningCourse(latestPendingCourse);
+        
+    } catch (error) {
+        console.error('Error updating current lesson:', error);
+        currentLessonCard.innerHTML = `
+            <div class="error-message">
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; color: #dc3545; margin-bottom: 1rem;"></i>
+                <h3>Failed to load courses</h3>
+                <p>Unable to load your course data. Please refresh the page or try again later.</p>
+                <button class="btn" onclick="location.reload()"><i class="fas fa-refresh"></i> Refresh</button>
+            </div>
+        `;
+    }
+}
+
+// Display the latest pending course in continue learning section
+async function displayContinueLearningCourse(enrollment) {
+    const currentLessonCard = document.getElementById('currentLessonCard');
+    const course = enrollment.course;
+    const progressPercentage = enrollment.progress_percentage || 0;
+    
+    // Format enrollment date
+    const enrolledDate = new Date(enrollment.enrolled_at).toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+    
+    currentLessonCard.innerHTML = `
+        <div class="continue-learning-card">
+            <div class="course-thumbnail" onclick="continueCourse(${course.id})">
+                <div class="play-overlay">
+                    <i class="fas fa-play-circle"></i>
+                </div>
+                <div class="course-image">
+                    <i class="fas fa-graduation-cap" style="font-size: 4rem; color: #667eea;"></i>
+                </div>
+            </div>
+            <div class="course-details">
+                <div class="course-header">
+                    <span class="course-category">${course.category ? course.category.name : 'Course'}</span>
+                    <span class="enrollment-date">Enrolled ${enrolledDate}</span>
+                </div>
+                <h3 class="course-title">${course.name}</h3>
+                <p class="course-description">
+                    ${course.description ? course.description.substring(0, 150) + (course.description.length > 150 ? '...' : '') : 'Continue your learning journey with this course'}
+                </p>
+                <div class="course-progress">
+                    <div class="progress-info">
+                        <span class="progress-label">Course Progress</span>
+                        <span class="progress-percentage">${Math.round(progressPercentage)}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progressPercentage}%;"></div>
+                    </div>
+                </div>
+                <div class="course-meta">
+                    <span class="course-duration">
+                        <i class="fas fa-clock"></i> ${course.duration || 'Self-paced'}
+                    </span>
+                    <span class="course-status">
+                        <i class="fas fa-play-circle"></i> In Progress
+                    </span>
+                </div>
+                <div class="course-actions">
+                    <button class="btn btn-primary" onclick="continueCourse(${course.id})">
+                        <i class="fas fa-play"></i> Continue Learning
+                    </button>
+                    <button class="btn btn-outline" onclick="viewCourseDetails(${course.id})">
+                        <i class="fas fa-info-circle"></i> Course Details
+                    </button>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Display enrolled courses without progress or stats
+async function displayEnrolledCourses() {
+    const enrolledCoursesGrid = document.getElementById('enrolledCoursesGrid');
+
+    // --- empty state ---
+    if (!isAuthenticated() || enrolledCourses.length === 0) {
+        enrolledCoursesGrid.innerHTML = `
+            <div class="no-courses-enrolled" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                <i class="fas fa-book-open" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3>${!isAuthenticated() ? 'Please login to see your courses' : 'No enrolled courses'}</h3>
+                <p>${!isAuthenticated() ? 'Login to access your personalized course dashboard' : 'Enroll in courses to start learning'}</p>
+                <a href="${!isAuthenticated() ? 'login.html' : 'courses.html'}" class="btn">
+                    ${!isAuthenticated() ? 'Login' : 'Browse Courses'}
+                </a>
+            </div>
+        `;
+        return;
+    }
+
+    enrolledCoursesGrid.innerHTML = '';
+
+    // --- build each course card (no progress/statistics at all) ---
+    enrolledCourses.forEach(courseData => {
+        const course = courseData;
+        const enrollment = courseData.enrollment;
+
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div class="card-title">
+                ${enrollment.completed ? '<span class="badge badge-complete">✓ Complete</span>' : ''}
+                <i class="fas fa-book" style="color: #667eea; margin-right: 10px;"></i>
+                ${course.name}
+            </div>
+            <div class="card-description">
+                ${course.description || 'Continue your learning journey'}
+            </div>
+            <div class="card-meta">
+                <div class="course-actions">
+                    <a href="lessons.html?course=${course.id}" class="btn">View Lessons</a>
+                    <button class="btn btn-outline" onclick="downloadCourseAsPDF(${course.id})" title="Download Course as PDF">
+                        <i class="fas fa-file-pdf"></i> Download PDF
+                    </button>
+                </div>
+            </div>
+        `;
+
+        enrolledCoursesGrid.appendChild(card);
+    });
+}
+
+
+// Populate course filter dropdown with ONLY the user's enrolled courses
+async function populateCourseFilter() {
+    const courseFilter = document.getElementById('courseFilter');
+
+    // Always keep the "All Courses" option first
+    courseFilter.innerHTML = '<option value="">All Courses</option>';
+
+    // Each element is already a course
+    enrolledCourses.forEach(course => {
+        const opt = document.createElement('option');
+        opt.value = course.id;      // course id
+        opt.textContent = course.name; // course name
+        courseFilter.appendChild(opt);
+    });
+
+    // Preselect current course if needed
+    if (currentCourseId) {
+        courseFilter.value = currentCourseId;
+    }
+}
+
+
+
+// Display lessons with enhanced features
+function displayLessons(lessons) {
+    const lessonsList = document.getElementById('lessonsList');
+    
+    if (!lessonsList) return;
+    
+    lessonsList.innerHTML = '';
+    
+    if (!lessons || lessons.length === 0) {
+        lessonsList.innerHTML = `
+            <div class="no-lessons-message">
+                <i class="fas fa-search" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3>No lessons found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+                <button class="btn" onclick="clearAllFilters()">Clear Filters</button>
+            </div>
+        `;
+        return;
+    }
+    
+    lessons.forEach((lesson, index) => {
+        const lessonItem = createEnhancedLessonItem(lesson, index);
+        lessonsList.appendChild(lessonItem);
+    });
+    
+    // Update search results summary
+    updateSearchResultsSummary(lessons.length);
+}
+
+// Create enhanced lesson item with comprehensive features
+function createEnhancedLessonItem(lesson, index) {
+    const progress = lessonProgress[lesson.id] || { completed: false, progress: 0 };
+    const isCompleted = progress.completed;
+    const hasImages = lesson.image1 || lesson.image2 || lesson.image3 || lesson.image4 || lesson.image5;
+    const contentType = hasImages ? 'images' : 'text';
+    
+    // Debug logging
+    if (progress.completed) {
+        console.log(`Lesson ${lesson.id} (${lesson.title}) - Completed:`, progress);
+    }
+    
+    const item = document.createElement('div');
+    item.className = `lesson-item ${isCompleted ? 'completed' : ''}`;
+    item.setAttribute('data-lesson-id', lesson.id);
+    item.setAttribute('data-course-id', lesson.course_id || '');
+    item.setAttribute('data-type', contentType);
+    
+    item.innerHTML = `
+        <div class="lesson-icon">
+            <i class="fas ${isCompleted ? 'fa-check-circle' : 'fa-play-circle'}"></i>
+        </div>
+        <div class="lesson-content">
+            <div class="lesson-header">
+                <h4>${lesson.title}</h4>
+                <div class="lesson-badges">
+                    ${isCompleted ? '<span class="badge badge-completed">✓ Completed</span>' : ''}
+                    ${hasImages ? '<span class="badge badge-images"><i class="fas fa-images"></i> Images</span>' : ''}
+                    ${lesson.duration ? `<span class="badge badge-duration"><i class="fas fa-clock"></i> ${lesson.duration}</span>` : ''}
+                </div>
+            </div>
+            <p>${lesson.text_content ? lesson.text_content.substring(0, 150) + '...' : 'No description available'}</p>
+            <div class="lesson-meta">
+                <span><i class="fas fa-book"></i> ${lesson.course_name || 'Course'}</span>
+                <span><i class="fas fa-layer-group"></i> Lesson ${index + 1}</span>
+                ${lesson.difficulty ? `<span><i class="fas fa-signal"></i> ${lesson.difficulty}</span>` : ''}
+            </div>
+            ${progress.progress > 0 && !isCompleted ? `
+                <div class="lesson-progress-mini">
+                    <div class="progress-bar" style="height: 4px; margin-top: 8px;">
+                        <div class="progress-fill" style="width: ${progress.progress}%;"></div>
+                    </div>
+                    <small style="color: #666;">${progress.progress}% completed</small>
+                </div>
+            ` : ''}
+        </div>
+        <div class="lesson-actions">
+            ${isCompleted 
+                ? `<button class="btn btn-outline" onclick="playLesson(${lesson.id})"><i class="fas fa-eye"></i> Review</button>`
+                : `<button class="btn btn-primary" onclick="playLesson(${lesson.id})"><i class="fas fa-play"></i> ${progress.progress > 0 ? 'Continue' : 'Start'}</button>`
+            }
+            <button class="btn btn-outline" onclick="downloadLessonAsPDF(${lesson.id})" title="Download Lesson as PDF">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </button>
+        </div>
+    `;
+    
+    return item;
+}
+
+// Setup all event listeners
+function setupEventListeners() {
+    // Search functionality
+    const searchInput = document.getElementById('lessonSearch');
+    const searchButton = document.getElementById('searchButton');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', handleSearch);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearch();
+            }
+        });
+    }
+    
+    if (searchButton) {
+        searchButton.addEventListener('click', handleSearch);
+    }
+    
+    // Filter functionality
+    const courseFilter = document.getElementById('courseFilter');
+    const statusFilter = document.getElementById('statusFilter');
+    const typeFilter = document.getElementById('typeFilter');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    
+    if (courseFilter) courseFilter.addEventListener('change', applyFilters);
+    if (statusFilter) statusFilter.addEventListener('change', applyFilters);
+    if (typeFilter) typeFilter.addEventListener('change', applyFilters);
+    if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', clearAllFilters);
+}
+
+// Handle search functionality
+function handleSearch() {
+    const searchTerm = document.getElementById('lessonSearch').value.toLowerCase().trim();
+    
+    if (searchTerm === '') {
+        filteredLessons = [...allLessons];
+    } else {
+        filteredLessons = allLessons.filter(lesson => {
+            return (
+                lesson.title.toLowerCase().includes(searchTerm) ||
+                (lesson.text_content && lesson.text_content.toLowerCase().includes(searchTerm)) ||
+                (lesson.course_name && lesson.course_name.toLowerCase().includes(searchTerm))
+            );
+        });
+    }
+    
+    applyFilters();
+}
+
+// Apply all active filters
+function applyFilters() {
+    const courseFilter = document.getElementById('courseFilter').value;
+    const statusFilter = document.getElementById('statusFilter').value;
+    const typeFilter = document.getElementById('typeFilter').value;
+    
+    let filtered = [...filteredLessons];
+    
+    // Apply course filter
+    if (courseFilter) {
+        filtered = filtered.filter(lesson => lesson.course_id == courseFilter);
+    }
+    
+    // Apply status filter
+    if (statusFilter) {
+        filtered = filtered.filter(lesson => {
+            const progress = lessonProgress[lesson.id] || { completed: false, progress: 0 };
+            switch (statusFilter) {
+                case 'completed':
+                    return progress.completed;
+                case 'in-progress':
+                    return !progress.completed && progress.progress > 0;
+                case 'not-started':
+                    return progress.progress === 0;
+                default:
+                    return true;
+            }
+        });
+    }
+    
+    // Apply type filter
+    if (typeFilter) {
+        filtered = filtered.filter(lesson => {
+            const hasImages = lesson.image1 || lesson.image2 || lesson.image3 || lesson.image4 || lesson.image5;
+            
+            switch (typeFilter) {
+                case 'images':
+                    return hasImages;
+                case 'text':
+                    return !hasImages;
+                default:
+                    return true;
+            }
+        });
+    }
+    
+    displayLessons(filtered);
+}
+
+// Clear all filters
+function clearAllFilters() {
+    document.getElementById('lessonSearch').value = '';
+    document.getElementById('courseFilter').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('typeFilter').value = '';
+    
+    filteredLessons = [...allLessons];
+    displayLessons(filteredLessons);
+    hideSearchResultsSummary();
+}
+
+// Enhanced lesson player with comprehensive features
+async function playLesson(lessonId) {
+    if (!isAuthenticated()) {
+        showAlert('Please login to access lessons.', 'warning');
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 1500);
+        return;
+    }
+    
+    try {
+        // Show loading state
+        showAlert('Loading lesson...', 'info');
+        
+        // Fetch detailed lesson data
+        const lesson = await API.lessons.getById(lessonId);
+        displayEnhancedLessonContent(lesson);
+        
+        // Track lesson start (in real app, send to analytics)
+        console.log(`Started lesson: ${lesson.title}`);
+        
+    } catch (error) {
+        console.error('Error loading lesson:', error);
+        showAlert('Failed to load lesson. Please try again.', 'error');
+    }
+}
+
+// Create enhanced lesson modal with comprehensive features
+function displayEnhancedLessonContent(lesson) {
+    const modal = document.createElement('div');
+    modal.className = 'lesson-modal-enhanced';
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.9);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        overflow-y: auto;
+    `;
+    
+    const modalContent = document.createElement('div');
+    modalContent.style.cssText = `
+        background: white;
+        width: 95%;
+        max-width: 1200px;
+        height: 90%;
+        border-radius: 15px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+    `;
+    
+    // Build comprehensive lesson content
+    let contentHtml = `
+        <div class="lesson-header" style="padding: 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <h2 style="margin: 0; color: #333;">${lesson.title}</h2>
+                <p style="margin: 5px 0 0 0; color: #666;">${lesson.course_name || 'Course'}</p>
+            </div>
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <button class="btn btn-outline" onclick="toggleLessonNotes(${lesson.id})" style="padding: 8px 12px;">
+                    <i class="fas fa-sticky-note"></i> Notes
+                </button>
+                <button onclick="closeLessonModal()" style="background: none; border: none; font-size: 24px; cursor: pointer; padding: 5px;">×</button>
+            </div>
+        </div>
+        
+        <div class="lesson-body" style="flex: 1; overflow-y: auto; padding: 20px;">
+            <div class="lesson-content-area">
+    `;
+    
+    // Video content removed - now only text and images
+    
+    // Add text content
+    if (lesson.text_content) {
+        contentHtml += `
+            <div class="lesson-text" style="margin-bottom: 30px;">
+                <h3>Lesson Content</h3>
+                <div style="line-height: 1.6; color: #333; background: #f8f9fa; padding: 20px; border-radius: 8px;">
+                    ${lesson.text_content.replace(/\n/g, '<br>')}
+                </div>
+            </div>
+        `;
+    }
+    
+    // Add images if available
+    const images = [lesson.image1, lesson.image2, lesson.image3, lesson.image4, lesson.image5].filter(img => img);
+    if (images.length > 0) {
+        contentHtml += `
+            <div class="lesson-images">
+                <h3><i class="fas fa-images"></i> Visual Resources</h3>
+                <div class="image-gallery">
+        `;
+        images.forEach((image, index) => {
+            contentHtml += `
+                <div class="image-item">
+                    <img src="${image}" alt="Lesson image ${index + 1}" onclick="openImageFullscreen('${image}')" loading="lazy">
+                    <p>Image ${index + 1}</p>
+                </div>
+            `;
+        });
+        contentHtml += '</div></div>';
+    }
+    
+    contentHtml += `
+            </div>
+            
+            <!-- Notes Section -->
+            <div id="lessonNotes_${lesson.id}" class="lesson-notes" style="display: none; margin-top: 30px; padding: 20px; background: #fff3cd; border-radius: 8px;">
+                <h3>Your Notes</h3>
+                <textarea id="notesText_${lesson.id}" placeholder="Take notes about this lesson..." style="width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 5px; resize: vertical;"></textarea>
+                <div style="margin-top: 10px;">
+                    <button class="btn btn-outline" onclick="saveLessonNotes(${lesson.id})">
+                        <i class="fas fa-save"></i> Save Notes
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="lesson-footer" style="padding: 20px; border-top: 1px solid #eee; background: #f8f9fa; display: flex; justify-content: space-between; align-items: center;">
+            <div class="lesson-progress-info">
+                <span style="color: #666;">Progress: </span>
+                <span id="currentProgress_${lesson.id}" style="font-weight: bold; color: #667eea;">${lessonProgress[lesson.id]?.progress || 0}%</span>
+            </div>
+            <div class="lesson-actions">
+                ${getLessonCompletionButton(lesson.id)}
+                <button class="btn" onclick="nextLesson(${lesson.id})">
+                    <i class="fas fa-arrow-right"></i> Next Lesson
+                </button>
+            </div>
+        </div>
+    `;
+    
+    modalContent.innerHTML = contentHtml;
+    modal.appendChild(modalContent);
+    
+    // Close modal when clicking outside
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            closeLessonModal();
+        }
+    });
+    
+    document.body.appendChild(modal);
+    
+    // Load existing notes if any
+    loadLessonNotes(lesson.id);
+}
+
+// Helper function to get the appropriate completion button
+function getLessonCompletionButton(lessonId) {
+    const progress = lessonProgress[lessonId];
+    const isCompleted = progress?.completed || false;
+    
+    if (isCompleted) {
+        return `
+            <button class="btn btn-success" disabled style="background: #28a745; border-color: #28a745; opacity: 1;">
+                <i class="fas fa-check-circle"></i> Completed
+            </button>
+        `;
+    } else {
+        return `
+            <button class="btn btn-outline" onclick="markLessonComplete(${lessonId})">
+                <i class="fas fa-check"></i> Mark Complete
+            </button>
+        `;
+    }
+}
+
+// Lesson progress and interaction functions
+function updateLessonProgress(lessonId, progress) {
+    lessonProgress[lessonId] = {
+        ...lessonProgress[lessonId],
+        progress: Math.max(progress, lessonProgress[lessonId]?.progress || 0)
+    };
+    
+    // Update progress display
+    const progressElement = document.getElementById(`currentProgress_${lessonId}`);
+    if (progressElement) {
+        progressElement.textContent = `${Math.round(progress)}%`;
+    }
+    
+    // In real app, sync with backend
+    console.log(`Lesson ${lessonId} progress: ${progress}%`);
+}
+
+async function markLessonComplete(lessonId) {
+    try {
+        if (!isAuthenticated()) {
+            // Save completion status locally as fallback
+            lessonProgress[lessonId] = {
+                ...lessonProgress[lessonId],
+                completed: true,
+                progress: 100,
+                completedAt: new Date().toISOString()
+            };
+            localStorage.setItem('lessonProgress', JSON.stringify(lessonProgress));
+            
+            // Update UI even for local completion
+            await updateLearningDashboard();
+            displayLessons(filteredLessons);
+            
+            // Update the modal button to show completed state
+            const modalButton = document.querySelector('.lesson-modal-enhanced .lesson-actions button[onclick*="markLessonComplete"]');
+            if (modalButton) {
+                modalButton.outerHTML = `
+                    <button class="btn btn-success" disabled style="background: #28a745; border-color: #28a745; opacity: 1;">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                `;
+            }
+            
+            showAlert('Lesson marked as complete locally! (login to sync)', 'warning');
+            
+            setTimeout(() => {
+                closeLessonModal();
+            }, 1500);
+            return;
+        }
+
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            'Authorization': `Token ${token}`
+        };
+
+        const response = await fetch(`http://127.0.0.1:8000/api/lessons/${lessonId}/mark_complete/`, {
+            method: 'POST',
+            headers: headers
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            
+            // Update local progress tracking
+            lessonProgress[lessonId] = {
+                ...lessonProgress[lessonId],
+                completed: true,
+                progress: 100,
+                completedAt: data.completion.completed_at
+            };
+            localStorage.setItem('lessonProgress', JSON.stringify(lessonProgress));
+            
+            let message = data.message;
+            if (data.course_completed) {
+                message += ' 🎓 Course completed!';
+            }
+            
+            showAlert(message, 'success');
+            
+            // Update dashboard and lessons display
+            await updateLearningDashboard();
+            await updateCurrentLesson();
+            displayLessons(filteredLessons);
+            
+            // Update the modal button to show completed state
+            const modalButton = document.querySelector('.lesson-modal-enhanced .lesson-actions button[onclick*="markLessonComplete"]');
+            if (modalButton) {
+                modalButton.outerHTML = `
+                    <button class="btn btn-success" disabled style="background: #28a745; border-color: #28a745; opacity: 1;">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                `;
+            }
+            
+            // Close modal after a delay
+            setTimeout(() => {
+                closeLessonModal();
+            }, 1500);
+            
+            console.log('Lesson completion response:', data);
+        } else {
+            const errorData = await response.json();
+            console.error('Failed to mark lesson complete:', errorData);
+            
+            // Fallback to local storage
+            lessonProgress[lessonId] = {
+                ...lessonProgress[lessonId],
+                completed: true,
+                progress: 100,
+                completedAt: new Date().toISOString()
+            };
+            localStorage.setItem('lessonProgress', JSON.stringify(lessonProgress));
+            
+            // Update UI for fallback completion
+            await updateLearningDashboard();
+            displayLessons(filteredLessons);
+            
+            // Update modal button
+            const modalButton = document.querySelector('.lesson-modal-enhanced .lesson-actions button[onclick*="markLessonComplete"]');
+            if (modalButton) {
+                modalButton.outerHTML = `
+                    <button class="btn btn-success" disabled style="background: #28a745; border-color: #28a745; opacity: 1;">
+                        <i class="fas fa-check-circle"></i> Completed
+                    </button>
+                `;
+            }
+            
+            showAlert('Lesson marked complete locally (failed to sync)', 'warning');
+            
+            setTimeout(() => {
+                closeLessonModal();
+            }, 1500);
+        }
+        
+    } catch (error) {
+        console.error('Error marking lesson complete:', error);
+        
+        // Fallback to local storage
+        lessonProgress[lessonId] = {
+            ...lessonProgress[lessonId],
+            completed: true,
+            progress: 100,
+            completedAt: new Date().toISOString()
+        };
+        localStorage.setItem('lessonProgress', JSON.stringify(lessonProgress));
+        
+        // Update UI for error fallback completion
+        await updateLearningDashboard();
+        displayLessons(filteredLessons);
+        
+        // Update modal button
+        const modalButton = document.querySelector('.lesson-modal-enhanced .lesson-actions button[onclick*="markLessonComplete"]');
+        if (modalButton) {
+            modalButton.outerHTML = `
+                <button class="btn btn-success" disabled style="background: #28a745; border-color: #28a745; opacity: 1;">
+                    <i class="fas fa-check-circle"></i> Completed
+                </button>
+            `;
+        }
+        
+        showAlert('Lesson marked complete locally (connection error)', 'warning');
+        
+        setTimeout(() => {
+            closeLessonModal();
+        }, 1500);
+    }
+}
+
+function nextLesson(currentLessonId) {
+    const currentIndex = allLessons.findIndex(lesson => lesson.id === currentLessonId);
+    if (currentIndex !== -1 && currentIndex < allLessons.length - 1) {
+        const nextLesson = allLessons[currentIndex + 1];
+        closeLessonModal();
+        setTimeout(() => playLesson(nextLesson.id), 300);
+    } else {
+        showAlert('You\'ve reached the last lesson! 🎉', 'success');
+    }
+}
+
+// Notes functionality with backend API integration
+function toggleLessonNotes(lessonId) {
+    const notesSection = document.getElementById(`lessonNotes_${lessonId}`);
+    if (notesSection) {
+        const isVisible = notesSection.style.display !== 'none';
+        notesSection.style.display = isVisible ? 'none' : 'block';
+        
+        // Load notes when showing for first time
+        if (!isVisible) {
+            loadLessonNotes(lessonId);
+        }
+    }
+}
+
+async function loadLessonNotes(lessonId) {
+    try {
+        if (!isAuthenticated()) {
+            console.log('User not authenticated, cannot load notes');
+            return;
+        }
+
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            'Authorization': `Token ${token}`
+        };
+
+        const response = await fetch(`http://127.0.0.1:8000/api/lesson-notes/by_lesson/?lesson_id=${lessonId}`, {
+            method: 'GET',
+            headers: headers
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            const notesTextArea = document.getElementById(`notesText_${lessonId}`);
+            if (notesTextArea) {
+                notesTextArea.value = data.notes || '';
+            }
+        } else if (response.status === 200) {
+            // No notes found - this is normal
+            const notesTextArea = document.getElementById(`notesText_${lessonId}`);
+            if (notesTextArea) {
+                notesTextArea.value = '';
+            }
+        } else {
+            console.error('Failed to load notes:', response.status);
+        }
+    } catch (error) {
+        console.error('Error loading lesson notes:', error);
+        // Fallback to localStorage for offline mode
+        const notes = localStorage.getItem(`lesson_notes_${lessonId}`) || '';
+        const notesTextArea = document.getElementById(`notesText_${lessonId}`);
+        if (notesTextArea) {
+            notesTextArea.value = notes;
+        }
+    }
+}
+
+async function saveLessonNotes(lessonId) {
+    try {
+        const notesTextArea = document.getElementById(`notesText_${lessonId}`);
+        if (!notesTextArea) {
+            showAlert('Notes textarea not found!', 'error');
+            return;
+        }
+
+        const notesContent = notesTextArea.value;
+
+        if (!isAuthenticated()) {
+            // Save to localStorage as fallback
+            localStorage.setItem(`lesson_notes_${lessonId}`, notesContent);
+            showAlert('Notes saved locally (login to sync)!', 'warning');
+            return;
+        }
+
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            'Authorization': `Token ${token}`
+        };
+
+        const response = await fetch('http://127.0.0.1:8000/api/lesson-notes/save_notes/', {
+            method: 'POST',
+            headers: headers,
+            body: JSON.stringify({
+                lesson_id: lessonId,
+                notes: notesContent
+            })
+        });
+
+        if (response.ok) {
+            const data = await response.json();
+            showAlert('Notes saved successfully! 📝', 'success');
+            
+            // Also save to localStorage as backup
+            localStorage.setItem(`lesson_notes_${lessonId}`, notesContent);
+            
+            console.log('Notes saved:', data);
+        } else {
+            const errorData = await response.json();
+            console.error('Failed to save notes:', errorData);
+            
+            // Save to localStorage as fallback
+            localStorage.setItem(`lesson_notes_${lessonId}`, notesContent);
+            showAlert('Notes saved locally (failed to sync to server)', 'warning');
+        }
+    } catch (error) {
+        console.error('Error saving lesson notes:', error);
+        
+        // Fallback to localStorage
+        const notesTextArea = document.getElementById(`notesText_${lessonId}`);
+        if (notesTextArea) {
+            localStorage.setItem(`lesson_notes_${lessonId}`, notesTextArea.value);
+            showAlert('Notes saved locally (connection error)', 'warning');
+        }
+    }
+}
+
+// Utility functions
+function toggleLessonBookmark(lessonId) {
+    // Toggle bookmark (in real app, sync with backend)
+    const bookmarks = JSON.parse(localStorage.getItem('lesson_bookmarks') || '[]');
+    const index = bookmarks.indexOf(lessonId);
+    
+    if (index === -1) {
+        bookmarks.push(lessonId);
+        showAlert('Lesson bookmarked!', 'success');
+    } else {
+        bookmarks.splice(index, 1);
+        showAlert('Bookmark removed!', 'info');
+    }
+    
+    localStorage.setItem('lesson_bookmarks', JSON.stringify(bookmarks));
+}
+
+function openImageFullscreen(imageSrc) {
+    const fullscreenDiv = document.createElement('div');
+    fullscreenDiv.className = 'image-fullscreen-overlay';
+    
+    const img = document.createElement('img');
+    img.src = imageSrc;
+    img.alt = 'Fullscreen image';
+    
+    // Close on click anywhere or ESC key
+    const closeFullscreen = () => {
+        fullscreenDiv.remove();
+        document.removeEventListener('keydown', handleKeydown);
+    };
+    
+    const handleKeydown = (e) => {
+        if (e.key === 'Escape') {
+            closeFullscreen();
+        }
+    };
+    
+    fullscreenDiv.onclick = closeFullscreen;
+    document.addEventListener('keydown', handleKeydown);
+    
+    fullscreenDiv.appendChild(img);
+    document.body.appendChild(fullscreenDiv);
+    
+    // Prevent body scroll when fullscreen is open
+    document.body.style.overflow = 'hidden';
+    
+    // Restore body scroll when closed
+    const originalRemove = fullscreenDiv.remove;
+    fullscreenDiv.remove = function() {
+        document.body.style.overflow = '';
+        return originalRemove.call(this);
+    };
+}
+
+function closeLessonModal() {
+    const modal = document.querySelector('.lesson-modal-enhanced');
+    if (modal) {
+        modal.remove();
+    }
+}
+
+// Search and display utility functions
+function updateSearchResultsSummary(count) {
+    const summaryElement = document.getElementById('searchResultsSummary');
+    const resultsCountElement = document.getElementById('resultsCount');
+    
+    if (summaryElement && resultsCountElement) {
+        resultsCountElement.textContent = count;
+        summaryElement.style.display = count !== allLessons.length ? 'block' : 'none';
+    }
+}
+
+function hideSearchResultsSummary() {
+    const summaryElement = document.getElementById('searchResultsSummary');
+    if (summaryElement) {
+        summaryElement.style.display = 'none';
+    }
+}
+
+function showLoadingState() {
+    const lessonsList = document.getElementById('lessonsList');
+    if (lessonsList) {
+        lessonsList.innerHTML = `
+            <div class="loading-placeholder">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                <p>Loading lessons...</p>
+            </div>
+        `;
+    }
+}
+
+function hideLoadingState() {
+    // Loading state is automatically hidden when lessons are displayed
+}
+
+function showAlert(message, type = 'info') {
+    // Enhanced alert system
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    
+    // For now, use browser alert (you can replace with custom modal)
+    alert(`${alertTypes[type] || alertTypes.info} ${message}`);
+}
+
+// User interface management (inherited from previous pages)
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Enhanced logout function
+async function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Helper functions for continue learning actions
+function continueCourse(courseId) {
+    // Redirect to lessons page for specific course
+    window.location.href = `lessons.html?course=${courseId}`;
+}
+
+function viewCourseDetails(courseId) {
+    // Redirect to course details (you can create a dedicated course details page or modal)
+    window.location.href = `courses.html#course-${courseId}`;
+}
+
+// Debug function to check lesson progress
+function debugLessonProgress() {
+    console.log('Current lesson progress:', lessonProgress);
+    console.log('LocalStorage lesson progress:', JSON.parse(localStorage.getItem('lessonProgress') || '{}'));
+    console.log('Total lessons:', allLessons.length);
+    console.log('Completed lessons:', Object.keys(lessonProgress).filter(id => lessonProgress[id]?.completed).length);
+    
+    // Show progress for each lesson
+    allLessons.forEach(lesson => {
+        const progress = lessonProgress[lesson.id];
+        if (progress) {
+            console.log(`Lesson ${lesson.id} (${lesson.title}):`, progress);
+        }
+    });
+}
+
+// Test function to manually mark a lesson as complete (for debugging)
+function testMarkLessonComplete(lessonId) {
+    if (!lessonId && allLessons.length > 0) {
+        lessonId = allLessons[0].id; // Use first lesson as default
+    }
+    
+    console.log('Marking lesson', lessonId, 'as complete...');
+    
+    // Update progress
+    lessonProgress[lessonId] = {
+        ...lessonProgress[lessonId],
+        completed: true,
+        progress: 100,
+        completedAt: new Date().toISOString()
+    };
+    
+    // Save to localStorage
+    localStorage.setItem('lessonProgress', JSON.stringify(lessonProgress));
+    
+    // Refresh display
+    updateLearningDashboard();
+    displayLessons(filteredLessons);
+    
+    console.log('Lesson marked complete and UI updated');
+    debugLessonProgress();
+}
+
+// Make functions available globally
+window.logout = logout;
+window.debugLessonProgress = debugLessonProgress;
+window.testMarkLessonComplete = testMarkLessonComplete;
+
+// Alert function (if not already defined)
+if (typeof window.showAlert === 'undefined') {
+    window.showAlert = function(message, type = 'info') {
+        const alertTypes = {
+            'success': '✅',
+            'error': '❌',
+            'warning': '⚠️',
+            'info': 'ℹ️'
+        };
+        
+        alert(`${alertTypes[type] || alertTypes.info} ${message}`);
+    };
+}
+
+// File download functions are now defined in js/file-download-service.js
+// downloadLessonAsHTML: Downloads individual lessons as styled HTML files
+// downloadCourseAsFiles: Downloads complete courses as text files with all lessons
+// Files are automatically saved to the Downloads folder
+window.closeLessonModal = closeLessonModal;
+window.playLesson = playLesson;
+window.markLessonComplete = markLessonComplete;
+window.toggleLessonNotes = toggleLessonNotes;
+window.saveLessonNotes = saveLessonNotes;
+window.toggleLessonBookmark = toggleLessonBookmark;
+window.openImageFullscreen = openImageFullscreen;
+window.nextLesson = nextLesson;
+window.clearAllFilters = clearAllFilters;
+window.continueCourse = continueCourse;
+window.viewCourseDetails = viewCourseDetails;
+
+</script>
+</body>
+</html>

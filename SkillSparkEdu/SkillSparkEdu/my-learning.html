@@ -1,0 +1,1457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - My Learning</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item active" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Learning Header -->
+        <div class="learning-header">
+            <div class="header-main">
+                <div class="header-content">
+                    <div class="user-avatar">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="header-info">
+                        <div class="user-greeting">
+                            <h1 id="welcomeTitle">Welcome back, User!</h1>
+                            <p id="pageSubtitle">Track your progress and continue your learning journey</p>
+                        </div>
+                        <div class="settings-stats">
+                            <div class="stat-item" id="currentStreak">
+                                <i class="fas fa-fire"></i>
+                                <span>0 day streak</span>
+                            </div>
+                            <div class="stat-item" id="totalPoints">
+                                <i class="fas fa-star"></i>
+                                <span>0 points</span>
+                            </div>
+                            <div class="stat-item" id="memberSince">
+                                <i class="fas fa-calendar"></i>
+                                <span>Member since</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="shareProgressBtn">
+                        <i class="fas fa-share"></i> Share Progress
+                    </button>
+                    <button class="btn" id="setGoalBtn">
+                        <i class="fas fa-target"></i> Set Goal
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Analytics -->
+        <div class="learning-analytics">
+            <div class="section-header">
+                <h2>Learning Analytics</h2>
+                <p class="section-description">Track your progress and achievements</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="overview-number" id="coursesEnrolledCount">0</div>
+                    <div class="overview-label">Courses Enrolled</div>
+                </div>
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="overview-number" id="coursesCompletedCount">0</div>
+                    <div class="overview-label">Courses Completed</div>
+                </div>
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="overview-number" id="totalLearningHours">0h</div>
+                    <div class="overview-label">Learning Hours</div>
+                </div>
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="overview-number" id="achievementsCount">0</div>
+                    <div class="overview-label">Achievements</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Enrolled Courses -->
+        <div class="enrolled-courses">
+            <div class="section-header">
+                <h2>My Enrolled Courses</h2>
+                <p class="section-description">Continue your learning journey</p>
+            </div>
+            <div class="courses-filters">
+                <select class="btn btn-outline" id="courseStatusFilter">
+                    <option value="all">All Courses</option>
+                    <option value="in-progress">In Progress</option>
+                    <option value="completed">Completed</option>
+                    <option value="not-started">Not Started</option>
+                </select>
+                <select class="btn btn-outline" id="courseSortFilter">
+                    <option value="recent">Recently Accessed</option>
+                    <option value="progress">By Progress</option>
+                    <option value="name">By Name</option>
+                    <option value="enrolled">By Enrollment Date</option>
+                </select>
+            </div>
+            <div class="course-grid" id="enrolledCoursesGrid">
+                <!-- Dynamic course cards will be loaded here -->
+                <div class="loading-placeholder">
+                    <div class="loading-spinner"></div>
+                    <p>Loading your courses...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div class="achievements-section">
+            <div class="section-header">
+                <h2>Achievements & Certificates</h2>
+                <p class="section-description">Unlock badges and earn certificates as you progress</p>
+            </div>
+            <div class="achievements-showcase">
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-rocket" style="color: #667eea;"></i>
+                    </div>
+                    <div class="badge-name">First Steps</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-fire" style="color: #ff4757;"></i>
+                    </div>
+                    <div class="badge-name">Learning Streak</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-trophy" style="color: #ffc107;"></i>
+                    </div>
+                    <div class="badge-name">Course Master</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-medal" style="color: #28a745;"></i>
+                    </div>
+                    <div class="badge-name">Quick Learner</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-star" style="color: #6f42c1;"></i>
+                    </div>
+                    <div class="badge-name">Top Student</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-brain" style="color: #fd7e14;"></i>
+                    </div>
+                    <div class="badge-name">Knowledge Seeker</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Goals -->
+        <div class="learning-goals">
+            <div class="section-header">
+                <h2>Learning Goals</h2>
+                <p class="section-description">Set and track your learning objectives</p>
+            </div>
+            <div class="goals-list">
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>Complete JavaScript Fundamentals</h4>
+                        <p>Master the basics of JavaScript programming</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">75%</div>
+                    </div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>Build First Web Application</h4>
+                        <p>Create a complete web application from scratch</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">30%</div>
+                    </div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>Maintain 30-Day Learning Streak</h4>
+                        <p>Study consistently for 30 consecutive days</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">47%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommendations -->
+        <div class="recommendations">
+            <div class="section-header">
+                <h2>Recommended for You</h2>
+                <p class="section-description">Personalized course suggestions based on your progress</p>
+            </div>
+            <div class="recommendations-grid">
+                <div class="recommendation-card">
+                    <div class="recommendation-tag">Course</div>
+                    <h4>Advanced JavaScript Patterns</h4>
+                    <p>Take your JavaScript skills to the next level with advanced patterns and techniques.</p>
+                    <button class="btn btn-sm">Explore Course</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-tag">Skill</div>
+                    <h4>CSS Grid Mastery</h4>
+                    <p>Learn modern layout techniques with CSS Grid and Flexbox.</p>
+                    <button class="btn btn-sm">Start Learning</button>
+                </div>
+                <div class="recommendation-card">
+                    <div class="recommendation-tag">Project</div>
+                    <h4>Build a Portfolio Website</h4>
+                    <p>Create a professional portfolio to showcase your skills and projects.</p>
+                    <button class="btn btn-sm">Get Started</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Journey -->
+        <div class="learning-journey">
+            <div class="section-header">
+                <h2>Your Learning Journey</h2>
+                <p class="section-description">Visualize your progress and milestones</p>
+            </div>
+            <div class="journey-visualization">
+                <div class="journey-placeholder">
+                    <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 1rem; color: #667eea;"></i>
+                    <h3>Your Learning Path</h3>
+                    <p>Track your progress through courses, achievements, and milestones as you advance in your learning journey.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()">Help Center</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+<script src="script.js"></script>
+<script>
+// Global variables for my-learning dashboard
+let userProfile = null;
+let enrolledCourses = [];
+let userProgress = {};
+let userAchievements = [];
+let learningGoals = [];
+let learningAnalytics = {};
+let currentTimePeriod = 'week';
+
+// Initialize my-learning page with comprehensive backend integration
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    
+    // For demo purposes, bypass authentication and show dashboard
+    // In production, uncomment the authentication check
+    /*
+    if (!isAuthenticated()) {
+        showUnauthenticatedState();
+        return;
+    }
+    */
+    
+    await initializeLearningDashboard();
+    setupEventListeners();
+});
+
+// Show unauthenticated state with preview
+function showUnauthenticatedState() {
+    const mainContent = document.getElementById('mainContent');
+    mainContent.innerHTML = `
+        <!-- Learning Header -->
+        <div class="learning-header">
+            <div class="header-main">
+                <div class="header-content">
+                    <div class="user-avatar">
+                        <div class="avatar-circle">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                    </div>
+                    <div class="header-info">
+                        <div class="user-greeting">
+                            <h1>Welcome to Your Learning Dashboard</h1>
+                        </div>
+                        <p style="opacity: 0.9; margin-bottom: 20px;">Please login to access your personalized learning analytics, progress tracking, and achievements.</p>
+                        <div class="learning-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-chart-line"></i>
+                                <span>Personal Analytics</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-trophy"></i>
+                                <span>Achievement Tracking</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-target"></i>
+                                <span>Goal Setting</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-certificate"></i>
+                                <span>Certificates</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <a href="login.html" class="btn">Login</a>
+                    <a href="register.html" class="btn btn-outline">Create Account</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Demo Analytics -->
+        <div class="learning-analytics">
+            <div class="section-header">
+                <h2>Learning Analytics Dashboard</h2>
+                <p class="section-description">Track your progress, achievements, and learning goals in one place</p>
+            </div>
+            <div class="analytics-grid">
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="overview-number">12</div>
+                    <div class="overview-label">Courses Available</div>
+                </div>
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="overview-number">45h</div>
+                    <div class="overview-label">Learning Content</div>
+                </div>
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="overview-number">24</div>
+                    <div class="overview-label">Achievements</div>
+                </div>
+                <div class="analytics-item">
+                    <div class="overview-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="overview-number">1.2K</div>
+                    <div class="overview-label">Active Learners</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Demo Achievements -->
+        <div class="achievements-section">
+            <div class="section-header">
+                <h2>Unlock Achievements</h2>
+                <p class="section-description">Earn badges and certificates as you progress through your learning journey</p>
+            </div>
+            <div class="achievements-showcase">
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-rocket" style="color: #667eea;"></i>
+                    </div>
+                    <div class="badge-name">First Steps</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-fire" style="color: #ff4757;"></i>
+                    </div>
+                    <div class="badge-name">7-Day Streak</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-trophy" style="color: #ffc107;"></i>
+                    </div>
+                    <div class="badge-name">Course Master</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-medal" style="color: #28a745;"></i>
+                    </div>
+                    <div class="badge-name">Quick Learner</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-star" style="color: #6f42c1;"></i>
+                    </div>
+                    <div class="badge-name">Top Student</div>
+                </div>
+                <div class="achievement-badge">
+                    <div class="badge-icon">
+                        <i class="fas fa-brain" style="color: #fd7e14;"></i>
+                    </div>
+                    <div class="badge-name">Knowledge Seeker</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Demo Goals -->
+        <div class="learning-goals">
+            <div class="section-header">
+                <h2>Set Learning Goals</h2>
+                <p class="section-description">Create and track personalized learning objectives</p>
+            </div>
+            <div class="goals-list">
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>Complete JavaScript Fundamentals</h4>
+                        <p>Master the basics of JavaScript programming</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">0%</div>
+                    </div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>Build First Web Application</h4>
+                        <p>Create a complete web application from scratch</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">0%</div>
+                    </div>
+                </div>
+                <div class="goal-item">
+                    <div class="goal-info">
+                        <h4>Maintain 30-Day Learning Streak</h4>
+                        <p>Study consistently for 30 consecutive days</p>
+                    </div>
+                    <div class="goal-progress">
+                        <div class="goal-percentage">0%</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Demo Journey -->
+        <div class="learning-journey">
+            <div class="section-header">
+                <h2>Your Learning Journey</h2>
+                <p class="section-description">Visualize your progress and milestones</p>
+            </div>
+            <div class="journey-visualization">
+                <div class="journey-placeholder">
+                    <i class="fas fa-map" style="font-size: 3rem; margin-bottom: 1rem; color: #667eea;"></i>
+                    <h3>Your Journey Starts Here</h3>
+                    <p>Login to see your personalized learning path, track progress, and unlock achievements as you advance through courses.</p>
+                    <div style="margin-top: 20px;">
+                        <a href="login.html" class="btn">Get Started</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Main initialization function
+async function initializeLearningDashboard() {
+    try {
+        showLoadingStates();
+        
+        // Load user profile and courses data first
+        userProfile = await loadUserProfile();
+        enrolledCourses = await loadEnrolledCourses();
+        
+        // Now load analytics that depend on courses data
+        learningAnalytics = await loadLearningAnalytics();
+        
+        // Update all dashboard sections
+        await updateWelcomeSection();
+        await updateAnalyticsDashboard();
+        await displayEnrolledCourses();
+        
+        hideLoadingStates();
+        console.log('Learning dashboard initialized successfully');
+        
+    } catch (error) {
+        console.error('Failed to initialize learning dashboard:', error);
+        showAlert('Failed to load dashboard data. Please refresh the page.', 'error');
+        hideLoadingStates();
+    }
+}
+
+// Load user profile and progress data
+async function loadUserProfile() {
+    try {
+        // Check if API is available
+        if (typeof API !== 'undefined' && API.users) {
+            const profile = await API.users.getProfile();
+            if (profile && profile.enrollments) {
+                // Build progress tracking from enrollments
+                profile.enrollments.forEach(enrollment => {
+                    userProgress[enrollment.course_id] = {
+                        progress: enrollment.progress_percentage || 0,
+                        completed: enrollment.completed || false,
+                        enrolledAt: enrollment.enrolled_at,
+                        lastAccessed: enrollment.last_accessed || new Date().toISOString()
+                    };
+                });
+            }
+            return profile;
+        } else {
+            // Return demo profile data if API not available
+            return createDemoProfile();
+        }
+    } catch (error) {
+        console.error('Error loading user profile:', error);
+        // Fallback to demo data
+        return createDemoProfile();
+    }
+}
+
+// Create demo profile for testing
+function createDemoProfile() {
+    const demoProfile = {
+        id: 'demo-user',
+        username: 'NamitJain',
+        email: 'namit@skillspark.com',
+        date_joined: new Date(Date.now() - 45 * 24 * 60 * 60 * 1000).toISOString(), // 45 days ago
+        enrollments: [
+            {
+                course_id: 1,
+                progress_percentage: 75,
+                completed: false,
+                enrolled_at: new Date(Date.now() - 30 * 24 * 60 * 60 * 1000).toISOString(),
+                last_accessed: new Date(Date.now() - 1 * 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                course_id: 2,
+                progress_percentage: 100,
+                completed: true,
+                enrolled_at: new Date(Date.now() - 20 * 24 * 60 * 60 * 1000).toISOString(),
+                last_accessed: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                course_id: 3,
+                progress_percentage: 30,
+                completed: false,
+                enrolled_at: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                last_accessed: new Date(Date.now() - 3 * 24 * 60 * 60 * 1000).toISOString()
+            },
+            {
+                course_id: 4,
+                progress_percentage: 0,
+                completed: false,
+                enrolled_at: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                last_accessed: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString()
+            }
+        ]
+    };
+    
+    // Build progress tracking from enrollments
+    demoProfile.enrollments.forEach(enrollment => {
+        userProgress[enrollment.course_id] = {
+            progress: enrollment.progress_percentage || 0,
+            completed: enrollment.completed || false,
+            enrolledAt: enrollment.enrolled_at,
+            lastAccessed: enrollment.last_accessed || new Date().toISOString()
+        };
+    });
+    
+    return demoProfile;
+}
+
+// Load enrolled courses data
+async function loadEnrolledCourses() {
+    if (!userProfile || !userProfile.enrollments) return [];
+    
+    try {
+        // Check if API is available
+        if (typeof API !== 'undefined' && API.courses) {
+            const coursePromises = userProfile.enrollments.map(enrollment => 
+                API.courses.getById(enrollment.course_id)
+            );
+            const courses = await Promise.all(coursePromises);
+            
+            return courses.map((course, index) => ({
+                ...course,
+                enrollment: userProfile.enrollments[index],
+                progress: userProgress[course.id] || { progress: 0, completed: false }
+            }));
+        } else {
+            // Return demo courses data
+            return createDemoCourses();
+        }
+    } catch (error) {
+        console.error('Error loading enrolled courses:', error);
+        // Fallback to demo data
+        return createDemoCourses();
+    }
+}
+
+// Create demo courses for testing
+function createDemoCourses() {
+    const demoCourses = [
+        {
+            id: 1,
+            name: 'JavaScript Fundamentals',
+            description: 'Learn the basics of JavaScript programming including variables, functions, objects, and ES6 features.',
+            duration: '8 hours',
+            category: 'Programming',
+            difficulty: 'Beginner',
+            instructor: 'Sarah Johnson'
+        },
+        {
+            id: 2,
+            name: 'React Development Complete Guide',
+            description: 'Master React.js development with hooks, state management, and modern patterns.',
+            duration: '12 hours',
+            category: 'Web Development',
+            difficulty: 'Intermediate',
+            instructor: 'Michael Chen'
+        },
+        {
+            id: 3,
+            name: 'CSS Grid and Flexbox Mastery',
+            description: 'Create responsive layouts with modern CSS Grid and Flexbox techniques.',
+            duration: '6 hours',
+            category: 'Web Design',
+            difficulty: 'Intermediate',
+            instructor: 'Emily Rodriguez'
+        },
+        {
+            id: 4,
+            name: 'Node.js Backend Development',
+            description: 'Build scalable backend applications with Node.js, Express, and databases.',
+            duration: '15 hours',
+            category: 'Backend Development',
+            difficulty: 'Advanced',
+            instructor: 'David Park'
+        }
+    ];
+    
+    return demoCourses.map((course, index) => ({
+        ...course,
+        enrollment: userProfile.enrollments[index],
+        progress: userProgress[course.id] || { progress: 0, completed: false }
+    }));
+}
+
+// Load learning analytics (mock data - in real app from backend)
+async function loadLearningAnalytics() {
+    // In a real application, this would fetch analytics from the backend
+    return {
+        totalLearningHours: calculateTotalLearningHours(),
+        weeklyActivity: generateWeeklyActivity(),
+        completionRate: calculateCompletionRate(),
+        streak: calculateStreak(),
+        achievements: generateMockAchievements(),
+        goals: generateMockGoals()
+    };
+}
+
+// Update welcome section with personalized greeting
+async function updateWelcomeSection() {
+    const welcomeTitle = document.getElementById('welcomeTitle');
+    const pageSubtitle = document.getElementById('pageSubtitle');
+    const currentStreak = document.getElementById('currentStreak');
+    const totalPoints = document.getElementById('totalPoints');
+    const memberSince = document.getElementById('memberSince');
+    
+    if (userProfile && welcomeTitle) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userProfile.username || 'Learner';
+        
+        // Personalized greeting based on time of day
+        const hour = new Date().getHours();
+        let greeting = 'Welcome back';
+        if (hour < 12) greeting = 'Good morning';
+        else if (hour < 17) greeting = 'Good afternoon';
+        else greeting = 'Good evening';
+        
+        welcomeTitle.textContent = `${greeting}, ${username}!`;
+        
+        // Dynamic subtitle based on progress
+        const totalCourses = enrolledCourses.length;
+        const completedCourses = enrolledCourses.filter(c => c.progress.completed).length;
+        
+        if (pageSubtitle) {
+            if (completedCourses > 0) {
+                pageSubtitle.textContent = `You've completed ${completedCourses} of ${totalCourses} courses. Keep up the great work!`;
+            } else if (totalCourses > 0) {
+                pageSubtitle.textContent = `You're enrolled in ${totalCourses} courses. Let's continue learning!`;
+            } else {
+                pageSubtitle.textContent = 'Ready to start your learning journey?';
+            }
+        }
+        
+        // Update mini stats with new structure
+        if (currentStreak) {
+            const streakSpan = currentStreak.querySelector('span');
+            if (streakSpan) {
+                streakSpan.textContent = `${learningAnalytics.streak || 0} day streak`;
+            }
+        }
+        
+        if (totalPoints) {
+            const pointsSpan = totalPoints.querySelector('span');
+            if (pointsSpan) {
+                pointsSpan.textContent = `${calculateTotalPoints()} points`;
+            }
+        }
+        
+        if (memberSince && userProfile.date_joined) {
+            const joinDate = new Date(userProfile.date_joined);
+            const memberSpan = memberSince.querySelector('span');
+            if (memberSpan) {
+                memberSpan.textContent = `Member since ${joinDate.toLocaleDateString('en-US', { month: 'short', year: 'numeric' })}`;
+            }
+        }
+    }
+}
+
+// Update analytics dashboard
+async function updateAnalyticsDashboard() {
+    // Update analytics numbers
+    updateAnalyticsNumbers();
+}
+
+// Update analytics numbers
+function updateAnalyticsNumbers() {
+    const coursesEnrolledCount = document.getElementById('coursesEnrolledCount');
+    const coursesCompletedCount = document.getElementById('coursesCompletedCount');
+    const totalLearningHours = document.getElementById('totalLearningHours');
+    const achievementsCount = document.getElementById('achievementsCount');
+    
+    const totalCourses = enrolledCourses.length;
+    const completedCourses = enrolledCourses.filter(c => c.progress.completed).length;
+    
+    if (coursesEnrolledCount) {
+        coursesEnrolledCount.textContent = totalCourses;
+    }
+    
+    if (coursesCompletedCount) {
+        coursesCompletedCount.textContent = completedCourses;
+    }
+    
+    if (totalLearningHours) {
+        totalLearningHours.textContent = `${learningAnalytics.totalLearningHours || 0}h`;
+    }
+    
+    if (achievementsCount) {
+        const achievements = generateMockAchievements().filter(a => a.unlocked);
+        achievementsCount.textContent = achievements.length;
+    }
+}
+
+
+// Display enrolled courses with enhanced features
+async function displayEnrolledCourses() {
+    const coursesGrid = document.getElementById('enrolledCoursesGrid');
+    
+    if (enrolledCourses.length === 0) {
+        coursesGrid.innerHTML = `
+            <div class="no-courses" style="grid-column: 1 / -1;">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>No Enrolled Courses</h3>
+                <p>Start your learning journey by enrolling in courses that interest you.</p>
+                <a href="courses.html" class="btn">Explore Courses</a>
+            </div>
+        `;
+        return;
+    }
+    
+    coursesGrid.innerHTML = '';
+    
+    // Sort courses based on selected filter
+    const sortedCourses = sortCourses([...enrolledCourses]);
+    
+    sortedCourses.forEach(course => {
+        const courseCard = createEnhancedCourseCard(course);
+        coursesGrid.appendChild(courseCard);
+    });
+}
+
+// Create enhanced course card
+function createEnhancedCourseCard(course) {
+    const card = document.createElement('div');
+    card.className = 'course-card';
+    
+    const progress = course.progress;
+    const isCompleted = progress.completed;
+    const isInProgress = progress.progress > 0 && !isCompleted;
+    const isNotStarted = progress.progress === 0;
+    
+    let statusClass = 'not-started';
+    let statusText = 'Not Started';
+    let statusIcon = 'fas fa-clock';
+    let statusColor = '#6c757d';
+    
+    if (isCompleted) {
+        statusClass = 'completed';
+        statusText = 'Completed';
+        statusIcon = 'fas fa-check-circle';
+        statusColor = '#28a745';
+    } else if (isInProgress) {
+        statusClass = 'in-progress';
+        statusText = 'In Progress';
+        statusIcon = 'fas fa-play-circle';
+        statusColor = '#667eea';
+    }
+    
+    card.innerHTML = `
+        <div class="course-thumbnail">
+            <div class="course-image-placeholder">
+                <i class="fas fa-book" style="font-size: 2rem; color: white;"></i>
+            </div>
+            <div class="course-badges">
+                <span class="badge ${statusClass}" style="background: ${statusColor};">
+                    <i class="${statusIcon}"></i> ${statusText}
+                </span>
+            </div>
+        </div>
+        
+        <div class="course-content">
+            <div class="course-header">
+                <h3>${course.name}</h3>
+                <div class="course-meta">
+                    <span><i class="fas fa-user"></i> ${course.instructor || 'Instructor'}</span>
+                    ${course.duration ? `<span><i class="fas fa-clock"></i> ${course.duration}</span>` : ''}
+                </div>
+            </div>
+            
+            <p class="course-description">${course.description || 'Continue your learning journey with this course.'}</p>
+            
+            <div class="course-progress">
+                <div class="progress-info">
+                    <span>Progress: ${Math.round(progress.progress)}%</span>
+                    <small>Last accessed: ${formatLastAccessed(progress.lastAccessed)}</small>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${progress.progress}%; background: ${statusColor};"></div>
+                </div>
+            </div>
+            
+            <div class="course-actions">
+                ${!isCompleted ? `
+                    <a href="lessons.html?course=${course.id}" class="btn">
+                        <i class="fas fa-play"></i> ${isInProgress ? 'Continue' : 'Start'}
+                    </a>
+                ` : `
+                    <button class="btn" onclick="downloadCertificate(${course.id})" style="background: #28a745;">
+                        <i class="fas fa-download"></i> Certificate
+                    </button>
+                `}
+                <button class="btn btn-outline" onclick="viewCourseDetails(${course.id})">
+                    <i class="fas fa-info"></i> Details
+                </button>
+            </div>
+        </div>
+    `;
+    
+    return card;
+}
+
+
+// Setup event listeners
+function setupEventListeners() {
+    // Course filters
+    const statusFilter = document.getElementById('courseStatusFilter');
+    const sortFilter = document.getElementById('courseSortFilter');
+    
+    if (statusFilter) {
+        statusFilter.addEventListener('change', handleCourseFiltering);
+    }
+    
+    if (sortFilter) {
+        sortFilter.addEventListener('change', handleCourseFiltering);
+    }
+    
+    // Time period selectors
+    document.querySelectorAll('.time-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.time-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            currentTimePeriod = this.getAttribute('data-period');
+            updateAnalyticsDashboard();
+        });
+    });
+    
+    // Header action buttons
+    const shareProgressBtn = document.getElementById('shareProgressBtn');
+    const setGoalBtn = document.getElementById('setGoalBtn');
+    
+    if (shareProgressBtn) {
+        shareProgressBtn.addEventListener('click', shareProgress);
+    }
+    
+    if (setGoalBtn) {
+        setGoalBtn.addEventListener('click', openGoalModal);
+    }
+}
+
+// Utility functions
+function sortCourses(courses) {
+    const sortFilter = document.getElementById('courseSortFilter');
+    const sortBy = sortFilter ? sortFilter.value : 'recent';
+    
+    switch (sortBy) {
+        case 'progress':
+            return courses.sort((a, b) => b.progress.progress - a.progress.progress);
+        case 'name':
+            return courses.sort((a, b) => a.name.localeCompare(b.name));
+        case 'enrolled':
+            return courses.sort((a, b) => new Date(b.enrollment.enrolled_at) - new Date(a.enrollment.enrolled_at));
+        case 'recent':
+        default:
+            return courses.sort((a, b) => new Date(b.progress.lastAccessed) - new Date(a.progress.lastAccessed));
+    }
+}
+
+function handleCourseFiltering() {
+    const statusFilter = document.getElementById('courseStatusFilter');
+    const filterValue = statusFilter ? statusFilter.value : 'all';
+    
+    let filteredCourses = [...enrolledCourses];
+    
+    if (filterValue !== 'all') {
+        filteredCourses = filteredCourses.filter(course => {
+            switch (filterValue) {
+                case 'completed':
+                    return course.progress.completed;
+                case 'in-progress':
+                    return course.progress.progress > 0 && !course.progress.completed;
+                case 'not-started':
+                    return course.progress.progress === 0;
+                default:
+                    return true;
+            }
+        });
+    }
+    
+    displayFilteredCourses(filteredCourses);
+}
+
+function displayFilteredCourses(courses) {
+    const coursesGrid = document.getElementById('enrolledCoursesGrid');
+    
+    coursesGrid.innerHTML = '';
+    
+    if (courses.length === 0) {
+        coursesGrid.innerHTML = `
+            <div class="no-courses-message" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                <i class="fas fa-filter"></i>
+                <h4>No courses match your filter</h4>
+                <p>Try adjusting your filter criteria.</p>
+            </div>
+        `;
+        return;
+    }
+    
+    const sortedCourses = sortCourses(courses);
+    sortedCourses.forEach(course => {
+        const courseCard = createEnhancedCourseCard(course);
+        coursesGrid.appendChild(courseCard);
+    });
+}
+
+// Mock data generators (in real app, these would come from backend)
+function generateMockAchievements() {
+    const hasEnrolledCourses = enrolledCourses && enrolledCourses.length > 0;
+    const hasCompletedCourses = hasEnrolledCourses && enrolledCourses.some(c => c.progress?.completed);
+    
+    return [
+        {
+            id: 1,
+            name: 'First Steps',
+            description: 'Enrolled in your first course',
+            icon: 'fas fa-baby-carriage',
+            color: '#667eea',
+            points: 10,
+            unlocked: hasEnrolledCourses,
+            earnedDate: '2 days ago'
+        },
+        {
+            id: 2,
+            name: 'Quick Learner',
+            description: 'Completed first lesson',
+            icon: 'fas fa-rocket',
+            color: '#28a745',
+            points: 25,
+            unlocked: hasEnrolledCourses,
+            earnedDate: '1 day ago'
+        },
+        {
+            id: 3,
+            name: 'Dedicated Student',
+            description: '7-day learning streak',
+            icon: 'fas fa-fire',
+            color: '#ff4757',
+            points: 50,
+            unlocked: hasEnrolledCourses,
+            earnedDate: 'Today'
+        },
+        {
+            id: 4,
+            name: 'Course Master',
+            description: 'Complete your first course',
+            icon: 'fas fa-trophy',
+            color: '#ffc107',
+            points: 100,
+            unlocked: hasCompletedCourses,
+            earnedDate: hasCompletedCourses ? 'Recently' : ''
+        }
+    ];
+}
+
+function generateMockGoals() {
+    if (!enrolledCourses || enrolledCourses.length === 0) return [];
+    
+    return [
+        {
+            id: 'goal_1',
+            title: 'Complete React Course',
+            description: 'Finish the React Development Fundamentals course by end of month',
+            type: 'Course Completion',
+            progress: 45,
+            timeLeft: '15 days',
+            deadline: '2025-02-01'
+        },
+        {
+            id: 'goal_2',
+            title: 'Study Streak',
+            description: 'Maintain a 30-day learning streak',
+            type: 'Habit Building',
+            progress: 23,
+            timeLeft: '7 days',
+            deadline: '2025-01-30'
+        }
+    ];
+}
+
+async function generateRecommendations() {
+    const recommendations = [];
+    
+    if (!enrolledCourses || enrolledCourses.length === 0) {
+        // Default recommendations for new users
+        recommendations.push({
+            title: 'Start Your Learning Journey',
+            description: 'Explore our popular courses to begin learning',
+            type: 'Getting Started',
+            reason: 'Perfect for beginners',
+            action: 'window.location.href="courses.html"',
+            actionText: 'Browse Courses'
+        });
+        return recommendations;
+    }
+    
+    // Based on enrolled courses
+    if (enrolledCourses.some(c => c.name && c.name.toLowerCase().includes('javascript'))) {
+        recommendations.push({
+            title: 'Advanced JavaScript Patterns',
+            description: 'Take your JavaScript skills to the next level',
+            type: 'Course',
+            reason: 'Based on your JavaScript progress',
+            action: 'window.location.href="courses.html"',
+            actionText: 'Explore'
+        });
+    }
+    
+    // Based on completion rate
+    const avgProgress = enrolledCourses.length > 0 
+        ? enrolledCourses.reduce((sum, c) => sum + (c.progress?.progress || 0), 0) / enrolledCourses.length 
+        : 0;
+    
+    if (avgProgress > 70) {
+        recommendations.push({
+            title: 'Challenge Yourself',
+            description: 'Try an advanced-level course in your area of interest',
+            type: 'Difficulty',
+            reason: 'You\'re doing great! Ready for more?',
+            action: 'window.location.href="courses.html"',
+            actionText: 'Browse Advanced'
+        });
+    } else if (enrolledCourses.length > 0) {
+        recommendations.push({
+            title: 'Keep Learning',
+            description: 'Continue with your current courses to build momentum',
+            type: 'Progress',
+            reason: 'Consistency is key to success',
+            action: 'window.location.href="lessons.html"',
+            actionText: 'Continue Learning'
+        });
+    }
+    
+    return recommendations;
+}
+
+function generateTimelineEvents() {
+    const events = [];
+    
+    if (!enrolledCourses || enrolledCourses.length === 0) {
+        // Default event for new users
+        events.push({
+            type: 'welcome',
+            title: 'Welcome to SkillSpark',
+            description: 'Your learning journey begins here',
+            date: 'Today',
+            icon: 'fas fa-rocket',
+            action: `window.location.href='courses.html'`,
+            actionText: 'Start Learning'
+        });
+        return events;
+    }
+    
+    // Add enrollment events
+    enrolledCourses.forEach(course => {
+        events.push({
+            type: 'enrollment',
+            title: 'Enrolled in Course',
+            description: `Started learning ${course.name}`,
+            date: formatDate(course.enrollment?.enrolled_at),
+            icon: 'fas fa-play-circle',
+            action: `window.location.href='lessons.html?course=${course.id}'`,
+            actionText: 'Continue'
+        });
+    });
+    
+    // Add completion events
+    const completedCourses = enrolledCourses.filter(c => c.progress?.completed);
+    completedCourses.forEach(course => {
+        events.push({
+            type: 'completion',
+            title: 'Course Completed',
+            description: `Successfully completed ${course.name}`,
+            date: 'Recently',
+            icon: 'fas fa-check-circle',
+            action: `downloadCertificate(${course.id})`,
+            actionText: 'Download Certificate'
+        });
+    });
+    
+    // Sort by date (newest first) and return max 5 events
+    return events.slice(0, 5);
+}
+
+// Utility functions
+function calculateTotalLearningHours() {
+    if (!enrolledCourses || enrolledCourses.length === 0) return 0;
+    return Math.floor(enrolledCourses.reduce((total, course) => {
+        return total + ((course.progress?.progress || 0) * 0.5); // Rough estimate
+    }, 0));
+}
+
+function generateWeeklyActivity() {
+    // Generate mock weekly activity (0-4 hours per day)
+    return [2, 1, 3, 0, 2, 1, 4]; // Mon-Sun
+}
+
+function calculateCompletionRate() {
+    if (!enrolledCourses || enrolledCourses.length === 0) return 0;
+    const completed = enrolledCourses.filter(c => c.progress?.completed).length;
+    return Math.round((completed / enrolledCourses.length) * 100);
+}
+
+function calculateStreak() {
+    // Mock streak calculation (in real app, from backend)
+    if (!enrolledCourses || enrolledCourses.length === 0) return 0;
+    return Math.floor(Math.random() * 30) + 1;
+}
+
+function calculateTotalPoints() {
+    return generateMockAchievements().filter(a => a.unlocked).reduce((sum, a) => sum + a.points, 0);
+}
+
+function formatDate(dateString) {
+    if (!dateString) return 'Recently';
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+}
+
+function formatLastAccessed(dateString) {
+    if (!dateString) return 'Never';
+    const date = new Date(dateString);
+    const now = new Date();
+    const diffTime = Math.abs(now - date);
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+    
+    if (diffDays === 1) return 'Today';
+    if (diffDays === 2) return 'Yesterday';
+    if (diffDays <= 7) return `${diffDays} days ago`;
+    return date.toLocaleDateString();
+}
+
+// Action functions
+function shareProgress() {
+    const shareText = `I'm learning on SkillSpark! \n\n📚 ${enrolledCourses.length} courses enrolled\n✅ ${enrolledCourses.filter(c => c.progress.completed).length} completed\n🎯 ${calculateTotalPoints()} points earned\n\nJoin me: ${window.location.origin}`;
+    
+    if (navigator.share) {
+        navigator.share({
+            title: 'My Learning Progress',
+            text: shareText
+        });
+    } else {
+        navigator.clipboard.writeText(shareText).then(() => {
+            showAlert('Progress summary copied to clipboard!', 'success');
+        });
+    }
+}
+
+function openGoalModal() {
+    showAlert('Goal setting feature coming soon!', 'info');
+}
+
+function downloadCertificate(courseId) {
+    showAlert('Certificate download feature coming soon!', 'info');
+}
+
+function viewCourseDetails(courseId) {
+    const course = enrolledCourses.find(c => c.id == courseId);
+    if (course) {
+        showAlert(`Course: ${course.name}\n\nProgress: ${course.progress.progress}%\nStatus: ${course.progress.completed ? 'Completed' : 'In Progress'}\n\nClick OK to view lessons.`, 'info');
+        setTimeout(() => {
+            window.location.href = `lessons.html?course=${courseId}`;
+        }, 1000);
+    }
+}
+
+function updateGoal(goalId) {
+    showAlert('Goal update feature coming soon!', 'info');
+}
+
+function deleteGoal(goalId) {
+    showAlert('Goal delete feature coming soon!', 'info');
+}
+
+// Loading states
+function showLoadingStates() {
+    const loadingElements = document.querySelectorAll('.loading-placeholder');
+    loadingElements.forEach(el => {
+        el.style.display = 'block';
+    });
+}
+
+function hideLoadingStates() {
+    const loadingElements = document.querySelectorAll('.loading-placeholder');
+    loadingElements.forEach(el => {
+        el.style.display = 'none';
+    });
+}
+
+function showAlert(message, type = 'info') {
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    
+    alert(`${alertTypes[type] || alertTypes.info} ${message}`);
+}
+
+// User interface management
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Enhanced logout function
+async function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Make functions available globally
+window.logout = logout;
+window.viewCourseDetails = viewCourseDetails;
+window.downloadCertificate = downloadCertificate;
+window.openGoalModal = openGoalModal;
+window.shareProgress = shareProgress;
+window.updateGoal = updateGoal;
+window.deleteGoal = deleteGoal;
+
+</script>
+</body>
+</html>

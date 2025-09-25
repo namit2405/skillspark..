@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkillSpark - Assessments</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item active" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+<span>Assessments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <div class="header-content">
+                <div class="header-info">
+<h1 class="page-title">Assessments</h1>
+<p class="page-subtitle" id="assignmentSubtitle">Complete assessments and quizzes to test your knowledge</p>
+                    <div class="quick-stats">
+                        <span id="urgentCount" class="urgent-indicator"><i class="fas fa-exclamation-triangle"></i> 0 due soon</span>
+                        <span id="overallProgress"><i class="fas fa-chart-line"></i> 0% completion rate</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Assignment Dashboard -->
+        <div class="content-section">
+<h2 class="section-title">Assessment Dashboard</h2>
+            <div class="assignment-analytics">
+                <div class="analytics-card primary">
+                    <div class="card-header">
+                        <h3>Assessment Progress</h3>
+                        <span class="period-selector" id="analyticsPeriod">This Week</span>
+                    </div>
+                    <div class="progress-overview">
+                        <div class="progress-circle-large">
+                            <svg viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" stroke="#e9ecef" stroke-width="8" fill="none"></circle>
+                                <circle cx="50" cy="50" r="40" stroke="#28a745" stroke-width="8" fill="none" 
+                                        id="assignmentProgressCircle" stroke-dasharray="251.2" stroke-dashoffset="251.2" 
+                                        transform="rotate(-90 50 50)" class="progress-animated"></circle>
+                            </svg>
+                            <div class="progress-center">
+                                <span class="progress-percentage" id="assignmentProgressText">0%</span>
+                                <small>Completed</small>
+                            </div>
+                        </div>
+                        <div class="progress-stats">
+                            <div class="stat-row">
+                                <span>Total Assessments</span>
+                                <span id="totalAssignments">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Completed</span>
+                                <span id="completedAssignments">0</span>
+                            </div>
+                            <div class="stat-row">
+                                <span>Average Score</span>
+                                <span id="averageScore">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="content-section">
+            <div class="section-header">
+<h2 class="section-title">My Assessments</h2>
+                <div class="assignment-controls">
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Results Summary -->
+            <div class="results-summary" id="resultsSummary" style="display: none;">
+                <p><span id="resultsCount">0</span> assignments found</p>
+            </div>
+        </div>
+
+        <!-- Assignment Lists -->
+
+        <!-- Interactive Assignment Calendar -->
+        <div class="content-section calendar-section" id="calendarSection" style="display: none;">
+            <div class="section-header">
+<h2 class="section-title">Assessment Calendar</h2>
+                <div class="calendar-controls">
+                    <button class="btn btn-outline" id="todayBtn">Today</button>
+                    <button class="btn btn-outline" id="listViewBtn">
+                        <i class="fas fa-list"></i> List View
+                    </button>
+                </div>
+            </div>
+            
+            <div class="calendar-container enhanced">
+                <div class="calendar-header">
+                    <button class="calendar-nav" id="prevMonth">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    <h3 id="currentMonth">January 2025</h3>
+                    <button class="calendar-nav" id="nextMonth">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Dynamic calendar days will be generated here -->
+                </div>
+                
+                <div class="calendar-legend">
+                    <span><span class="legend-dot today"></span> Today</span>
+                    <span><span class="legend-dot due-soon"></span> Due Soon</span>
+                    <span><span class="legend-dot overdue"></span> Overdue</span>
+                    <span><span class="legend-dot completed"></span> Completed</span>
+                </div>
+            </div>
+            
+            <!-- Assignment Details Popup -->
+            <div class="assignment-popup" id="assignmentPopup" style="display: none;">
+                <div class="popup-content">
+                    <div class="popup-header">
+<h4 id="popupTitle">Assessment Details</h4>
+                        <button class="popup-close" id="closePopup">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <div class="popup-body" id="popupBody">
+                        <!-- Dynamic assignment details -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()">Help Center</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+<script src="script.js"></script>
+<script>
+// Global variables for assignments management
+let allAssignments = [];
+let filteredAssignments = [];
+let currentView = 'list'; // 'list' or 'calendar'
+let currentTab = 'pending';
+let currentDate = new Date();
+let autoSwitchedToCompleted = false;
+
+// Initialize assignments page
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    
+    if (!isAuthenticated()) {
+        showUnauthenticatedState();
+        return;
+    }
+    
+    await initializeAssignmentsPage();
+    setupEventListeners();
+});
+
+// Main initialization
+async function initializeAssignmentsPage() {
+    try {
+        showLoadingStates();
+        
+    // Load all quizzes and enrollments
+    const enrollments = await API.enrollments.getAll();
+    console.log('Enrollments:', enrollments);
+    const enrolledCourseIds = enrollments.map(e => e.course?.id || e.course_id);
+    console.log('Enrolled Course IDs:', enrolledCourseIds);
+    const enrolledCourseNames = enrollments.map(e => e.course?.name || `Course ${e.course?.id || e.course_id}`);
+    const allQuizzes = await API.quizzes.getAll();
+    console.log('All Quizzes:', allQuizzes);
+
+        // Split quizzes into enrolled and unenrolled
+    const enrolledQuizzes = allQuizzes.filter(q => enrolledCourseIds.includes(q.course));
+        const unenrolledQuizzes = allQuizzes.filter(q => !enrolledCourseIds.includes(q.course?.id || q.course_id));
+
+        // Build assignment objects for enrolled quizzes
+        allAssignments = enrolledQuizzes.map(q => ({
+            id: q.id,
+            title: q.title,
+            description: `Quiz for ${(q.course?.name || enrolledCourseNames.find(n => n === q.course?.name) || 'Course')}`,
+            type: 'quiz',
+            course: q.course?.name || 'Course',
+            status: 'pending', // will be updated if completed
+            questions: Array.isArray(q.questions) ? q.questions.length : undefined,
+            priority: 'medium'
+        }));
+
+        // Mark completed quizzes
+        let results = [];
+        try {
+            results = await API.quizResults.getAll();
+        } catch (e) {
+            console.warn('Quiz results API unavailable; showing quizzes without completion');
+        }
+        const resultByQuiz = new Map();
+        (results || []).forEach(r => resultByQuiz.set(r.quiz_id || r.quiz, r));
+        allAssignments.forEach(a => {
+            if (resultByQuiz.has(a.id)) {
+                a.status = 'completed';
+                a.score = Math.round(resultByQuiz.get(a.id).score);
+            }
+        });
+
+        filteredAssignments = [...allAssignments];
+
+        // Update all sections
+        updateDashboard();
+        updateAssignmentLists();
+        generateCalendar();
+
+        // Render enrolled quizzes below My Assessments section
+        renderEnrolledQuizzes(allAssignments);
+
+        // Render locked quizzes section
+        renderLockedQuizzes(unenrolledQuizzes);
+
+        // Force Completed tab active if there are completed assignments
+        const completed = allAssignments.filter(a => a.status === 'completed');
+        if (completed.length > 0) {
+            currentTab = 'completed';
+            switchTab('completed');
+        }
+// Render enrolled quizzes in My Assessments section
+function renderEnrolledQuizzes(assignments) {
+    // Find My Assessments section
+    let section = null;
+    document.querySelectorAll('.section-title').forEach(el => {
+        if (el.textContent.trim() === 'My Assessments') {
+            section = el.closest('.content-section');
+        }
+    });
+    if (!section) return;
+    let list = section.querySelector('#enrolledQuizzesList');
+    if (!list) {
+        list = document.createElement('div');
+        list.id = 'enrolledQuizzesList';
+        list.className = 'assignment-list';
+        section.appendChild(list);
+    }
+    list.innerHTML = '';
+    if (!assignments || assignments.length === 0) {
+        list.innerHTML = '<div class="no-assignments"><i class="fas fa-clipboard-check"></i><p>No quizzes found for your enrolled courses.</p></div>';
+        return;
+    }
+    assignments.forEach(function(a) {
+        const div = createAssignmentCard(a);
+        list.appendChild(div);
+    });
+}
+
+        hideLoadingStates();
+// Render locked quizzes section for unenrolled courses
+function renderLockedQuizzes(unenrolledQuizzes) {
+    let section = document.getElementById('lockedQuizzesSection');
+    if (!section) {
+        section = document.createElement('div');
+        section.className = 'content-section';
+        section.id = 'lockedQuizzesSection';
+        section.innerHTML = `
+            <h2 class="section-title">Locked Quizzes (Unenrolled Courses)</h2>
+            <div class="assignment-list" id="lockedQuizzesList"></div>
+        `;
+        // Insert after My Assessments (find by textContent)
+        let assessmentsSection = null;
+        document.querySelectorAll('.section-title').forEach(el => {
+            if (el.textContent.trim() === 'My Assessments') {
+                assessmentsSection = el.closest('.content-section');
+            }
+        });
+        if (assessmentsSection && assessmentsSection.nextSibling) {
+            assessmentsSection.parentNode.insertBefore(section, assessmentsSection.nextSibling);
+        } else {
+            document.getElementById('mainContent').appendChild(section);
+        }
+    }
+    const list = section.querySelector('#lockedQuizzesList');
+    list.innerHTML = '';
+    if (unenrolledQuizzes.length === 0) {
+        list.innerHTML = `<div class="no-assignments"><i class="fas fa-lock"></i><p>No locked quizzes</p></div>`;
+        return;
+    }
+    unenrolledQuizzes.forEach(q => {
+        const div = document.createElement('div');
+        div.className = 'assignment-item locked';
+        div.innerHTML = `
+            <div class="assignment-header">
+                <h4>${q.title}</h4>
+                <div class="assignment-badges">
+                    <span class="assignment-type">quiz</span>
+                    <span class="locked-badge"><i class="fas fa-lock"></i> Locked</span>
+                </div>
+            </div>
+            <div class="assignment-details">
+                <p>Quiz for ${q.course?.name || 'Unenrolled Course'}</p>
+                <div class="assignment-meta">
+                    <span><i class="fas fa-book"></i> ${q.course?.name || 'Unenrolled Course'}</span>
+                    <span><i class="fas fa-lock"></i> Enroll to access</span>
+                </div>
+            </div>
+        `;
+        list.appendChild(div);
+    });
+}
+    } catch (error) {
+        console.error('Error initializing assignments page:', error);
+        showAlert('Failed to load assignments. Please refresh.', 'error');
+    }
+}
+
+// Load assignments from real backend: quizzes in user's enrolled courses + completion from quiz results
+async function loadAssignments() {
+    const assignments = [];
+    try {
+        // 1) Get enrollments to know which courses to pull quizzes from
+        const enrollments = await API.enrollments.getAll();
+        const courseMap = new Map(); // id -> name
+        const courseIds = [];
+        (enrollments || []).forEach(e => {
+            const id = e.course?.id || e.course_id;
+            if (id) {
+                courseIds.push(id);
+                courseMap.set(id, e.course?.name || `Course ${id}`);
+            }
+        });
+
+        // 2) Fetch quizzes per course
+        const quizzesByCourse = await Promise.all(courseIds.map(id => API.quizzes.getByCourse(id)));
+        const quizzes = quizzesByCourse.flat();
+
+        // 3) Fetch user's quiz results to determine completion
+        let results = [];
+        try {
+            results = await API.quizResults.getAll();
+        } catch (e) {
+            console.warn('Quiz results API unavailable; showing quizzes without completion');
+        }
+        const resultByQuiz = new Map();
+        (results || []).forEach(r => resultByQuiz.set(r.quiz_id || r.quiz, r));
+
+        // 4) Build assessments array from quizzes
+        quizzes.forEach(q => {
+            const cid = (q.course && q.course.id) ? q.course.id : (q.course || q.course_id);
+            const courseName = (q.course && q.course.name) ? q.course.name : (courseMap.get(cid) || 'Course');
+            const completed = resultByQuiz.has(q.id);
+            const result = resultByQuiz.get(q.id);
+            assignments.push({
+                id: q.id,
+                title: q.title,
+                description: `Quiz for ${courseName}`,
+                type: 'quiz',
+                course: courseName,
+                dueDate: null,
+                status: completed ? 'completed' : 'pending',
+                duration: '',
+                questions: Array.isArray(q.questions) ? q.questions.length : undefined,
+                score: result ? Math.round(result.score) : undefined,
+                priority: 'medium'
+            });
+        });
+    } catch (err) {
+        console.error('Failed to load assignments:', err);
+    }
+    return assignments;
+}
+
+// Update dashboard statistics
+function updateDashboard() {
+    const total = allAssignments.length;
+    const completed = allAssignments.filter(a => a.status === 'completed').length;
+    const pending = allAssignments.filter(a => a.status === 'pending').length;
+    const overdue = allAssignments.filter(a => a.status === 'pending' && new Date(a.dueDate) < new Date()).length;
+    
+    // Update progress circle
+    const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
+    updateProgressCircle(percentage);
+    
+    // Update statistics
+    document.getElementById('assignmentProgressText').textContent = `${percentage}%`;
+    document.getElementById('totalAssignments').textContent = total;
+    document.getElementById('completedAssignments').textContent = completed;
+    
+    // Calculate average score
+    const completedWithScores = allAssignments.filter(a => a.score);
+    const avgScore = completedWithScores.length > 0 
+        ? Math.round(completedWithScores.reduce((sum, a) => sum + a.score, 0) / completedWithScores.length)
+        : 0;
+    document.getElementById('averageScore').textContent = `${avgScore}%`;
+    
+    // Update header stats
+    document.getElementById('urgentCount').innerHTML = `<i class="fas fa-exclamation-triangle"></i> ${overdue} due soon`;
+    document.getElementById('overallProgress').innerHTML = `<i class="fas fa-chart-line"></i> ${percentage}% completion rate`;
+}
+
+function updateProgressCircle(percentage) {
+    const circle = document.getElementById('assignmentProgressCircle');
+    if (circle) {
+        const circumference = 2 * Math.PI * 40;
+        const offset = circumference - (percentage / 100) * circumference;
+        circle.style.strokeDashoffset = offset;
+    }
+}
+
+// Update assignment lists
+function updateAssignmentLists() {
+    const pending = filteredAssignments.filter(a => a.status === 'pending');
+    const inProgress = filteredAssignments.filter(a => a.status === 'in-progress');
+    const completed = filteredAssignments.filter(a => a.status === 'completed');
+    // Debug: Log completed assignments before rendering
+    console.log('Completed assignments:', completed);
+    
+    // Update tab counts
+    
+    // Display assignments
+    displayAssignments('pendingAssignments', pending);
+    displayAssignments('inProgressAssignments', inProgress);
+    displayAssignments('completedAssignments', completed);
+
+
+    // On first render, if there are completed items, switch to Completed tab so users see them
+    if (!autoSwitchedToCompleted && completed.length > 0) {
+        switchTab('completed');
+        document.getElementById('completedPanel')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        autoSwitchedToCompleted = true;
+    }
+}
+
+function displayAssignments(containerId, assignments) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    
+    container.innerHTML = '';
+    
+    if (assignments.length === 0) {
+        container.innerHTML = `
+            <div class="no-assignments">
+                <i class="fas fa-clipboard-check"></i>
+                <p>No assignments in this category</p>
+            </div>
+        `;
+        return;
+    }
+    
+    assignments.forEach(assignment => {
+        const assignmentElement = createAssignmentCard(assignment);
+        container.appendChild(assignmentElement);
+    });
+}
+
+function createAssignmentCard(assignment) {
+    const div = document.createElement('div');
+    div.className = `assignment-item ${assignment.status} ${assignment.priority === 'high' ? 'urgent' : ''}`;
+    
+    const hasDue = !!assignment.dueDate;
+    const dueDate = hasDue ? new Date(assignment.dueDate) : null;
+    const isOverdue = hasDue ? (dueDate < new Date() && assignment.status !== 'completed') : false;
+    const timeLeft = hasDue ? getTimeRemaining(dueDate) : 'No due date';
+    
+    div.innerHTML = `
+        <div class="assignment-header">
+            <h4>${assignment.title}</h4>
+            <div class="assignment-badges">
+                <span class="assignment-type">${assignment.type}</span>
+                ${assignment.score ? `<span class="assignment-score">${assignment.score}%</span>` : ''}
+                ${isOverdue ? '<span class="overdue-badge">Overdue</span>' : ''}
+            </div>
+        </div>
+        <div class="assignment-details">
+            <p>${assignment.description}</p>
+            <div class="assignment-meta">
+                <span><i class="fas fa-book"></i> ${assignment.course}</span>
+                <span><i class=\"fas fa-calendar\"></i> ${assignment.status === 'completed' ? 'Completed' : 'Due'}: ${timeLeft}</span>
+                ${assignment.duration ? `<span><i class=\"fas fa-clock\"></i> ${assignment.duration}</span>` : ''}
+                ${assignment.questions ? `<span><i class=\"fas fa-question-circle\"></i> ${assignment.questions} questions</span>` : ''}
+            </div>
+            ${assignment.progress ? `
+                <div class="assignment-progress">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${assignment.progress}%;"></div>
+                    </div>
+                    <span>${assignment.progress}% complete</span>
+                </div>
+            ` : ''}
+        </div>
+        <div class="assignment-actions">
+            ${assignment.status === 'completed' 
+                ? `<button class="btn btn-outline" onclick="viewResults(${assignment.id})"><i class="fas fa-eye"></i> View Results</button>`
+                : `<button class="btn" onclick="startAssignment(${assignment.id})"><i class="fas fa-play"></i> ${assignment.status === 'in-progress' ? 'Continue' : 'Start'}</button>`
+            }
+            <button class="btn btn-outline" onclick="viewAssignment(${assignment.id})"><i class="fas fa-info"></i> Details</button>
+        </div>
+    `;
+    
+    return div;
+}
+
+function getTimeRemaining(date) {
+    const now = new Date();
+    const diff = date - now;
+    
+    if (diff < 0) return 'Overdue';
+    
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    
+    if (days > 0) return `${days} days`;
+    if (hours > 0) return `${hours} hours`;
+    return 'Less than 1 hour';
+}
+
+// Calendar functionality
+function generateCalendar() {
+    const grid = document.getElementById('calendarGrid');
+    if (!grid) return;
+    
+    const year = currentDate.getFullYear();
+    const month = currentDate.getMonth();
+    
+    document.getElementById('currentMonth').textContent = 
+        currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    
+    grid.innerHTML = '';
+    
+    // Add day headers
+    const dayHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    dayHeaders.forEach(day => {
+        const dayHeader = document.createElement('div');
+        dayHeader.className = 'calendar-day header';
+        dayHeader.textContent = day;
+        grid.appendChild(dayHeader);
+    });
+    
+    // Get first day of month and number of days
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    
+    // Add empty cells for days before month starts
+    for (let i = 0; i < firstDay; i++) {
+        const emptyDay = document.createElement('div');
+        emptyDay.className = 'calendar-day empty';
+        grid.appendChild(emptyDay);
+    }
+    
+    // Add days of the month
+    for (let day = 1; day <= daysInMonth; day++) {
+        const dayElement = document.createElement('div');
+        dayElement.className = 'calendar-day';
+        dayElement.textContent = day;
+        
+        const currentDay = new Date(year, month, day);
+        const today = new Date();
+        
+        // Check if it's today
+        if (currentDay.toDateString() === today.toDateString()) {
+            dayElement.classList.add('today');
+        }
+        
+        // Check for assignments on this day
+        const dayAssignments = allAssignments.filter(assignment => {
+            const dueDate = new Date(assignment.dueDate);
+            return dueDate.toDateString() === currentDay.toDateString();
+        });
+        
+        if (dayAssignments.length > 0) {
+            dayElement.classList.add('has-assignments');
+            dayElement.title = `${dayAssignments.length} assignment(s) due`;
+        }
+        
+        dayElement.addEventListener('click', () => showAssignmentsForDay(currentDay, dayAssignments));
+        grid.appendChild(dayElement);
+    }
+}
+
+function showAssignmentsForDay(date, assignments) {
+    if (assignments.length === 0) return;
+    
+    const popup = document.getElementById('assignmentPopup');
+    const title = document.getElementById('popupTitle');
+    const body = document.getElementById('popupBody');
+    
+    title.textContent = `Assignments - ${date.toDateString()}`;
+    
+    body.innerHTML = assignments.map(assignment => `
+        <div class="popup-assignment">
+            <h5>${assignment.title}</h5>
+            <p>${assignment.description}</p>
+            <div class="assignment-actions">
+                <button class="btn btn-sm" onclick="startAssignment(${assignment.id})">
+                    ${assignment.status === 'completed' ? 'View' : 'Start'}
+                </button>
+            </div>
+        </div>
+    `).join('');
+    
+    popup.style.display = 'block';
+}
+
+// Event listeners setup
+function setupEventListeners() {
+    // Tab switching
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const tab = this.getAttribute('data-tab');
+            switchTab(tab);
+        });
+    });
+    
+    // Calendar navigation
+    document.getElementById('prevMonth')?.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() - 1);
+        generateCalendar();
+    });
+    
+    document.getElementById('nextMonth')?.addEventListener('click', () => {
+        currentDate.setMonth(currentDate.getMonth() + 1);
+        generateCalendar();
+    });
+    
+    // View toggles
+    document.getElementById('calendarViewBtn')?.addEventListener('click', toggleCalendarView);
+    document.getElementById('listViewBtn')?.addEventListener('click', toggleListView);
+    
+    // Close popup
+    document.getElementById('closePopup')?.addEventListener('click', () => {
+        document.getElementById('assignmentPopup').style.display = 'none';
+    });
+    
+    // Search and filters
+    document.getElementById('assignmentSearch')?.addEventListener('input', handleSearch);
+    document.getElementById('statusFilter')?.addEventListener('change', applyFilters);
+    document.getElementById('typeFilter')?.addEventListener('change', applyFilters);
+    document.getElementById('clearFiltersBtn')?.addEventListener('click', clearFilters);
+}
+
+function switchTab(tabName) {
+    currentTab = tabName;
+    
+    // Update active states
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-tab') === tabName);
+    });
+    
+    document.querySelectorAll('.tab-panel').forEach(panel => {
+        panel.classList.toggle('active', panel.id === tabName + 'Panel');
+    });
+}
+
+function toggleCalendarView() {
+    document.getElementById('calendarSection').style.display = 'block';
+    currentView = 'calendar';
+}
+
+function toggleListView() {
+    document.getElementById('calendarSection').style.display = 'none';
+    currentView = 'list';
+}
+
+function handleSearch() {
+    const query = document.getElementById('assignmentSearch').value.toLowerCase();
+    if (query) {
+        filteredAssignments = allAssignments.filter(assignment => 
+            assignment.title.toLowerCase().includes(query) ||
+            assignment.description.toLowerCase().includes(query) ||
+            assignment.course.toLowerCase().includes(query)
+        );
+    } else {
+        filteredAssignments = [...allAssignments];
+    }
+    updateAssignmentLists();
+}
+
+function applyFilters() {
+    const status = document.getElementById('statusFilter').value;
+    const type = document.getElementById('typeFilter').value;
+    
+    filteredAssignments = allAssignments.filter(assignment => {
+        return (!status || assignment.status === status) &&
+               (!type || assignment.type === type);
+    });
+    
+    updateAssignmentLists();
+}
+
+function clearFilters() {
+    document.getElementById('assignmentSearch').value = '';
+    document.getElementById('statusFilter').value = '';
+    document.getElementById('typeFilter').value = '';
+    
+    filteredAssignments = [...allAssignments];
+    updateAssignmentLists();
+}
+
+// Assignment actions
+async function startAssignment(assignmentId) {
+    const assignment = allAssignments.find(a => a.id === assignmentId);
+    if (!assignment) return;
+    try{
+        // Load quiz with questions
+        const quiz = await API.quizzes.getById(assignment.id);
+        openQuizModal(quiz);
+    }catch(err){
+        console.error('Failed to open quiz', err);
+        showAlert('Unable to load quiz right now.', 'error');
+    }
+}
+
+function viewAssignment(assignmentId) {
+    const assignment = allAssignments.find(a => a.id === assignmentId);
+    if (assignment) {
+        showAlert(`Viewing details for: ${assignment.title}`, 'info');
+        // In real app, show detailed view
+    }
+}
+
+async function viewResults(assignmentId) {
+    const assignment = allAssignments.find(a => a.id === assignmentId);
+    if (!assignment) return;
+    try{
+        const result = await API.quizResults.getByQuiz(assignment.id);
+        const quiz = await API.quizzes.getById(assignment.id);
+        openResultsModal(quiz, result);
+    }catch(err){
+        console.error('Failed to load results', err);
+        showAlert('No results found for this quiz.', 'warning');
+    }
+}
+
+function openResultsModal(quiz, result){
+    const modal = document.createElement('div');
+    modal.className = 'lesson-modal-enhanced';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:1000;';
+    const content = document.createElement('div');
+    content.style.cssText = 'background:#fff;width:95%;max-width:900px;max-height:90vh;overflow:auto;border-radius:12px;padding:20px;';
+    const answers = result.answers || {};
+    const questions = quiz.questions || [];
+    const rows = questions.map((q,i)=>{
+        const sel = answers[`q_${q.id}`];
+        const isCorrect = String(sel) === String(q.correct_answer);
+        const optionText = sel ? q[`option${sel}`] : '—';
+        return `
+            <div style='margin:12px 0;padding:12px;border:1px solid #eee;border-radius:8px;'>
+                <strong>Q${i+1}. ${q.text}</strong>
+                <div style='margin-top:8px;'>
+                    <div><small>Your answer:</small> ${optionText}</div>
+                    <div><small>Correct answer:</small> ${q[`option${q.correct_answer}`]}</div>
+                    <div style='margin-top:6px;'>${isCorrect ? '✅ Correct' : '❌ Incorrect'}</div>
+                </div>
+            </div>
+        `;
+    }).join('');
+    content.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="margin:0;">${quiz.title} — Score: ${Math.round(result.score)}%</h2>
+            <button style="font-size:24px;background:none;border:none;cursor:pointer;" onclick="this.closest('.lesson-modal-enhanced').remove()">×</button>
+        </div>
+        ${rows}
+        <div style='text-align:right;'>
+            <button class='btn btn-outline' onclick="this.closest('.lesson-modal-enhanced').remove()">Close</button>
+        </div>
+    `;
+    modal.appendChild(content);
+    document.body.appendChild(modal);
+}
+
+// Utility functions
+function showUnauthenticatedState() {
+    const mainContent = document.getElementById('mainContent');
+    mainContent.innerHTML = `
+        <div class="unauthenticated-state">
+            <i class="fas fa-tasks" style="font-size: 4rem; color: #667eea; margin-bottom: 2rem;"></i>
+            <h2>Access Your Assignments</h2>
+            <p>Please login to view and manage your assignments, track progress, and submit work.</p>
+            <div class="auth-actions">
+                <a href="login.html" class="btn">Login</a>
+                <a href="register.html" class="btn btn-outline">Create Account</a>
+            </div>
+        </div>
+    `;
+}
+
+function showLoadingStates() {
+    document.querySelectorAll('.loading-placeholder').forEach(el => {
+        el.style.display = 'block';
+    });
+}
+
+function hideLoadingStates() {
+    document.querySelectorAll('.loading-placeholder').forEach(el => {
+        el.style.display = 'none';
+    });
+}
+
+function showAlert(message, type = 'info') {
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    alert(`${alertTypes[type]} ${message}`);
+}
+
+// User interface management
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Enhanced logout function
+async function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Simple quiz modal to take and submit quiz
+function openQuizModal(quiz){
+    const modal = document.createElement('div');
+    modal.className = 'lesson-modal-enhanced';
+    modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.8);display:flex;align-items:center;justify-content:center;z-index:1000;';
+    const content = document.createElement('div');
+    content.style.cssText = 'background:#fff;width:95%;max-width:900px;max-height:90vh;overflow:auto;border-radius:12px;padding:20px;';
+    const questions = quiz.questions || [];
+    const formId = `quiz_form_${quiz.id}`;
+    content.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+            <h2 style="margin:0;">${quiz.title}</h2>
+            <button style="font-size:24px;background:none;border:none;cursor:pointer;" onclick="this.closest('.lesson-modal-enhanced').remove()">×</button>
+        </div>
+        <form id="${formId}">
+            ${questions.map((q,i)=>`
+                <div style='margin:14px 0;padding:12px;border:1px solid #eee;border-radius:8px;'>
+                    <strong>Q${i+1}. ${q.text}</strong>
+                    <div style='margin-top:10px;'>
+                        ${[1,2,3,4].map(opt=>`
+                            <label style='display:block;margin:6px 0;'>
+                                <input type="radio" name="q_${q.id}" value="${opt}" required> ${q[`option${opt}`]}
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('')}
+            <div style='display:flex;gap:8px;margin-top:16px;'>
+                <button type="submit" class="btn"><i class="fas fa-paper-plane"></i> Submit</button>
+                <button type="button" class="btn btn-outline" onclick="this.closest('.lesson-modal-enhanced').remove()">Cancel</button>
+            </div>
+        </form>
+    `;
+    modal.appendChild(content);
+    document.body.appendChild(modal);
+
+    const form = content.querySelector(`#${formId}`);
+    form.addEventListener('submit', async (e)=>{
+        e.preventDefault();
+        try{
+            const data = new FormData(form);
+            const answers = Object.fromEntries(data.entries());
+            let correct = 0;
+            (quiz.questions||[]).forEach(q=>{ if (String(answers[`q_${q.id}`]) === String(q.correct_answer)) correct++; });
+            const score = Math.round((correct / (quiz.questions?.length || 1)) * 100);
+            await API.quizResults.create({ quiz: quiz.id, score, answers, retake_policy: 'best' });
+            showAlert(`Quiz submitted! Score: ${score}%`, 'success');
+            // Update local state and UI
+            const idx = allAssignments.findIndex(a=>a.id===quiz.id);
+            if (idx>-1){
+                allAssignments[idx].status = 'completed';
+                allAssignments[idx].score = score;
+            }
+            filteredAssignments = [...allAssignments];
+            updateDashboard();
+            updateAssignmentLists();
+            modal.remove();
+        }catch(err){
+            console.error('Submit failed', err);
+            showAlert('Failed to submit quiz result.', 'error');
+        }
+    });
+}
+
+// Make functions globally available
+window.logout = logout;
+window.startAssignment = startAssignment;
+window.viewAssignment = viewAssignment;
+window.viewResults = viewResults;
+</script>
+</body>
+</html>

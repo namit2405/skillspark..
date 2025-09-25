@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Blog</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item active" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="blog-header">
+            <div class="header-main">
+                <div class="header-content">
+                    <h1 class="page-title">Learning Blog</h1>
+                    <p class="page-subtitle">Insights, tips, and stories from the world of learning</p>
+                    <div class="blog-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-newspaper"></i>
+                            <span id="totalPosts">127 articles</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-eye"></i>
+                            <span id="totalViews">45.2K views this month</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <span id="activeReaders">1,234 active readers</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="subscribeBtn">
+                        <i class="fas fa-bell"></i> Subscribe to Updates
+                    </button>
+                    <button class="btn" id="writePostBtn">
+                        <i class="fas fa-pen"></i> Write a Post
+                    </button>
+                </div>
+            </div>
+            
+            <div class="blog-search-bar">
+                <div class="search-container">
+                    <div class="search-input-group">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="blogSearch" placeholder="Search articles, authors, or topics..." class="search-input">
+                        <button class="search-btn" id="searchBtn">
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                    <div class="search-suggestions" id="searchSuggestions" style="display: none;"></div>
+                </div>
+                
+                <div class="blog-filters">
+                    <div class="filter-group">
+                        <label class="filter-label">Category:</label>
+                        <select id="categoryFilter" class="filter-select">
+                            <option value="">All Categories</option>
+                            <option value="programming">Programming</option>
+                            <option value="design">Design</option>
+                            <option value="career">Career</option>
+                            <option value="learning">Learning</option>
+                            <option value="technology">Technology</option>
+                            <option value="tools">Tools</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Sort by:</label>
+                        <select id="sortFilter" class="filter-select">
+                            <option value="newest">Newest First</option>
+                            <option value="oldest">Oldest First</option>
+                            <option value="popular">Most Popular</option>
+                            <option value="trending">Trending</option>
+                        </select>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <label class="filter-label">Reading Time:</label>
+                        <select id="timeFilter" class="filter-select">
+                            <option value="">Any Length</option>
+                            <option value="quick">Quick Read (< 5 min)</option>
+                            <option value="medium">Medium Read (5-15 min)</option>
+                            <option value="long">Long Read (> 15 min)</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn btn-outline" id="clearFiltersBtn">
+                        <i class="fas fa-times"></i> Clear Filters
+                    </button>
+                </div>
+            </div>
+            
+            <div class="trending-topics">
+                <div class="trending-header">
+                    <h3><i class="fas fa-fire"></i> Trending Topics</h3>
+                </div>
+                <div class="topic-tags">
+                    <button class="topic-tag" data-topic="javascript">JavaScript</button>
+                    <button class="topic-tag" data-topic="react">React</button>
+                    <button class="topic-tag" data-topic="css">CSS</button>
+                    <button class="topic-tag" data-topic="career-tips">Career Tips</button>
+                    <button class="topic-tag" data-topic="web-design">Web Design</button>
+                    <button class="topic-tag" data-topic="productivity">Productivity</button>
+                    <button class="topic-tag" data-topic="machine-learning">Machine Learning</button>
+                    <button class="topic-tag" data-topic="freelancing">Freelancing</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Content Section -->
+        <div class="featured-content-section">
+            <div class="section-header">
+                <h2 class="section-title">Featured Content</h2>
+                <div class="featured-navigation">
+                    <button class="nav-dot active" data-slide="0"></button>
+                    <button class="nav-dot" data-slide="1"></button>
+                    <button class="nav-dot" data-slide="2"></button>
+                </div>
+            </div>
+            
+            <div class="featured-carousel" id="featuredCarousel">
+                <div class="featured-slide active">
+                    <article class="featured-post">
+                        <div class="post-image">
+                            <div class="image-placeholder">
+                                <i class="fas fa-code"></i>
+                            </div>
+                            <div class="post-badges">
+                                <span class="badge featured">Featured</span>
+                                <span class="badge category">Technology</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <h3>The Future of Web Development: Trends to Watch in 2025</h3>
+                            <p>Explore the emerging technologies and frameworks that are shaping the future of web development. From AI-powered development tools to new JavaScript frameworks, discover what's coming next.</p>
+                            <div class="post-meta">
+                                <div class="author-info">
+                                    <div class="author-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="author-details">
+                                        <span class="author-name">Sarah Johnson</span>
+                                        <span class="author-title">Senior Developer</span>
+                                    </div>
+                                </div>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-calendar"></i> Sep 15, 2025</span>
+                                    <span><i class="fas fa-clock"></i> 8 min read</span>
+                                    <span><i class="fas fa-eye"></i> 2,345 views</span>
+                                    <span><i class="fas fa-thumbs-up"></i> 127 likes</span>
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn" onclick="readPost('featured-1')">
+                                    <i class="fas fa-book-open"></i> Read Full Article
+                                </button>
+                                <button class="btn btn-outline" onclick="bookmarkPost('featured-1')">
+                                    <i class="fas fa-bookmark"></i> Bookmark
+                                </button>
+                                <button class="btn btn-outline" onclick="sharePost('featured-1')">
+                                    <i class="fas fa-share"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="featured-slide">
+                    <article class="featured-post">
+                        <div class="post-image">
+                            <div class="image-placeholder">
+                                <i class="fas fa-brain"></i>
+                            </div>
+                            <div class="post-badges">
+                                <span class="badge trending">Trending</span>
+                                <span class="badge category">Learning</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <h3>Mastering the Art of Continuous Learning in Tech</h3>
+                            <p>Discover proven strategies for staying current with rapidly evolving technology. Learn how top developers and designers maintain their edge in the competitive tech landscape.</p>
+                            <div class="post-meta">
+                                <div class="author-info">
+                                    <div class="author-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="author-details">
+                                        <span class="author-name">Michael Chen</span>
+                                        <span class="author-title">Tech Lead</span>
+                                    </div>
+                                </div>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-calendar"></i> Sep 18, 2025</span>
+                                    <span><i class="fas fa-clock"></i> 12 min read</span>
+                                    <span><i class="fas fa-eye"></i> 1,892 views</span>
+                                    <span><i class="fas fa-thumbs-up"></i> 89 likes</span>
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn" onclick="readPost('featured-2')">
+                                    <i class="fas fa-book-open"></i> Read Full Article
+                                </button>
+                                <button class="btn btn-outline" onclick="bookmarkPost('featured-2')">
+                                    <i class="fas fa-bookmark"></i> Bookmark
+                                </button>
+                                <button class="btn btn-outline" onclick="sharePost('featured-2')">
+                                    <i class="fas fa-share"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+                
+                <div class="featured-slide">
+                    <article class="featured-post">
+                        <div class="post-image">
+                            <div class="image-placeholder">
+                                <i class="fas fa-rocket"></i>
+                            </div>
+                            <div class="post-badges">
+                                <span class="badge new">New</span>
+                                <span class="badge category">Career</span>
+                            </div>
+                        </div>
+                        <div class="post-content">
+                            <h3>Building a Standout Developer Portfolio in 2025</h3>
+                            <p>Create a portfolio that gets noticed by hiring managers and clients. Learn the essential elements, best practices, and common mistakes to avoid when showcasing your work.</p>
+                            <div class="post-meta">
+                                <div class="author-info">
+                                    <div class="author-avatar">
+                                        <i class="fas fa-user"></i>
+                                    </div>
+                                    <div class="author-details">
+                                        <span class="author-name">Emma Rodriguez</span>
+                                        <span class="author-title">Design Director</span>
+                                    </div>
+                                </div>
+                                <div class="post-stats">
+                                    <span><i class="fas fa-calendar"></i> Sep 20, 2025</span>
+                                    <span><i class="fas fa-clock"></i> 10 min read</span>
+                                    <span><i class="fas fa-eye"></i> 967 views</span>
+                                    <span><i class="fas fa-thumbs-up"></i> 45 likes</span>
+                                </div>
+                            </div>
+                            <div class="post-actions">
+                                <button class="btn" onclick="readPost('featured-3')">
+                                    <i class="fas fa-book-open"></i> Read Full Article
+                                </button>
+                                <button class="btn btn-outline" onclick="bookmarkPost('featured-3')">
+                                    <i class="fas fa-bookmark"></i> Bookmark
+                                </button>
+                                <button class="btn btn-outline" onclick="sharePost('featured-3')">
+                                    <i class="fas fa-share"></i> Share
+                                </button>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Posts Section -->
+        <div class="blog-posts-section">
+            <div class="section-header">
+                <h2 class="section-title">Latest Articles</h2>
+                <div class="view-controls">
+                    <button class="view-btn active" data-view="grid" id="gridViewBtn">
+                        <i class="fas fa-th"></i>
+                    </button>
+                    <button class="view-btn" data-view="list" id="listViewBtn">
+                        <i class="fas fa-list"></i>
+                    </button>
+                </div>
+            </div>
+            
+            <div class="posts-loading" id="postsLoading" style="display: none;">
+                <div class="loading-spinner"></div>
+                <p>Loading articles...</p>
+            </div>
+            
+            <div class="blog-grid" id="blogGrid">
+                <!-- Dynamic blog posts will be loaded here -->
+            </div>
+            
+            <div class="no-posts" id="noPosts" style="display: none;">
+                <i class="fas fa-search"></i>
+                <h3>No articles found</h3>
+                <p>Try adjusting your search criteria or filters.</p>
+                <button class="btn" id="resetSearchBtn">Clear Search</button>
+            </div>
+            
+            <div class="load-more-section" id="loadMoreSection">
+                <button class="btn btn-outline" id="loadMoreBtn">
+                    <i class="fas fa-plus"></i> Load More Articles
+                </button>
+                <div class="pagination-info">
+                    <span id="currentPostsCount">12</span> of <span id="totalPostsCount">47</span> articles
+                </div>
+            </div>
+        </div>
+
+        <!-- Categories & Tags Section -->
+        <div class="categories-section">
+            <div class="section-header">
+                <h2 class="section-title">Explore Categories</h2>
+                <div class="category-controls">
+                    <button class="btn btn-outline" id="viewAllCategoriesBtn">
+                        <i class="fas fa-list"></i> View All
+                    </button>
+                </div>
+            </div>
+            
+            <div class="category-grid" id="categoryGrid">
+                <!-- Dynamic categories will be loaded here -->
+            </div>
+            
+            <div class="popular-tags-section">
+                <h3><i class="fas fa-tags"></i> Popular Tags</h3>
+                <div class="tag-cloud" id="tagCloud">
+                    <!-- Dynamic tags will be loaded here -->
+                </div>
+            </div>
+            
+            <div class="newsletter-signup">
+                <div class="newsletter-content">
+                    <h3><i class="fas fa-envelope"></i> Stay Updated</h3>
+                    <p>Get the latest articles and insights delivered to your inbox weekly.</p>
+                    <div class="signup-form">
+                        <input type="email" id="newsletterEmail" placeholder="Enter your email address" class="newsletter-input">
+                        <button class="btn" id="subscribeNewsletterBtn">
+                            <i class="fas fa-bell"></i> Subscribe
+                        </button>
+                    </div>
+                    <div class="newsletter-benefits">
+                        <span><i class="fas fa-check"></i> Weekly curated content</span>
+                        <span><i class="fas fa-check"></i> Exclusive tutorials</span>
+                        <span><i class="fas fa-check"></i> Early access to new features</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()">Help Center</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+<script src="script.js"></script>
+<script>
+// Global variables for blog management
+let allBlogPosts = [];
+let filteredPosts = [];
+let currentPage = 1;
+let postsPerPage = 12;
+let currentFilters = {
+    category: '',
+    sort: 'newest',
+    timeFilter: '',
+    search: ''
+};
+let featuredSlideIndex = 0;
+
+// Initialize blog page
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    await initializeBlogPage();
+    setupEventListeners();
+    startFeaturedCarousel();
+});
+
+// Main initialization
+async function initializeBlogPage() {
+    try {
+        showLoadingStates();
+        
+        // Load blog data
+        allBlogPosts = await loadBlogPosts();
+        filteredPosts = [...allBlogPosts];
+        
+        // Update all sections
+        updateBlogStats();
+        displayBlogPosts();
+        loadCategories();
+        loadPopularTags();
+        
+        hideLoadingStates();
+    } catch (error) {
+        console.error('Error initializing blog page:', error);
+        showAlert('Failed to load blog content. Please refresh.', 'error');
+    }
+}
+
+// Load blog posts (mock data - replace with API calls)
+async function loadBlogPosts() {
+    // Mock blog post data
+    return [
+        {
+            id: 1,
+            title: 'The Future of Web Development: Trends to Watch in 2025',
+            content: 'Explore the emerging technologies and frameworks that are shaping the future of web development. From AI-powered development tools to new JavaScript frameworks, discover what\'s coming next in the world of web development.',
+            category: 'technology',
+            author: {
+                name: 'Sarah Johnson',
+                title: 'Senior Developer',
+                avatar: null
+            },
+            publishDate: new Date('2025-09-15'),
+            readingTime: 8,
+            views: 2345,
+            likes: 127,
+            featured: true,
+            trending: true,
+            tags: ['javascript', 'web-development', 'ai', 'frameworks']
+        },
+        {
+            id: 2,
+            title: 'Mastering JavaScript Async/Await',
+            content: 'Learn how to handle asynchronous operations effectively using modern JavaScript async/await syntax. This comprehensive guide covers best practices, common pitfalls, and advanced techniques.',
+            category: 'programming',
+            author: {
+                name: 'Mike Chen',
+                title: 'JavaScript Expert',
+                avatar: null
+            },
+            publishDate: new Date('2025-09-18'),
+            readingTime: 5,
+            views: 1823,
+            likes: 89,
+            featured: false,
+            trending: true,
+            tags: ['javascript', 'async', 'programming']
+        },
+        {
+            id: 3,
+            title: 'CSS Grid vs Flexbox: When to Use Which',
+            content: 'A comprehensive guide to choosing between CSS Grid and Flexbox for your layout needs. Learn the strengths and weaknesses of each approach with practical examples.',
+            category: 'design',
+            author: {
+                name: 'Emma Wilson',
+                title: 'UI/UX Designer',
+                avatar: null
+            },
+            publishDate: new Date('2025-09-17'),
+            readingTime: 8,
+            views: 1456,
+            likes: 76,
+            featured: false,
+            trending: false,
+            tags: ['css', 'layout', 'design', 'flexbox', 'grid']
+        }
+        // Add more mock posts as needed
+    ];
+}
+
+// Update blog statistics
+function updateBlogStats() {
+    const totalPosts = allBlogPosts.length;
+    const totalViews = allBlogPosts.reduce((sum, post) => sum + post.views, 0);
+    const activeReaders = Math.floor(totalViews * 0.1); // Mock calculation
+    
+    document.getElementById('totalPosts').textContent = `${totalPosts} articles`;
+    document.getElementById('totalViews').textContent = `${(totalViews / 1000).toFixed(1)}K views this month`;
+    document.getElementById('activeReaders').textContent = `${activeReaders.toLocaleString()} active readers`;
+}
+
+// Display blog posts in grid
+function displayBlogPosts() {
+    const blogGrid = document.getElementById('blogGrid');
+    const startIndex = (currentPage - 1) * postsPerPage;
+    const endIndex = startIndex + postsPerPage;
+    const postsToShow = filteredPosts.slice(startIndex, endIndex);
+    
+    if (postsToShow.length === 0) {
+        document.getElementById('noPosts').style.display = 'block';
+        document.getElementById('loadMoreSection').style.display = 'none';
+        return;
+    }
+    
+    document.getElementById('noPosts').style.display = 'none';
+    
+    // Clear existing posts if first page
+    if (currentPage === 1) {
+        blogGrid.innerHTML = '';
+    }
+    
+    // Add new posts
+    postsToShow.forEach(post => {
+        const postElement = createBlogPostCard(post);
+        blogGrid.appendChild(postElement);
+    });
+    
+    // Update pagination info
+    updatePaginationInfo();
+}
+
+function createBlogPostCard(post) {
+    const article = document.createElement('article');
+    article.className = 'blog-post';
+    
+    const categoryColors = {
+        programming: '#4f46e5',
+        design: '#10b981',
+        career: '#f59e0b',
+        learning: '#8b5cf6',
+        technology: '#ef4444',
+        tools: '#06b6d4'
+    };
+    
+    article.innerHTML = `
+        <div class="post-thumbnail">
+            <div class="post-image-placeholder">
+                <i class="fas fa-${getCategoryIcon(post.category)}"></i>
+            </div>
+            <div class="post-overlay">
+                <button class="bookmark-btn" onclick="toggleBookmark(${post.id})">
+                    <i class="fas fa-bookmark"></i>
+                </button>
+            </div>
+        </div>
+        <div class="post-content">
+            <div class="post-header">
+                <div class="post-category" style="background-color: ${categoryColors[post.category]}">
+                    ${post.category.charAt(0).toUpperCase() + post.category.slice(1)}
+                </div>
+                ${post.trending ? '<div class="trending-badge"><i class="fas fa-fire"></i></div>' : ''}
+            </div>
+            <h4>${post.title}</h4>
+            <p>${post.content.substring(0, 120)}${post.content.length > 120 ? '...' : ''}</p>
+            <div class="post-meta">
+                <div class="author-info">
+                    <div class="author-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <span>${post.author.name}</span>
+                </div>
+                <div class="post-stats">
+                    <span><i class="fas fa-calendar"></i> ${formatDate(post.publishDate)}</span>
+                    <span><i class="fas fa-clock"></i> ${post.readingTime} min read</span>
+                    <span><i class="fas fa-eye"></i> ${post.views}</span>
+                </div>
+            </div>
+            <div class="post-actions">
+                <button class="btn btn-sm" onclick="readPost(${post.id})">
+                    <i class="fas fa-book-open"></i> Read More
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="sharePost(${post.id})">
+                    <i class="fas fa-share"></i>
+                </button>
+            </div>
+        </div>
+    `;
+    
+    return article;
+}
+
+function getCategoryIcon(category) {
+    const icons = {
+        programming: 'code',
+        design: 'paint-brush',
+        career: 'briefcase',
+        learning: 'graduation-cap',
+        technology: 'rocket',
+        tools: 'tools'
+    };
+    return icons[category] || 'newspaper';
+}
+
+// Load categories
+async function loadCategories() {
+    const categories = [
+        { name: 'Programming', count: 24, icon: 'code' },
+        { name: 'Design', count: 18, icon: 'paint-brush' },
+        { name: 'Career', count: 15, icon: 'briefcase' },
+        { name: 'Learning', count: 32, icon: 'graduation-cap' },
+        { name: 'Technology', count: 21, icon: 'rocket' },
+        { name: 'Tools', count: 12, icon: 'tools' }
+    ];
+    
+    const categoryGrid = document.getElementById('categoryGrid');
+    categoryGrid.innerHTML = '';
+    
+    categories.forEach(category => {
+        const categoryCard = document.createElement('div');
+        categoryCard.className = 'category-card';
+        categoryCard.innerHTML = `
+            <div class="category-icon">
+                <i class="fas fa-${category.icon}"></i>
+            </div>
+            <h4>${category.name}</h4>
+            <p>${category.count} articles</p>
+            <div class="category-progress">
+                <div class="progress-bar">
+                    <div class="progress-fill" style="width: ${(category.count / 32) * 100}%;"></div>
+                </div>
+            </div>
+        `;
+        
+        categoryCard.addEventListener('click', () => {
+            filterByCategory(category.name.toLowerCase());
+        });
+        
+        categoryGrid.appendChild(categoryCard);
+    });
+}
+
+// Load popular tags
+async function loadPopularTags() {
+    const tags = [
+        'javascript', 'react', 'css', 'career-tips', 'web-design',
+        'productivity', 'machine-learning', 'freelancing', 'python',
+        'ui-design', 'data-science', 'remote-work'
+    ];
+    
+    const tagCloud = document.getElementById('tagCloud');
+    tagCloud.innerHTML = '';
+    
+    tags.forEach(tag => {
+        const tagElement = document.createElement('button');
+        tagElement.className = 'tag';
+        tagElement.textContent = tag.replace('-', ' ');
+        tagElement.addEventListener('click', function() {
+            searchByTag(tag);
+        });
+        tagCloud.appendChild(tagElement);
+    });
+}
+
+// Featured carousel functionality
+function startFeaturedCarousel() {
+    setInterval(() => {
+        nextFeaturedSlide();
+    }, 8000);
+}
+
+function nextFeaturedSlide() {
+    const slides = document.querySelectorAll('.featured-slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    
+    slides[featuredSlideIndex].classList.remove('active');
+    dots[featuredSlideIndex].classList.remove('active');
+    
+    featuredSlideIndex = (featuredSlideIndex + 1) % slides.length;
+    
+    slides[featuredSlideIndex].classList.add('active');
+    dots[featuredSlideIndex].classList.add('active');
+}
+
+// Event listeners setup
+function setupEventListeners() {
+    // Search functionality
+    const searchInput = document.getElementById('blogSearch');
+    searchInput.addEventListener('input', function() {
+        showSearchSuggestions(this.value);
+    });
+    document.getElementById('searchBtn').addEventListener('click', performSearch);
+    
+    // Filter controls
+    document.getElementById('categoryFilter').addEventListener('change', applyFilters);
+    document.getElementById('sortFilter').addEventListener('change', applyFilters);
+    document.getElementById('timeFilter').addEventListener('change', applyFilters);
+    document.getElementById('clearFiltersBtn').addEventListener('click', clearAllFilters);
+    
+    // View controls
+    document.getElementById('gridViewBtn').addEventListener('click', () => switchView('grid'));
+    document.getElementById('listViewBtn').addEventListener('click', () => switchView('list'));
+    
+    // Load more
+    document.getElementById('loadMoreBtn').addEventListener('click', loadMorePosts);
+    
+    // Featured carousel dots
+    document.querySelectorAll('.nav-dot').forEach((dot, index) => {
+        dot.addEventListener('click', () => goToSlide(index));
+    });
+    
+    // Topic tags
+    document.querySelectorAll('.topic-tag').forEach(tag => {
+        tag.addEventListener('click', function() {
+            const topic = this.getAttribute('data-topic');
+            searchByTag(topic);
+        });
+    });
+    
+    // Newsletter signup
+    document.getElementById('subscribeNewsletterBtn').addEventListener('click', subscribeToNewsletter);
+    
+    // Other buttons
+    document.getElementById('subscribeBtn').addEventListener('click', subscribeToUpdates);
+    document.getElementById('writePostBtn').addEventListener('click', showWritePostModal);
+}
+
+// Search and filter functions (removed - replaced by inline function)
+
+function performSearch() {
+    const query = document.getElementById('blogSearch').value.trim();
+    if (query) {
+        currentFilters.search = query;
+        applyAllFilters();
+    }
+}
+
+function applyFilters() {
+    currentFilters.category = document.getElementById('categoryFilter').value;
+    currentFilters.sort = document.getElementById('sortFilter').value;
+    currentFilters.timeFilter = document.getElementById('timeFilter').value;
+    applyAllFilters();
+}
+
+function applyAllFilters() {
+    filteredPosts = [...allBlogPosts];
+    
+    // Apply category filter
+    if (currentFilters.category) {
+        filteredPosts = filteredPosts.filter(post => 
+            post.category === currentFilters.category
+        );
+    }
+    
+    // Apply search filter
+    if (currentFilters.search) {
+        const searchTerm = currentFilters.search.toLowerCase();
+        filteredPosts = filteredPosts.filter(post =>
+            post.title.toLowerCase().includes(searchTerm) ||
+            post.content.toLowerCase().includes(searchTerm) ||
+            post.author.name.toLowerCase().includes(searchTerm) ||
+            post.tags.some(tag => tag.toLowerCase().includes(searchTerm))
+        );
+    }
+    
+    // Apply time filter
+    if (currentFilters.timeFilter) {
+        filteredPosts = filteredPosts.filter(post => {
+            switch (currentFilters.timeFilter) {
+                case 'quick': return post.readingTime < 5;
+                case 'medium': return post.readingTime >= 5 && post.readingTime <= 15;
+                case 'long': return post.readingTime > 15;
+                default: return true;
+            }
+        });
+    }
+    
+    // Apply sorting
+    sortPosts(currentFilters.sort);
+    
+    // Reset to first page and display
+    currentPage = 1;
+    displayBlogPosts();
+}
+
+function sortPosts(sortType) {
+    switch (sortType) {
+        case 'newest':
+            filteredPosts.sort((a, b) => new Date(b.publishDate) - new Date(a.publishDate));
+            break;
+        case 'oldest':
+            filteredPosts.sort((a, b) => new Date(a.publishDate) - new Date(b.publishDate));
+            break;
+        case 'popular':
+            filteredPosts.sort((a, b) => b.views - a.views);
+            break;
+        case 'trending':
+            filteredPosts.sort((a, b) => b.likes - a.likes);
+            break;
+    }
+}
+
+// Post actions
+function readPost(postId) {
+    const post = allBlogPosts.find(p => p.id === postId);
+    if (post) {
+        showPostModal(post);
+    }
+}
+
+function bookmarkPost(postId) {
+    showAlert('Post bookmarked successfully!', 'success');
+}
+
+function sharePost(postId) {
+    const post = allBlogPosts.find(p => p.id === postId);
+    if (post && navigator.share) {
+        navigator.share({
+            title: post.title,
+            text: post.content.substring(0, 100) + '...',
+            url: window.location.href + '?post=' + postId
+        });
+    } else {
+        // Fallback: copy to clipboard
+        navigator.clipboard.writeText(window.location.href + '?post=' + postId);
+        showAlert('Link copied to clipboard!', 'success');
+    }
+}
+
+// Utility functions
+function showLoadingStates() {
+    document.getElementById('postsLoading').style.display = 'block';
+}
+
+function hideLoadingStates() {
+    document.getElementById('postsLoading').style.display = 'none';
+}
+
+function updatePaginationInfo() {
+    const currentCount = Math.min(currentPage * postsPerPage, filteredPosts.length);
+    const totalCount = filteredPosts.length;
+    
+    document.getElementById('currentPostsCount').textContent = currentCount;
+    document.getElementById('totalPostsCount').textContent = totalCount;
+    
+    // Show/hide load more button
+    const loadMoreSection = document.getElementById('loadMoreSection');
+    if (currentCount < totalCount) {
+        loadMoreSection.style.display = 'block';
+    } else {
+        loadMoreSection.style.display = 'none';
+    }
+}
+
+function formatDate(date) {
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+function showAlert(message, type = 'info') {
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    alert(`${alertTypes[type]} ${message}`);
+}
+
+// User interface management
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Enhanced logout function
+async function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Add missing function implementations
+function clearAllFilters() {
+    // Clear all filter inputs
+    document.getElementById('blogSearch').value = '';
+    document.getElementById('categoryFilter').value = '';
+    document.getElementById('sortFilter').value = 'newest';
+    document.getElementById('timeFilter').value = '';
+    
+    // Reset filters
+    currentFilters = {
+        category: '',
+        sort: 'newest',
+        timeFilter: '',
+        search: ''
+    };
+    
+    // Reset and display all posts
+    filteredPosts = [...allBlogPosts];
+    currentPage = 1;
+    displayBlogPosts();
+    
+    showAlert('Filters cleared', 'info');
+}
+
+function loadMorePosts() {
+    currentPage++;
+    displayBlogPosts();
+}
+
+function goToSlide(index) {
+    const slides = document.querySelectorAll('.featured-slide');
+    const dots = document.querySelectorAll('.nav-dot');
+    
+    // Remove active from all
+    slides.forEach(slide => slide.classList.remove('active'));
+    dots.forEach(d => d.classList.remove('active'));
+    
+    // Add active to selected
+    slides[index].classList.add('active');
+    dots[index].classList.add('active');
+    
+    featuredSlideIndex = index;
+}
+
+function searchByTag(tag) {
+    document.getElementById('blogSearch').value = tag;
+    currentFilters.search = tag;
+    applyAllFilters();
+    showAlert(`Searching for: ${tag}`, 'info');
+}
+
+function subscribeToNewsletter() {
+    const email = document.getElementById('newsletterEmail').value;
+    if (email && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAlert('Successfully subscribed to the newsletter!', 'success');
+        document.getElementById('newsletterEmail').value = '';
+    } else {
+        showAlert('Please enter a valid email address', 'error');
+    }
+}
+
+function subscribeToUpdates() {
+    showAlert('Subscribe feature coming soon!', 'info');
+}
+
+function showWritePostModal() {
+    showAlert('Write post feature coming soon!', 'info');
+}
+
+function showSearchSuggestions(query) {
+    // For now, just update the search filter in real-time
+    if (query.length > 2) {
+        currentFilters.search = query;
+        applyAllFilters();
+    } else if (query.length === 0) {
+        currentFilters.search = '';
+        applyAllFilters();
+    }
+}
+
+function switchView(viewType) {
+    const gridViewBtn = document.getElementById('gridViewBtn');
+    const listViewBtn = document.getElementById('listViewBtn');
+    const blogGrid = document.getElementById('blogGrid');
+    
+    if (viewType === 'grid') {
+        gridViewBtn.classList.add('active');
+        listViewBtn.classList.remove('active');
+        blogGrid.className = 'blog-grid';
+    } else {
+        listViewBtn.classList.add('active');
+        gridViewBtn.classList.remove('active');
+        blogGrid.className = 'blog-list';
+    }
+}
+
+function showPostModal(post) {
+    // Create and show a modal for the post
+    const modal = document.createElement('div');
+    modal.className = 'blog-modal';
+    modal.style.cssText = `
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.8);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+        padding: 20px;
+    `;
+    
+    const modalContent = document.createElement('div');
+    modalContent.style.cssText = `
+        background: white;
+        max-width: 800px;
+        max-height: 90%;
+        padding: 30px;
+        border-radius: 10px;
+        overflow-y: auto;
+        position: relative;
+    `;
+    
+    modalContent.innerHTML = `
+        <button onclick="this.closest('.blog-modal').remove()" style="position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: #666;">&times;</button>
+        <h1 style="color: #333; margin-bottom: 15px;">${post.title}</h1>
+        <div style="color: #666; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
+            <span><i class="fas fa-user"></i> ${post.author.name}</span>
+            <span style="margin-left: 20px;"><i class="fas fa-calendar"></i> ${formatDate(post.publishDate)}</span>
+            <span style="margin-left: 20px;"><i class="fas fa-clock"></i> ${post.readingTime} min read</span>
+        </div>
+        <div style="line-height: 1.6; color: #333; font-size: 16px;">
+            ${post.content}
+        </div>
+    `;
+    
+    modal.appendChild(modalContent);
+    document.body.appendChild(modal);
+    
+    // Close on outside click
+    modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+            modal.remove();
+        }
+    });
+}
+
+function toggleBookmark(postId) {
+    showAlert('Post bookmarked!', 'success');
+}
+
+function filterByCategory(category) {
+    currentFilters.category = category;
+    document.getElementById('categoryFilter').value = category;
+    applyAllFilters();
+}
+
+// Update event listeners to use inline functions instead of undefined functions
+function updateEventListeners() {
+    // Fix the tag search functionality
+    const tagElements = document.querySelectorAll('.tag');
+    tagElements.forEach(tag => {
+        tag.addEventListener('click', function() {
+            const tagText = this.textContent.replace(/\s+/g, '-').toLowerCase();
+            searchByTag(tagText);
+        });
+    });
+}
+
+// Make functions globally available
+window.logout = logout;
+window.readPost = readPost;
+window.bookmarkPost = bookmarkPost;
+window.sharePost = sharePost;
+window.toggleBookmark = toggleBookmark;
+</script>
+</body>
+</html>

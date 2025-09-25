@@ -1,0 +1,1 @@
+# Management directory for Django commands

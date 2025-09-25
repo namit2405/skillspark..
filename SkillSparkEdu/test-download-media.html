@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Download System Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            background: #fafafa;
+        }
+        .btn {
+            padding: 12px 20px;
+            margin: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.2s;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background: #5a6fd8;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-success:hover {
+            background: #218838;
+        }
+        .btn-info {
+            background: #17a2b8;
+            color: white;
+        }
+        .btn-info:hover {
+            background: #138496;
+        }
+        .status {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .feature-list li:before {
+            content: "✅ ";
+            color: #28a745;
+            font-weight: bold;
+        }
+        .test-data {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            font-family: monospace;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🚀 Enhanced Download System with Media Support</h1>
+        <p>This test page demonstrates the new enhanced download functionality that downloads and stores videos and images locally for true offline viewing.</p>
+        
+        <div class="test-section">
+            <h2>📋 Features Included</h2>
+            <ul class="feature-list">
+                <li>Download complete courses with all lessons and media</li>
+                <li>Download individual lessons with videos and images</li>
+                <li>Store media files locally using IndexedDB</li>
+                <li>View downloaded videos offline using blob URLs</li>
+                <li>Display downloaded images offline</li>
+                <li>Progress tracking during downloads</li>
+                <li>Fullscreen image viewer</li>
+                <li>Enhanced offline lesson player</li>
+            </ul>
+        </div>
+
+        <div class="test-section">
+            <h2>🔐 Authentication</h2>
+            <p>You need to be authenticated to download lessons. Enter your credentials:</p>
+            <div>
+                <input type="text" id="username" placeholder="Username" style="padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                <input type="password" id="password" placeholder="Password" style="padding: 8px; margin: 5px; border: 1px solid #ddd; border-radius: 4px;">
+                <button class="btn btn-primary" onclick="testLogin()">🔑 Login</button>
+                <button class="btn btn-info" onclick="checkAuthStatus()">📊 Check Auth Status</button>
+            </div>
+            <div id="auth-status" style="margin: 10px 0;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🧪 Test Functions</h2>
+            <p>Use these buttons to test the download functionality (login required):</p>
+            
+            <div>
+                <button class="btn btn-primary" onclick="testDownloadLesson()">
+                    📄 Download Test Lesson
+                </button>
+                <button class="btn btn-primary" onclick="testDownloadCourse()">
+                    📚 Download Test Course
+                </button>
+            </div>
+            
+            <div>
+                <button class="btn btn-success" onclick="testShowOfflineLesson()">
+                    👁️ View Downloaded Lesson
+                </button>
+                <button class="btn btn-info" onclick="checkStorageStatus()">
+                    💾 Check Storage Status
+                </button>
+                <button class="btn btn-info" onclick="listDownloadedContent()">
+                    📋 List Downloaded Content
+                </button>
+            </div>
+            
+            <div>
+                <button class="btn btn-info" onclick="clearAllDownloads()">
+                    🗑️ Clear All Downloads
+                </button>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>📊 Test Results</h2>
+            <div id="test-results">
+                <p>Click the test buttons above to see results here...</p>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>💡 How It Works</h2>
+            <div class="test-data">
+                <strong>1. Media Detection:</strong> Extracts video1-3 and image1-5 URLs from lesson data<br>
+                <strong>2. Download Process:</strong> Fetches each media file and converts to blob<br>
+                <strong>3. Storage:</strong> Stores blobs in IndexedDB with original URL as key<br>
+                <strong>4. Offline Viewing:</strong> Creates blob URLs for offline media playback<br>
+                <strong>5. Progress Tracking:</strong> Shows download progress for each step
+            </div>
+        </div>
+    </div>
+
+    <!-- Include the enhanced download service -->
+    <script src="js/download-media-service.js"></script>
+
+    <script>
+        // Authentication functions
+        async function testLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                updateTestResults('⚠️ Please enter both username and password', 'error');
+                return;
+            }
+            
+            updateTestResults('🔄 Attempting login...', 'info');
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/auth/login/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    localStorage.setItem('edubridge_token', data.token);
+                    updateTestResults(`✅ Login successful! Token stored.`, 'success');
+                    updateAuthStatus();
+                } else {
+                    const errorText = await response.text();
+                    updateTestResults(`❌ Login failed: ${response.status} - ${errorText}`, 'error');
+                }
+            } catch (error) {
+                updateTestResults(`❌ Login error: ${error.message}`, 'error');
+            }
+        }
+        
+        function checkAuthStatus() {
+            updateAuthStatus();
+        }
+        
+        function updateAuthStatus() {
+            const token = localStorage.getItem('edubridge_token');
+            const statusDiv = document.getElementById('auth-status');
+            
+            if (token) {
+                statusDiv.innerHTML = '<div class="status success">✅ Authenticated - Token present</div>';
+                updateTestResults('✅ Authentication token found', 'success');
+            } else {
+                statusDiv.innerHTML = '<div class="status error">❌ Not authenticated - Please login</div>';
+                updateTestResults('❌ No authentication token found', 'error');
+            }
+        }
+        
+        // Test functions for the enhanced download system
+        
+        function updateTestResults(message, type = 'info') {
+            const results = document.getElementById('test-results');
+            const timestamp = new Date().toLocaleTimeString();
+            
+            const statusClass = type === 'success' ? 'success' : type === 'error' ? 'error' : '';
+            
+            results.innerHTML += `
+                <div class="status ${statusClass}">
+                    <strong>${timestamp}:</strong> ${message}
+                </div>
+            `;
+            
+            // Auto-scroll to bottom
+            results.scrollTop = results.scrollHeight;
+        }
+
+        // Test downloading a lesson with mock data
+        function testDownloadLesson() {
+            // Check authentication first
+            if (!localStorage.getItem('edubridge_token')) {
+                updateTestResults('❌ Please login first before downloading lessons', 'error');
+                return;
+            }
+            
+            updateTestResults('Starting lesson download test...', 'info');
+            
+            // Test with a sample lesson ID
+            const testLessonId = 2;
+            
+            // Call the download function
+            downloadLesson(testLessonId)
+                .then(() => {
+                    updateTestResults('✅ Lesson download test completed successfully!', 'success');
+                })
+                .catch((error) => {
+                    updateTestResults(`❌ Lesson download test failed: ${error.message}`, 'error');
+                });
+        }
+
+        // Test downloading a course with mock data
+        function testDownloadCourse() {
+            // Check authentication first
+            if (!localStorage.getItem('edubridge_token')) {
+                updateTestResults('❌ Please login first before downloading courses', 'error');
+                return;
+            }
+            
+            updateTestResults('Starting course download test...', 'info');
+            
+            // Test with a sample course ID
+            const testCourseId = 1;
+            
+            // Call the download function
+            downloadCourse(testCourseId)
+                .then(() => {
+                    updateTestResults('✅ Course download test completed successfully!', 'success');
+                })
+                .catch((error) => {
+                    updateTestResults(`❌ Course download test failed: ${error.message}`, 'error');
+                });
+        }
+
+        // Test viewing an offline lesson
+        function testShowOfflineLesson() {
+            updateTestResults('Attempting to view offline lesson...', 'info');
+            
+            const testLessonId = 1;
+            
+            // Check if lesson is downloaded first
+            enhancedDownloadService.isLessonDownloaded(testLessonId)
+                .then((isDownloaded) => {
+                    if (isDownloaded) {
+                        updateTestResults('✅ Found downloaded lesson, opening offline viewer...', 'success');
+                        showOfflineLesson(testLessonId);
+                    } else {
+                        updateTestResults('⚠️ No offline lesson found. Please download a lesson first.', 'error');
+                    }
+                })
+                .catch((error) => {
+                    updateTestResults(`❌ Error checking offline lesson: ${error.message}`, 'error');
+                });
+        }
+
+        // Check storage status
+        async function checkStorageStatus() {
+            updateTestResults('Checking storage status...', 'info');
+            
+            try {
+                await enhancedDownloadService.initPromise;
+                
+                // Estimate storage usage
+                if ('storage' in navigator && 'estimate' in navigator.storage) {
+                    const estimate = await navigator.storage.estimate();
+                    const usedMB = (estimate.usage / (1024 * 1024)).toFixed(2);
+                    const quotaMB = (estimate.quota / (1024 * 1024)).toFixed(2);
+                    
+                    updateTestResults(`💾 Storage: ${usedMB} MB used of ${quotaMB} MB available`, 'success');
+                } else {
+                    updateTestResults('💾 Storage API not available in this browser', 'info');
+                }
+                
+                // Check IndexedDB
+                const db = enhancedDownloadService.db;
+                if (db) {
+                    updateTestResults(`✅ IndexedDB connected: ${db.name} v${db.version}`, 'success');
+                    updateTestResults(`📊 Object stores: ${Array.from(db.objectStoreNames).join(', ')}`, 'info');
+                } else {
+                    updateTestResults('❌ IndexedDB not initialized', 'error');
+                }
+                
+            } catch (error) {
+                updateTestResults(`❌ Error checking storage: ${error.message}`, 'error');
+            }
+        }
+
+        // List all downloaded content
+        async function listDownloadedContent() {
+            updateTestResults('Checking downloaded content...', 'info');
+            
+            try {
+                await enhancedDownloadService.initPromise;
+                const db = enhancedDownloadService.db;
+                
+                // Get all lessons
+                const transaction = db.transaction(['lessons', 'courses', 'media'], 'readonly');
+                const lessonStore = transaction.objectStore('lessons');
+                const courseStore = transaction.objectStore('courses');
+                const mediaStore = transaction.objectStore('media');
+                
+                const [lessons, courses, mediaFiles] = await Promise.all([
+                    new Promise((resolve, reject) => {
+                        const request = lessonStore.getAll();
+                        request.onsuccess = () => resolve(request.result);
+                        request.onerror = () => reject(request.error);
+                    }),
+                    new Promise((resolve, reject) => {
+                        const request = courseStore.getAll();
+                        request.onsuccess = () => resolve(request.result);
+                        request.onerror = () => reject(request.error);
+                    }),
+                    new Promise((resolve, reject) => {
+                        const request = mediaStore.getAll();
+                        request.onsuccess = () => resolve(request.result);
+                        request.onerror = () => reject(request.error);
+                    })
+                ]);
+                
+                let contentSummary = '';
+                
+                if (lessons.length > 0) {
+                    contentSummary += `<strong>📚 Downloaded Lessons (${lessons.length}):</strong><br>`;
+                    lessons.forEach(lesson => {
+                        const downloadDate = new Date(lesson.downloadedAt).toLocaleDateString();
+                        contentSummary += `• ${lesson.title} (Downloaded: ${downloadDate}) 
+                            <button onclick="showOfflineLesson(${lesson.id})" style="margin-left: 10px; padding: 2px 8px; font-size: 12px;">View</button><br>`;
+                    });
+                    contentSummary += '<br>';
+                }
+                
+                if (courses.length > 0) {
+                    contentSummary += `<strong>📚 Downloaded Courses (${courses.length}):</strong><br>`;
+                    courses.forEach(course => {
+                        const downloadDate = new Date(course.downloadedAt).toLocaleDateString();
+                        contentSummary += `• ${course.name} (Downloaded: ${downloadDate})<br>`;
+                    });
+                    contentSummary += '<br>';
+                }
+                
+                if (mediaFiles.length > 0) {
+                    const totalSize = mediaFiles.reduce((sum, media) => sum + (media.size || 0), 0);
+                    const totalSizeMB = (totalSize / (1024 * 1024)).toFixed(2);
+                    contentSummary += `<strong>🎥 Downloaded Media Files (${mediaFiles.length}):</strong><br>`;
+                    contentSummary += `Total size: ${totalSizeMB} MB<br>`;
+                    mediaFiles.forEach(media => {
+                        const sizeMB = ((media.size || 0) / (1024 * 1024)).toFixed(2);
+                        const fileName = media.url.split('/').pop() || 'Unknown file';
+                        contentSummary += `• ${fileName} (${sizeMB} MB, ${media.type})<br>`;
+                    });
+                }
+                
+                if (lessons.length === 0 && courses.length === 0 && mediaFiles.length === 0) {
+                    contentSummary = '💭 No content downloaded yet. Try downloading a lesson first!';
+                }
+                
+                updateTestResults(`📋 Downloaded Content Summary:<br>${contentSummary}`, 'success');
+                
+            } catch (error) {
+                updateTestResults(`❌ Error listing downloads: ${error.message}`, 'error');
+            }
+        }
+
+        // Clear all downloads
+        async function clearAllDownloads() {
+            if (!confirm('Are you sure you want to clear all downloaded content?')) {
+                return;
+            }
+            
+            updateTestResults('Clearing all downloads...', 'info');
+            
+            try {
+                await enhancedDownloadService.initPromise;
+                
+                const db = enhancedDownloadService.db;
+                const transaction = db.transaction(['lessons', 'courses', 'media'], 'readwrite');
+                
+                await Promise.all([
+                    new Promise((resolve, reject) => {
+                        const request = transaction.objectStore('lessons').clear();
+                        request.onsuccess = resolve;
+                        request.onerror = () => reject(request.error);
+                    }),
+                    new Promise((resolve, reject) => {
+                        const request = transaction.objectStore('courses').clear();
+                        request.onsuccess = resolve;
+                        request.onerror = () => reject(request.error);
+                    }),
+                    new Promise((resolve, reject) => {
+                        const request = transaction.objectStore('media').clear();
+                        request.onsuccess = resolve;
+                        request.onerror = () => reject(request.error);
+                    })
+                ]);
+                
+                updateTestResults('✅ All downloads cleared successfully!', 'success');
+                
+            } catch (error) {
+                updateTestResults(`❌ Error clearing downloads: ${error.message}`, 'error');
+            }
+        }
+
+        // Initialize test page
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTestResults('🚀 Enhanced Download System Test Page Loaded', 'success');
+            updateTestResults('📱 Ready to test media download functionality', 'info');
+            
+            // Check authentication status
+            updateAuthStatus();
+            
+            // Check if IndexedDB is supported
+            if ('indexedDB' in window) {
+                updateTestResults('✅ IndexedDB supported - Media downloads available', 'success');
+            } else {
+                updateTestResults('❌ IndexedDB not supported - Media downloads unavailable', 'error');
+            }
+        });
+    </script>
+</body>
+</html>

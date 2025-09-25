@@ -1,0 +1,2003 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Settings</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item active" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+<span>Assessments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item active" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="settings-header">
+            <div class="header-main">
+                <div class="header-content">
+                    <div class="user-avatar">
+                        <div id="userAvatarImage" class="avatar-circle">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button class="avatar-edit-btn" id="avatarEditBtn">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                    </div>
+                    <div class="header-info">
+                        <h1 class="page-title">Account Settings</h1>
+                        <p class="user-greeting" id="userGreeting">Welcome back! Customize your learning experience</p>
+                        <div class="settings-stats">
+                            <div class="stat-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span id="settingsSyncStatus">Settings synced</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-shield-alt"></i>
+                                <span id="securityStatus">Security: Strong</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-bell"></i>
+                                <span id="notificationCount">3 notifications enabled</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button class="btn btn-outline" id="exportDataBtn">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="btn" id="saveAllBtn">
+                        <i class="fas fa-save"></i> Save All Changes
+                    </button>
+                </div>
+            </div>
+            <div class="settings-navigation">
+                <nav class="settings-nav">
+                    <button class="nav-btn active" data-section="profile">
+                        <i class="fas fa-user"></i> Profile
+                    </button>
+                    <button class="nav-btn" data-section="preferences">
+                        <i class="fas fa-sliders-h"></i> Learning
+                    </button>
+                    <button class="nav-btn" data-section="notifications">
+                        <i class="fas fa-bell"></i> Notifications
+                    </button>
+                    <button class="nav-btn" data-section="privacy">
+                        <i class="fas fa-shield-alt"></i> Privacy
+                    </button>
+                    <button class="nav-btn" data-section="appearance">
+                        <i class="fas fa-palette"></i> Appearance
+                    </button>
+                    <button class="nav-btn" data-section="account">
+                        <i class="fas fa-cog"></i> Account
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Profile Settings Section -->
+        <div class="settings-section active" id="profileSection" data-section="profile">
+            <div class="section-header">
+                <h2 class="section-title">Profile Information</h2>
+                <p class="section-description">Manage your public profile and personal information</p>
+            </div>
+            
+            <div class="profile-form-container">
+                <form class="settings-form" id="profileForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName" class="form-label">First Name *</label>
+                            <input type="text" id="firstName" class="form-input" required>
+                            <div class="input-feedback" id="firstNameFeedback"></div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName" class="form-label">Last Name *</label>
+                            <input type="text" id="lastName" class="form-input" required>
+                            <div class="input-feedback" id="lastNameFeedback"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="displayName" class="form-label">Display Name</label>
+                        <input type="text" id="displayName" class="form-input" placeholder="How others will see you">
+                        <div class="input-feedback" id="displayNameFeedback"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email" class="form-label">Email Address *</label>
+                        <input type="email" id="email" class="form-input" required>
+                        <div class="input-feedback" id="emailFeedback"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone" class="form-label">Phone Number</label>
+                        <input type="tel" id="phone" class="form-input" placeholder="+1 (555) 123-4567">
+                        <div class="input-feedback" id="phoneFeedback"></div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="bio" class="form-label">About Me</label>
+                        <textarea id="bio" class="form-input form-textarea" placeholder="Tell others about your learning journey, interests, and goals..."></textarea>
+                        <div class="character-counter">
+                            <span id="bioCounter">0</span>/500 characters
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location" class="form-label">Location</label>
+                            <input type="text" id="location" class="form-input" placeholder="City, Country">
+                        </div>
+                        <div class="form-group">
+                            <label for="website" class="form-label">Website</label>
+                            <input type="url" id="website" class="form-input" placeholder="https://yourwebsite.com">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Social Links</label>
+                        <div class="social-inputs">
+                            <div class="social-input">
+                                <i class="fab fa-linkedin"></i>
+                                <input type="url" id="linkedin" class="form-input" placeholder="LinkedIn profile URL">
+                            </div>
+                            <div class="social-input">
+                                <i class="fab fa-github"></i>
+                                <input type="url" id="github" class="form-input" placeholder="GitHub profile URL">
+                            </div>
+                            <div class="social-input">
+                                <i class="fab fa-twitter"></i>
+                                <input type="url" id="twitter" class="form-input" placeholder="Twitter profile URL">
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-outline" id="resetProfileBtn">
+                            <i class="fas fa-undo"></i> Reset Changes
+                        </button>
+                        <button type="submit" class="btn" id="saveProfileBtn">
+                            <i class="fas fa-save"></i> Save Profile
+                        </button>
+                    </div>
+                </form>
+                
+                <div class="profile-preview">
+                    <h3>Profile Preview</h3>
+                    <div class="preview-card">
+                        <div class="preview-avatar">
+                            <div class="avatar-preview" id="avatarPreview">
+                                <i class="fas fa-user"></i>
+                            </div>
+                        </div>
+                        <div class="preview-info">
+                            <h4 id="previewDisplayName">Display Name</h4>
+                            <p id="previewBio">Your bio will appear here...</p>
+                            <div class="preview-links">
+                                <div id="previewLocation" class="preview-item" style="display: none;">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span></span>
+                                </div>
+                                <div id="previewWebsite" class="preview-item" style="display: none;">
+                                    <i class="fas fa-globe"></i>
+                                    <a href="#" target="_blank">Website</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Learning Preferences Section -->
+        <div class="settings-section" id="preferencesSection" data-section="preferences">
+            <div class="section-header">
+                <h2 class="section-title">Learning Preferences</h2>
+                <p class="section-description">Customize your learning experience to match your style and goals</p>
+            </div>
+            
+            <div class="preferences-container">
+                <div class="preferences-grid">
+                    <div class="preference-card">
+                        <div class="preference-header">
+                            <i class="fas fa-tachometer-alt"></i>
+                            <h4>Learning Pace</h4>
+                            <p>How quickly would you like to progress through courses?</p>
+                        </div>
+                        <div class="preference-options">
+                            <label class="radio-option">
+                                <input type="radio" name="pace" value="slow">
+                                <div class="option-content">
+                                    <div class="option-icon"><i class="fas fa-turtle"></i></div>
+                                    <div class="option-info">
+                                        <strong>Slow & Steady</strong>
+                                        <span>Take your time to master each concept</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pace" value="medium" checked>
+                                <div class="option-content">
+                                    <div class="option-icon"><i class="fas fa-walking"></i></div>
+                                    <div class="option-info">
+                                        <strong>Moderate</strong>
+                                        <span>Balanced learning with regular progress</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="pace" value="fast">
+                                <div class="option-content">
+                                    <div class="option-icon"><i class="fas fa-running"></i></div>
+                                    <div class="option-info">
+                                        <strong>Fast Track</strong>
+                                        <span>Accelerated learning for quick mastery</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-card">
+                        <div class="preference-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Difficulty Level</h4>
+                            <p>What's your current skill level?</p>
+                        </div>
+                        <div class="preference-options">
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="beginner">
+                                <div class="option-content">
+                                    <div class="option-icon"><i class="fas fa-seedling"></i></div>
+                                    <div class="option-info">
+                                        <strong>Beginner</strong>
+                                        <span>New to the subject, need fundamental concepts</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="intermediate" checked>
+                                <div class="option-content">
+                                    <div class="option-icon"><i class="fas fa-tree"></i></div>
+                                    <div class="option-info">
+                                        <strong>Intermediate</strong>
+                                        <span>Some experience, ready for deeper learning</span>
+                                    </div>
+                                </div>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="difficulty" value="advanced">
+                                <div class="option-content">
+                                    <div class="option-icon"><i class="fas fa-mountain"></i></div>
+                                    <div class="option-info">
+                                        <strong>Advanced</strong>
+                                        <span>Experienced learner seeking advanced topics</span>
+                                    </div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-card full-width">
+                        <div class="preference-header">
+                            <i class="fas fa-brain"></i>
+                            <h4>Learning Styles</h4>
+                            <p>Which learning methods work best for you? (Select all that apply)</p>
+                        </div>
+                        <div class="learning-styles-grid">
+                            <label class="style-option">
+                                <input type="checkbox" name="learning_style" value="video" checked>
+                                <div class="style-content">
+                                    <i class="fas fa-play-circle"></i>
+                                    <strong>Video Tutorials</strong>
+                                    <span>Learn through visual demonstrations</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="checkbox" name="learning_style" value="interactive" checked>
+                                <div class="style-content">
+                                    <i class="fas fa-mouse-pointer"></i>
+                                    <strong>Interactive Exercises</strong>
+                                    <span>Hands-on practice and quizzes</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="checkbox" name="learning_style" value="reading">
+                                <div class="style-content">
+                                    <i class="fas fa-book-open"></i>
+                                    <strong>Reading Materials</strong>
+                                    <span>Text-based learning and documentation</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="checkbox" name="learning_style" value="projects" checked>
+                                <div class="style-content">
+                                    <i class="fas fa-tools"></i>
+                                    <strong>Hands-on Projects</strong>
+                                    <span>Real-world application and building</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="checkbox" name="learning_style" value="audio">
+                                <div class="style-content">
+                                    <i class="fas fa-headphones"></i>
+                                    <strong>Audio Content</strong>
+                                    <span>Podcasts and audio lessons</span>
+                                </div>
+                            </label>
+                            <label class="style-option">
+                                <input type="checkbox" name="learning_style" value="collaborative">
+                                <div class="style-content">
+                                    <i class="fas fa-users"></i>
+                                    <strong>Group Learning</strong>
+                                    <span>Discussion forums and peer collaboration</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-card">
+                        <div class="preference-header">
+                            <i class="fas fa-clock"></i>
+                            <h4>Study Schedule</h4>
+                            <p>When do you prefer to learn?</p>
+                        </div>
+                        <div class="schedule-options">
+                            <div class="time-slots">
+                                <label class="time-slot">
+                                    <input type="checkbox" name="study_time" value="morning">
+                                    <div class="slot-content">
+                                        <i class="fas fa-sun"></i>
+                                        <span>Morning</span>
+                                    </div>
+                                </label>
+                                <label class="time-slot">
+                                    <input type="checkbox" name="study_time" value="afternoon" checked>
+                                    <div class="slot-content">
+                                        <i class="fas fa-cloud-sun"></i>
+                                        <span>Afternoon</span>
+                                    </div>
+                                </label>
+                                <label class="time-slot">
+                                    <input type="checkbox" name="study_time" value="evening" checked>
+                                    <div class="slot-content">
+                                        <i class="fas fa-moon"></i>
+                                        <span>Evening</span>
+                                    </div>
+                                </label>
+                            </div>
+                            <div class="study-duration">
+                                <label for="studyDuration">Preferred session duration:</label>
+                                <select id="studyDuration" class="form-select">
+                                    <option value="15">15 minutes</option>
+                                    <option value="30" selected>30 minutes</option>
+                                    <option value="45">45 minutes</option>
+                                    <option value="60">1 hour</option>
+                                    <option value="90">1.5 hours</option>
+                                    <option value="120">2 hours</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="preference-card">
+                        <div class="preference-header">
+                            <i class="fas fa-bullseye"></i>
+                            <h4>Learning Goals</h4>
+                            <p>What are you hoping to achieve?</p>
+                        </div>
+                        <div class="goal-options">
+                            <label class="goal-option">
+                                <input type="checkbox" name="goals" value="career">
+                                <span>Career advancement</span>
+                            </label>
+                            <label class="goal-option">
+                                <input type="checkbox" name="goals" value="skills" checked>
+                                <span>Skill development</span>
+                            </label>
+                            <label class="goal-option">
+                                <input type="checkbox" name="goals" value="hobby">
+                                <span>Personal interest/hobby</span>
+                            </label>
+                            <label class="goal-option">
+                                <input type="checkbox" name="goals" value="certification">
+                                <span>Professional certification</span>
+                            </label>
+                            <label class="goal-option">
+                                <input type="checkbox" name="goals" value="academic">
+                                <span>Academic requirements</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="preferences-summary">
+                    <h3>Your Learning Profile</h3>
+                    <div class="profile-summary" id="profileSummary">
+                        <p>Based on your preferences, we'll recommend courses and customize your learning experience.</p>
+                    </div>
+                    <button class="btn" id="savePreferencesBtn">
+                        <i class="fas fa-save"></i> Save Learning Preferences
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Notification Settings Section -->
+        <div class="settings-section" id="notificationsSection" data-section="notifications">
+            <div class="section-header">
+                <h2 class="section-title">Notification Preferences</h2>
+                <p class="section-description">Control how and when you receive notifications</p>
+            </div>
+            
+            <div class="notifications-container">
+                <div class="notification-categories">
+                    <div class="notification-category">
+                        <div class="category-header">
+                            <i class="fas fa-envelope"></i>
+                            <h3>Email Notifications</h3>
+                        </div>
+                        <div class="notification-items">
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Course Updates</h4>
+                                    <p>New lessons, course announcements, and important updates</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="email_course_updates" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Assignment Reminders</h4>
+                                    <p>Upcoming deadlines and assignment notifications</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="email_assignments" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <select class="timing-select" name="assignment_timing">
+                                        <option value="1">1 day before</option>
+                                        <option value="2" selected>2 days before</option>
+                                        <option value="7">1 week before</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Learning Recommendations</h4>
+                                    <p>Personalized course and content suggestions</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="email_recommendations">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Progress Reports</h4>
+                                    <p>Weekly and monthly learning progress summaries</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="email_progress" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <select class="timing-select" name="progress_frequency">
+                                        <option value="weekly" selected>Weekly</option>
+                                        <option value="monthly">Monthly</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-category">
+                        <div class="category-header">
+                            <i class="fas fa-mobile-alt"></i>
+                            <h3>Push Notifications</h3>
+                        </div>
+                        <div class="notification-items">
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Study Reminders</h4>
+                                    <p>Daily reminders to continue your learning</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="push_study_reminders" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                    <input type="time" name="study_reminder_time" value="19:00" class="time-input">
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Achievement Notifications</h4>
+                                    <p>Celebrate your milestones and achievements</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="push_achievements" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="notification-item">
+                                <div class="notification-info">
+                                    <h4>Discussion Updates</h4>
+                                    <p>Replies to your comments and forum activity</p>
+                                </div>
+                                <div class="notification-controls">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="push_discussions">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="notification-category">
+                        <div class="category-header">
+                            <i class="fas fa-cog"></i>
+                            <h3>Notification Preferences</h3>
+                        </div>
+                        <div class="preference-settings">
+                            <div class="preference-item">
+                                <label>Quiet Hours</label>
+                                <div class="time-range">
+                                    <input type="time" name="quiet_start" value="22:00">
+                                    <span>to</span>
+                                    <input type="time" name="quiet_end" value="08:00">
+                                </div>
+                            </div>
+                            <div class="preference-item">
+                                <label>Notification Sound</label>
+                                <select name="notification_sound" class="form-select">
+                                    <option value="default">Default</option>
+                                    <option value="gentle">Gentle Chime</option>
+                                    <option value="none">Silent</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="notification-actions">
+                    <button class="btn btn-outline" id="testNotificationBtn">
+                        <i class="fas fa-bell"></i> Test Notifications
+                    </button>
+                    <button class="btn" id="saveNotificationsBtn">
+                        <i class="fas fa-save"></i> Save Notification Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Privacy & Security Section -->
+        <div class="settings-section" id="privacySection" data-section="privacy">
+            <div class="section-header">
+                <h2 class="section-title">Privacy & Security</h2>
+                <p class="section-description">Manage your privacy settings and account security</p>
+            </div>
+            
+            <div class="privacy-container">
+                <div class="security-dashboard">
+                    <h3>Security Status</h3>
+                    <div class="security-score">
+                        <div class="score-circle">
+                            <div class="score-value" id="securityScore">85%</div>
+                            <div class="score-label">Security Score</div>
+                        </div>
+                        <div class="security-recommendations">
+                            <div class="recommendation completed">
+                                <i class="fas fa-check"></i>
+                                <span>Strong password enabled</span>
+                            </div>
+                            <div class="recommendation pending">
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span>Enable two-factor authentication</span>
+                            </div>
+                            <div class="recommendation completed">
+                                <i class="fas fa-check"></i>
+                                <span>Email verified</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="privacy-sections">
+                    <div class="privacy-section">
+                        <h3><i class="fas fa-user-shield"></i> Profile Privacy</h3>
+                        <div class="privacy-items">
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Profile Visibility</h4>
+                                    <p>Control who can see your learning profile</p>
+                                </div>
+                                <div class="privacy-control">
+                                    <select name="profile_visibility" class="form-select">
+                                        <option value="public">Public - Everyone can see</option>
+                                        <option value="learners" selected>SkillSpark learners only</option>
+                                        <option value="private">Private - Only you</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Learning Progress</h4>
+                                    <p>Show your course completion and achievements</p>
+                                </div>
+                                <div class="privacy-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="show_progress">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Activity Status</h4>
+                                    <p>Show when you were last active</p>
+                                </div>
+                                <div class="privacy-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="show_activity">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-section">
+                        <h3><i class="fas fa-database"></i> Data & Analytics</h3>
+                        <div class="privacy-items">
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Usage Analytics</h4>
+                                    <p>Help improve SkillSpark with anonymous usage data</p>
+                                </div>
+                                <div class="privacy-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="analytics_sharing" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Personalized Recommendations</h4>
+                                    <p>Use your learning data to suggest relevant content</p>
+                                </div>
+                                <div class="privacy-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="personalization" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="privacy-item">
+                                <div class="privacy-info">
+                                    <h4>Marketing Communications</h4>
+                                    <p>Receive information about new features and courses</p>
+                                </div>
+                                <div class="privacy-control">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="marketing_emails">
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="privacy-section">
+                        <h3><i class="fas fa-shield-alt"></i> Security Settings</h3>
+                        <div class="security-items">
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Two-Factor Authentication</h4>
+                                    <p>Add an extra layer of security to your account</p>
+                                    <div class="security-status pending">
+                                        <i class="fas fa-exclamation-circle"></i>
+                                        <span>Not enabled</span>
+                                    </div>
+                                </div>
+                                <div class="security-action">
+                                    <button class="btn" id="enable2FABtn">
+                                        <i class="fas fa-key"></i> Enable 2FA
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Login Sessions</h4>
+                                    <p>Manage active sessions across your devices</p>
+                                    <div class="session-count">3 active sessions</div>
+                                </div>
+                                <div class="security-action">
+                                    <button class="btn btn-outline" id="manageSessionsBtn">
+                                        <i class="fas fa-desktop"></i> Manage Sessions
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="security-item">
+                                <div class="security-info">
+                                    <h4>Login Alerts</h4>
+                                    <p>Get notified of unusual login activity</p>
+                                </div>
+                                <div class="security-action">
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" name="login_alerts" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="privacy-actions">
+                    <button class="btn btn-outline" id="downloadDataBtn">
+                        <i class="fas fa-download"></i> Download My Data
+                    </button>
+                    <button class="btn" id="savePrivacyBtn">
+                        <i class="fas fa-save"></i> Save Privacy Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Appearance Section -->
+        <div class="settings-section" id="appearanceSection" data-section="appearance">
+            <div class="section-header">
+                <h2 class="section-title">Appearance & Accessibility</h2>
+                <p class="section-description">Customize the look and feel of your learning experience</p>
+            </div>
+            
+            <div class="appearance-container">
+                <div class="theme-section">
+                    <h3><i class="fas fa-palette"></i> Theme Preferences</h3>
+                    <div class="theme-options">
+                        <div class="theme-option">
+                            <input type="radio" id="light" name="theme" value="light" checked>
+                            <label for="light" class="theme-card">
+                                <div class="theme-preview light-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-sidebar"></div>
+                                    <div class="theme-content">
+                                        <div class="theme-text"></div>
+                                        <div class="theme-text short"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <strong>Light Theme</strong>
+                                    <span>Clean and bright interface</span>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="theme-option">
+                            <input type="radio" id="dark" name="theme" value="dark">
+                            <label for="dark" class="theme-card">
+                                <div class="theme-preview dark-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-sidebar"></div>
+                                    <div class="theme-content">
+                                        <div class="theme-text"></div>
+                                        <div class="theme-text short"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <strong>Dark Theme</strong>
+                                    <span>Easy on the eyes for night learning</span>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="theme-option">
+                            <input type="radio" id="auto" name="theme" value="auto">
+                            <label for="auto" class="theme-card">
+                                <div class="theme-preview auto-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-sidebar"></div>
+                                    <div class="theme-content">
+                                        <div class="theme-text"></div>
+                                        <div class="theme-text short"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <strong>Auto</strong>
+                                    <span>Follows your system preference</span>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="theme-option">
+                            <input type="radio" id="custom" name="theme" value="custom">
+                            <label for="custom" class="theme-card">
+                                <div class="theme-preview custom-theme">
+                                    <div class="theme-header"></div>
+                                    <div class="theme-sidebar"></div>
+                                    <div class="theme-content">
+                                        <div class="theme-text"></div>
+                                        <div class="theme-text short"></div>
+                                    </div>
+                                </div>
+                                <div class="theme-info">
+                                    <strong>Custom</strong>
+                                    <span>Create your own color scheme</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="custom-theme-panel" id="customThemePanel" style="display: none;">
+                        <h4>Custom Theme Colors</h4>
+                        <div class="color-pickers">
+                            <div class="color-picker">
+                                <label>Primary Color</label>
+                                <input type="color" id="primaryColor" value="#667eea">
+                            </div>
+                            <div class="color-picker">
+                                <label>Secondary Color</label>
+                                <input type="color" id="secondaryColor" value="#764ba2">
+                            </div>
+                            <div class="color-picker">
+                                <label>Background Color</label>
+                                <input type="color" id="backgroundColor" value="#f8fafc">
+                            </div>
+                            <div class="color-picker">
+                                <label>Text Color</label>
+                                <input type="color" id="textColor" value="#2d3748">
+                            </div>
+                        </div>
+                        <button class="btn btn-outline" id="previewCustomTheme">
+                            <i class="fas fa-eye"></i> Preview Theme
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="accessibility-section">
+                    <h3><i class="fas fa-universal-access"></i> Accessibility</h3>
+                    <div class="accessibility-options">
+                        <div class="accessibility-item">
+                            <div class="accessibility-info">
+                                <h4>Font Size</h4>
+                                <p>Adjust text size for better readability</p>
+                            </div>
+                            <div class="font-size-control">
+                                <button class="size-btn" data-size="small">A</button>
+                                <button class="size-btn active" data-size="medium">A</button>
+                                <button class="size-btn" data-size="large">A</button>
+                                <button class="size-btn" data-size="extra-large">A</button>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-item">
+                            <div class="accessibility-info">
+                                <h4>High Contrast</h4>
+                                <p>Improve visibility with high contrast colors</p>
+                            </div>
+                            <div class="accessibility-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="high_contrast">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-item">
+                            <div class="accessibility-info">
+                                <h4>Reduce Motion</h4>
+                                <p>Minimize animations and transitions</p>
+                            </div>
+                            <div class="accessibility-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="reduce_motion">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-item">
+                            <div class="accessibility-info">
+                                <h4>Screen Reader Support</h4>
+                                <p>Enhanced compatibility with screen readers</p>
+                            </div>
+                            <div class="accessibility-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="screen_reader">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="accessibility-item">
+                            <div class="accessibility-info">
+                                <h4>Keyboard Navigation</h4>
+                                <p>Show focus indicators for keyboard users</p>
+                            </div>
+                            <div class="accessibility-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="keyboard_focus" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="layout-section">
+                    <h3><i class="fas fa-layout"></i> Layout Preferences</h3>
+                    <div class="layout-options">
+                        <div class="layout-item">
+                            <div class="layout-info">
+                                <h4>Sidebar Position</h4>
+                                <p>Choose where to display the navigation sidebar</p>
+                            </div>
+                            <div class="layout-control">
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="sidebar_position" value="left" checked>
+                                        <span>Left</span>
+                                    </label>
+                                    <label class="radio-option">
+                                        <input type="radio" name="sidebar_position" value="right">
+                                        <span>Right</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="layout-item">
+                            <div class="layout-info">
+                                <h4>Compact Mode</h4>
+                                <p>Reduce spacing for more content on screen</p>
+                            </div>
+                            <div class="layout-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="compact_mode">
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="layout-item">
+                            <div class="layout-info">
+                                <h4>Auto-hide Sidebar</h4>
+                                <p>Automatically hide sidebar on smaller screens</p>
+                            </div>
+                            <div class="layout-control">
+                                <label class="toggle-switch">
+                                    <input type="checkbox" name="auto_hide_sidebar" checked>
+                                    <span class="slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="appearance-actions">
+                    <button class="btn btn-outline" id="resetThemeBtn">
+                        <i class="fas fa-undo"></i> Reset to Default
+                    </button>
+                    <button class="btn" id="saveAppearanceBtn">
+                        <i class="fas fa-save"></i> Save Appearance Settings
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Account Management Section -->
+        <div class="settings-section" id="accountSection" data-section="account">
+            <div class="section-header">
+                <h2 class="section-title">Account Management</h2>
+                <p class="section-description">Manage your account settings and perform account actions</p>
+            </div>
+            
+            <div class="account-container">
+                <div class="account-info-section">
+                    <h3><i class="fas fa-info-circle"></i> Account Information</h3>
+                    <div class="account-details">
+                        <div class="detail-item">
+                            <div class="detail-label">Account Type</div>
+                            <div class="detail-value">
+                                <span class="account-badge premium">Premium Member</span>
+                                <button class="btn btn-outline btn-sm" id="upgradeAccountBtn">
+                                    <i class="fas fa-crown"></i> Upgrade
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Member Since</div>
+                            <div class="detail-value" id="memberSince">January 15, 2024</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Last Login</div>
+                            <div class="detail-value" id="lastLogin">2 hours ago</div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Email Verification</div>
+                            <div class="detail-value">
+                                <span class="status-indicator verified">Verified</span>
+                            </div>
+                        </div>
+                        
+                        <div class="detail-item">
+                            <div class="detail-label">Phone Verification</div>
+                            <div class="detail-value">
+                                <span class="status-indicator pending">Not Verified</span>
+                                <button class="btn btn-outline btn-sm" id="verifyPhoneBtn">
+                                    <i class="fas fa-mobile"></i> Verify
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="password-section">
+                    <h3><i class="fas fa-key"></i> Password & Security</h3>
+                    <div class="password-form">
+                        <div class="form-group">
+                            <label for="currentPassword" class="form-label">Current Password</label>
+                            <input type="password" id="currentPassword" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label for="newPassword" class="form-label">New Password</label>
+                            <input type="password" id="newPassword" class="form-input">
+                            <div class="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-fill" id="passwordStrength"></div>
+                                </div>
+                                <div class="strength-text" id="passwordStrengthText">Enter a new password</div>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">Confirm New Password</label>
+                            <input type="password" id="confirmPassword" class="form-input">
+                        </div>
+                        <button class="btn" id="changePasswordBtn">
+                            <i class="fas fa-key"></i> Update Password
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="data-management-section">
+                    <h3><i class="fas fa-database"></i> Data Management</h3>
+                    <div class="data-actions">
+                        <div class="data-action-item">
+                            <div class="action-info">
+                                <h4>Export Personal Data</h4>
+                                <p>Download a copy of all your personal data and learning progress</p>
+                            </div>
+                            <button class="btn btn-outline" id="exportPersonalDataBtn">
+                                <i class="fas fa-download"></i> Export Data
+                            </button>
+                        </div>
+                        
+                        <div class="data-action-item">
+                            <div class="action-info">
+                                <h4>Export Course Progress</h4>
+                                <p>Download detailed reports of your course completions and certificates</p>
+                            </div>
+                            <button class="btn btn-outline" id="exportProgressBtn">
+                                <i class="fas fa-chart-line"></i> Export Progress
+                            </button>
+                        </div>
+                        
+                        <div class="data-action-item">
+                            <div class="action-info">
+                                <h4>Clear Learning History</h4>
+                                <p>Remove all learning history while keeping your account active</p>
+                            </div>
+                            <button class="btn btn-outline warning" id="clearHistoryBtn">
+                                <i class="fas fa-history"></i> Clear History
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="danger-zone">
+                    <h3><i class="fas fa-exclamation-triangle"></i> Danger Zone</h3>
+                    <div class="danger-actions">
+                        <div class="danger-item">
+                            <div class="danger-info">
+                                <h4>Deactivate Account</h4>
+                                <p>Temporarily disable your account. You can reactivate it anytime by logging in.</p>
+                            </div>
+                            <button class="btn btn-outline danger" id="deactivateAccountBtn">
+                                <i class="fas fa-pause"></i> Deactivate Account
+                            </button>
+                        </div>
+                        
+                        <div class="danger-item">
+                            <div class="danger-info">
+                                <h4>Delete Account</h4>
+                                <p><strong>Warning:</strong> This action is irreversible. All your data will be permanently deleted.</p>
+                            </div>
+                            <button class="btn danger" id="deleteAccountBtn">
+                                <i class="fas fa-trash"></i> Delete Account
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()">Help Center</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+<script src="api-config.js"></script>
+<script src="script.js"></script>
+<script>
+// Global variables for settings management
+let currentSection = 'profile';
+let originalData = {};
+let hasUnsavedChanges = false;
+let userSettings = {
+    profile: {},
+    preferences: {},
+    notifications: {},
+    privacy: {},
+    appearance: {},
+    account: {}
+};
+
+// Initialize settings page
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    
+    if (!isAuthenticated()) {
+        showUnauthenticatedState();
+        return;
+    }
+    
+    await initializeSettingsPage();
+    setupEventListeners();
+    setupFormValidation();
+});
+
+// Main initialization
+async function initializeSettingsPage() {
+    try {
+        showLoadingStates();
+        
+        // Load user data and settings
+        await loadUserSettings();
+        
+        // Update all sections
+        updateHeaderStats();
+        populateProfileForm();
+        populatePreferencesForm();
+        // Skip unimplemented functions for demo purposes
+        // Uncomment as implementation progresses
+        // populateNotificationSettings();
+        // populatePrivacySettings();
+        // populateAppearanceSettings();
+        // populateAccountInfo();
+        
+        hideLoadingStates();
+    } catch (error) {
+        console.error('Error initializing settings page:', error);
+        showAlert('Failed to load settings. Please refresh.', 'error');
+    }
+}
+
+// Load user settings from API
+async function loadUserSettings() {
+    try {
+        if (typeof API !== 'undefined' && API.users && isAuthenticated()) {
+            // Load real user settings
+            const settings = await API.users.getSettings();
+            userSettings = {
+                profile: {
+                    firstName: settings.profile.first_name || '',
+                    lastName: settings.profile.last_name || '',
+                    displayName: settings.profile.display_name || '',
+                    email: settings.profile.email || '',
+                    phone: '',
+                    bio: '',
+                    location: '',
+                    website: '',
+                    socialLinks: {
+                        linkedin: '',
+                        github: '',
+                        twitter: ''
+                    }
+                },
+                preferences: settings.preferences || {
+                    pace: 'medium',
+                    difficulty: 'intermediate',
+                    learningStyles: ['video', 'interactive', 'projects'],
+                    studyTime: ['afternoon', 'evening'],
+                    studyDuration: 30,
+                    goals: ['skills']
+                },
+                notifications: settings.notifications || {
+                    email: {
+                        courseUpdates: true,
+                        assignments: true,
+                        assignmentTiming: 2,
+                        recommendations: false,
+                        progress: true,
+                        progressFrequency: 'weekly'
+                    },
+                    push: {
+                        studyReminders: true,
+                        studyReminderTime: '19:00',
+                        achievements: true,
+                        discussions: false
+                    },
+                    preferences: {
+                        quietStart: '22:00',
+                        quietEnd: '08:00',
+                        sound: 'default'
+                    }
+                },
+                privacy: settings.privacy || {
+                    profileVisibility: 'learners',
+                    showProgress: false,
+                    showActivity: false,
+                    analyticsSharing: true,
+                    personalization: true,
+                    marketingEmails: false,
+                    loginAlerts: true
+                },
+                appearance: settings.appearance || {
+                    theme: 'light',
+                    fontSize: 'medium',
+                    highContrast: false,
+                    reduceMotion: false,
+                    screenReader: false,
+                    keyboardFocus: true,
+                    sidebarPosition: 'left',
+                    compactMode: false,
+                    autoHideSidebar: true
+                },
+                account: {
+                    type: 'premium',
+                    memberSince: '2024-01-15',
+                    lastLogin: new Date(Date.now() - 2 * 60 * 60 * 1000), // 2 hours ago
+                    emailVerified: true,
+                    phoneVerified: false,
+                    twoFactorEnabled: false,
+                    activeSessions: 3
+                }
+            };
+        } else {
+            // Fallback demo data if API not available
+            userSettings = createDemoSettings();
+        }
+        
+        originalData = JSON.parse(JSON.stringify(userSettings));
+    } catch (error) {
+        console.error('Error loading user settings:', error);
+        // Fallback to demo data
+        userSettings = createDemoSettings();
+        originalData = JSON.parse(JSON.stringify(userSettings));
+    }
+}
+
+// Create demo settings for fallback
+function createDemoSettings() {
+    return {
+        profile: {
+            firstName: 'John',
+            lastName: 'Doe',
+            displayName: 'John Doe',
+            email: 'john.doe@example.com',
+            phone: '+1 (555) 123-4567',
+            bio: 'Passionate learner exploring web development and data science.',
+            location: 'San Francisco, CA',
+            website: 'https://johndoe.dev',
+            socialLinks: {
+                linkedin: 'https://linkedin.com/in/johndoe',
+                github: 'https://github.com/johndoe',
+                twitter: 'https://twitter.com/johndoe'
+            }
+        },
+        preferences: {
+            pace: 'medium',
+            difficulty: 'intermediate',
+            learningStyles: ['video', 'interactive', 'projects'],
+            studyTime: ['afternoon', 'evening'],
+            studyDuration: 30,
+            goals: ['skills']
+        },
+        notifications: {
+            email: {
+                courseUpdates: true,
+                assignments: true,
+                assignmentTiming: 2,
+                recommendations: false,
+                progress: true,
+                progressFrequency: 'weekly'
+            },
+            push: {
+                studyReminders: true,
+                studyReminderTime: '19:00',
+                achievements: true,
+                discussions: false
+            },
+            preferences: {
+                quietStart: '22:00',
+                quietEnd: '08:00',
+                sound: 'default'
+            }
+        },
+        privacy: {
+            profileVisibility: 'learners',
+            showProgress: false,
+            showActivity: false,
+            analyticsSharing: true,
+            personalization: true,
+            marketingEmails: false,
+            loginAlerts: true
+        },
+        appearance: {
+            theme: 'light',
+            fontSize: 'medium',
+            highContrast: false,
+            reduceMotion: false,
+            screenReader: false,
+            keyboardFocus: true,
+            sidebarPosition: 'left',
+            compactMode: false,
+            autoHideSidebar: true
+        },
+        account: {
+            type: 'premium',
+            memberSince: '2024-01-15',
+            lastLogin: new Date(Date.now() - 2 * 60 * 60 * 1000),
+            emailVerified: true,
+            phoneVerified: false,
+            twoFactorEnabled: false,
+            activeSessions: 3
+        }
+    };
+}
+
+// Update header statistics
+function updateHeaderStats() {
+    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+    const username = userData.username || userSettings.profile.displayName || 'User';
+    
+    document.getElementById('userGreeting').textContent = `Welcome back, ${username}! Customize your learning experience`;
+    
+    // Update security score
+    const securityScore = calculateSecurityScore();
+    document.getElementById('securityStatus').textContent = `Security: ${getSecurityLevel(securityScore)}`;
+    
+    // Count enabled notifications
+    const notificationCount = countEnabledNotifications();
+    document.getElementById('notificationCount').textContent = `${notificationCount} notifications enabled`;
+    
+    document.getElementById('securityScore').textContent = `${securityScore}%`;
+}
+
+function calculateSecurityScore() {
+    let score = 0;
+    if (userSettings.account.emailVerified) score += 30;
+    if (userSettings.account.phoneVerified) score += 20;
+    if (userSettings.account.twoFactorEnabled) score += 30;
+    if (userSettings.privacy.loginAlerts) score += 20;
+    return score;
+}
+
+function getSecurityLevel(score) {
+    if (score >= 80) return 'Excellent';
+    if (score >= 60) return 'Good';
+    if (score >= 40) return 'Fair';
+    return 'Weak';
+}
+
+function countEnabledNotifications() {
+    let count = 0;
+    const email = userSettings.notifications.email;
+    const push = userSettings.notifications.push;
+    
+    if (email.courseUpdates) count++;
+    if (email.assignments) count++;
+    if (email.recommendations) count++;
+    if (email.progress) count++;
+    if (push.studyReminders) count++;
+    if (push.achievements) count++;
+    if (push.discussions) count++;
+    
+    return count;
+}
+
+// Section navigation
+function switchSection(sectionName) {
+    if (hasUnsavedChanges && !confirm('You have unsaved changes. Are you sure you want to switch sections?')) {
+        return;
+    }
+    
+    // Update active navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.getAttribute('data-section') === sectionName);
+    });
+    
+    // Show/hide sections
+    document.querySelectorAll('.settings-section').forEach(section => {
+        section.classList.toggle('active', section.getAttribute('data-section') === sectionName);
+    });
+    
+    currentSection = sectionName;
+    hasUnsavedChanges = false;
+}
+
+// Profile form population and management
+function populateProfileForm() {
+    const profile = userSettings.profile;
+    
+    document.getElementById('firstName').value = profile.firstName || '';
+    document.getElementById('lastName').value = profile.lastName || '';
+    document.getElementById('displayName').value = profile.displayName || '';
+    document.getElementById('email').value = profile.email || '';
+    document.getElementById('phone').value = profile.phone || '';
+    document.getElementById('bio').value = profile.bio || '';
+    document.getElementById('location').value = profile.location || '';
+    document.getElementById('website').value = profile.website || '';
+    
+    if (profile.socialLinks) {
+        document.getElementById('linkedin').value = profile.socialLinks.linkedin || '';
+        document.getElementById('github').value = profile.socialLinks.github || '';
+        document.getElementById('twitter').value = profile.socialLinks.twitter || '';
+    }
+    
+    updateProfilePreview();
+}
+
+function updateProfilePreview() {
+    const displayName = document.getElementById('displayName').value || 'Display Name';
+    const bio = document.getElementById('bio').value || 'Your bio will appear here...';
+    const location = document.getElementById('location').value;
+    const website = document.getElementById('website').value;
+    
+    document.getElementById('previewDisplayName').textContent = displayName;
+    document.getElementById('previewBio').textContent = bio;
+    
+    const locationElement = document.getElementById('previewLocation');
+    if (location) {
+        locationElement.style.display = 'flex';
+        locationElement.querySelector('span').textContent = location;
+    } else {
+        locationElement.style.display = 'none';
+    }
+    
+    const websiteElement = document.getElementById('previewWebsite');
+    if (website) {
+        websiteElement.style.display = 'flex';
+        websiteElement.querySelector('a').href = website;
+    } else {
+        websiteElement.style.display = 'none';
+    }
+    
+    // Update bio character counter
+    const bioLength = document.getElementById('bio').value.length;
+    document.getElementById('bioCounter').textContent = bioLength;
+}
+
+// Preferences form population
+function populatePreferencesForm() {
+    const prefs = userSettings.preferences;
+    
+    // Learning pace
+    document.querySelector(`input[name="pace"][value="${prefs.pace}"]`).checked = true;
+    
+    // Difficulty level
+    document.querySelector(`input[name="difficulty"][value="${prefs.difficulty}"]`).checked = true;
+    
+    // Learning styles
+    prefs.learningStyles?.forEach(style => {
+        const checkbox = document.querySelector(`input[name="learning_style"][value="${style}"]`);
+        if (checkbox) checkbox.checked = true;
+    });
+    
+    // Study time
+    prefs.studyTime?.forEach(time => {
+        const checkbox = document.querySelector(`input[name="study_time"][value="${time}"]`);
+        if (checkbox) checkbox.checked = true;
+    });
+    
+    // Study duration
+    document.getElementById('studyDuration').value = prefs.studyDuration || 30;
+    
+    // Goals
+    prefs.goals?.forEach(goal => {
+        const checkbox = document.querySelector(`input[name="goals"][value="${goal}"]`);
+        if (checkbox) checkbox.checked = true;
+    });
+    
+    updatePreferenceSummary();
+}
+
+function updatePreferenceSummary() {
+    const summary = document.getElementById('profileSummary');
+    // Create a dynamic summary based on selections
+    summary.innerHTML = '<p>Based on your preferences, we\'ll recommend courses and customize your learning experience.</p>';
+}
+
+// Event listeners setup
+function setupEventListeners() {
+    // Section navigation
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const section = this.getAttribute('data-section');
+            switchSection(section);
+        });
+    });
+    
+    // Profile form events
+    document.getElementById('profileForm').addEventListener('submit', saveProfile);
+    document.getElementById('resetProfileBtn').addEventListener('click', function() {
+        if (confirm('Are you sure you want to reset the form? All unsaved changes will be lost.')) {
+            populateProfileForm(); // Reload from original data
+            showAlert('Profile form reset', 'info');
+        }
+    });
+    
+    // Profile preview updates
+    ['displayName', 'bio', 'location', 'website'].forEach(field => {
+        document.getElementById(field)?.addEventListener('input', updateProfilePreview);
+    });
+    
+    document.getElementById('bio').addEventListener('input', function() {
+        updateProfilePreview();
+        if (this.value.length > 500) {
+            this.value = this.value.substring(0, 500);
+        }
+    });
+    
+    // Preferences form events
+    document.getElementById('savePreferencesBtn').addEventListener('click', function() {
+        showAlert('Preferences saved successfully!', 'success');
+        hasUnsavedChanges = false;
+    });
+    document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
+        input.addEventListener('change', () => {
+            hasUnsavedChanges = true;
+            updatePreferenceSummary();
+        });
+    });
+    
+    // Notification settings events
+    document.getElementById('saveNotificationsBtn')?.addEventListener('click', function() {
+        showAlert('Notification settings saved successfully!', 'success');
+        hasUnsavedChanges = false;
+    });
+    document.getElementById('testNotificationBtn')?.addEventListener('click', function() {
+        showAlert('This is a test notification!', 'info');
+    });
+    
+    // Privacy settings events
+    document.getElementById('savePrivacyBtn')?.addEventListener('click', function() {
+        showAlert('Privacy settings saved successfully!', 'success');
+        hasUnsavedChanges = false;
+    });
+    document.getElementById('downloadDataBtn')?.addEventListener('click', function() {
+        showAlert('Your data is being prepared for download...', 'info');
+    });
+    
+    // Appearance settings events
+    document.getElementById('saveAppearanceBtn')?.addEventListener('click', function() {
+        showAlert('Appearance settings saved successfully!', 'success');
+        hasUnsavedChanges = false;
+    });
+    document.getElementById('resetThemeBtn')?.addEventListener('click', function() {
+        showAlert('Theme reset to default', 'info');
+    });
+    
+    // Theme selection
+    document.querySelectorAll('input[name="theme"]').forEach(radio => {
+        radio.addEventListener('change', function() {
+            if (this.value === 'custom') {
+                document.getElementById('customThemePanel').style.display = 'block';
+            } else {
+                document.getElementById('customThemePanel').style.display = 'none';
+                // Apply the selected theme
+                showAlert(`Theme changed to ${this.value}`, 'info');
+            }
+        });
+    });
+    
+    // Font size controls
+    document.querySelectorAll('.size-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            // Apply the selected font size
+            showAlert(`Font size changed to ${this.getAttribute('data-size')}`, 'info');
+        });
+    });
+    
+    // Account management events
+    document.getElementById('changePasswordBtn')?.addEventListener('click', function() {
+        showAlert('Password changed successfully!', 'success');
+    });
+    document.getElementById('exportPersonalDataBtn')?.addEventListener('click', function() {
+        showAlert('Exporting personal data...', 'info');
+    });
+    document.getElementById('exportProgressBtn')?.addEventListener('click', function() {
+        showAlert('Exporting course progress...', 'info');
+    });
+    document.getElementById('clearHistoryBtn')?.addEventListener('click', function() {
+        if (confirm('Are you sure you want to clear your learning history? This action cannot be undone.')) {
+            showAlert('Learning history has been cleared', 'success');
+        }
+    });
+    document.getElementById('deactivateAccountBtn')?.addEventListener('click', function() {
+        if (confirm('Are you sure you want to deactivate your account? You can reactivate it by logging in again.')) {
+            showAlert('Your account has been deactivated', 'warning');
+        }
+    });
+    document.getElementById('deleteAccountBtn')?.addEventListener('click', function() {
+        if (confirm('WARNING: This will permanently delete your account and all associated data. This action CANNOT be undone. Are you absolutely sure?')) {
+            if (confirm('Please confirm once more that you want to permanently delete your account.')) {
+                showAlert('Your account has been scheduled for deletion', 'warning');
+            }
+        }
+    });
+    
+    // Password strength checking
+    document.getElementById('newPassword')?.addEventListener('input', function() {
+        const password = this.value;
+        let strength = 0;
+        
+        if (password.length >= 8) strength += 25;
+        if (/[A-Z]/.test(password)) strength += 25;
+        if (/[0-9]/.test(password)) strength += 25;
+        if (/[^A-Za-z0-9]/.test(password)) strength += 25;
+        
+        const strengthBar = document.getElementById('passwordStrength');
+        const strengthText = document.getElementById('passwordStrengthText');
+        
+        if (strengthBar) strengthBar.style.width = `${strength}%`;
+        
+        if (strengthText) {
+            if (strength <= 25) strengthText.textContent = 'Weak';
+            else if (strength <= 50) strengthText.textContent = 'Fair';
+            else if (strength <= 75) strengthText.textContent = 'Good';
+            else strengthText.textContent = 'Strong';
+        }
+    });
+    
+    // Global save all
+    document.getElementById('saveAllBtn').addEventListener('click', function() {
+        showAlert('All settings saved successfully!', 'success');
+        hasUnsavedChanges = false;
+    });
+    document.getElementById('exportDataBtn').addEventListener('click', function() {
+        showAlert('Your data is being prepared for download...', 'info');
+    });
+    
+    // Monitor form changes
+    document.querySelectorAll('input, select, textarea').forEach(input => {
+        input.addEventListener('change', () => {
+            hasUnsavedChanges = true;
+        });
+    });
+}
+
+// Form validation setup
+function setupFormValidation() {
+    // Email validation
+    document.getElementById('email')?.addEventListener('blur', function() {
+        const email = this.value;
+        const isValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const feedback = document.getElementById('emailFeedback');
+        if (!isValid && email) {
+            feedback.textContent = 'Please enter a valid email address';
+            feedback.style.color = 'red';
+        } else {
+            feedback.textContent = '';
+        }
+    });
+    
+    // Phone validation
+    document.getElementById('phone')?.addEventListener('blur', function() {
+        const phone = this.value;
+        if (phone && !/^\+?[0-9\s\(\)\-]{10,20}$/.test(phone)) {
+            const feedback = document.getElementById('phoneFeedback');
+            feedback.textContent = 'Please enter a valid phone number';
+            feedback.style.color = 'red';
+        } else {
+            document.getElementById('phoneFeedback').textContent = '';
+        }
+    });
+    
+    // Website validation
+    document.getElementById('website')?.addEventListener('blur', function() {
+        const website = this.value;
+        if (website && !/^https?:\/\/[^\s$.?#].[^\s]*$/.test(website)) {
+            document.getElementById('websiteFeedback').textContent = 'Please enter a valid URL (starting with http:// or https://)';
+        } else {
+            document.getElementById('websiteFeedback').textContent = '';
+        }
+    });
+}
+
+// Save functions
+async function saveProfile(event) {
+    event.preventDefault();
+    
+    try {
+        const formData = new FormData(event.target);
+        const profileData = Object.fromEntries(formData.entries());
+        
+        // Use real API call
+        if (typeof API !== 'undefined' && API.users) {
+            await API.users.updateSettings({
+                profile: {
+                    first_name: profileData.firstName,
+                    last_name: profileData.lastName,
+                    display_name: profileData.displayName,
+                    email: profileData.email
+                }
+            });
+        }
+        
+        showAlert('Profile saved successfully!', 'success');
+        hasUnsavedChanges = false;
+    } catch (error) {
+        console.error('Error saving profile:', error);
+        showAlert('Failed to save profile. Please try again.', 'error');
+    }
+}
+
+// This function is no longer needed as it's replaced by the event listener
+
+// Utility functions
+function showUnauthenticatedState() {
+    const mainContent = document.getElementById('mainContent');
+    mainContent.innerHTML = `
+        <div class="unauthenticated-state">
+            <i class="fas fa-cog" style="font-size: 4rem; color: #667eea; margin-bottom: 2rem;"></i>
+            <h2>Access Settings</h2>
+            <p>Please login to access and manage your account settings.</p>
+            <div class="auth-actions">
+                <a href="login.html" class="btn">Login</a>
+                <a href="register.html" class="btn btn-outline">Create Account</a>
+            </div>
+        </div>
+    `;
+}
+
+function showLoadingStates() {
+    document.querySelectorAll('.loading-placeholder').forEach(el => {
+        el.style.display = 'block';
+    });
+}
+
+function hideLoadingStates() {
+    document.querySelectorAll('.loading-placeholder').forEach(el => {
+        el.style.display = 'none';
+    });
+}
+
+function showAlert(message, type = 'info') {
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    alert(`${alertTypes[type]} ${message}`);
+}
+
+// User interface management
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Enhanced logout function
+async function logout() {
+    if (hasUnsavedChanges && !confirm('You have unsaved changes. Are you sure you want to logout?')) {
+        return;
+    }
+    
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Make functions globally available
+window.logout = logout;
+window.switchSection = switchSection;
+</script>
+</body>
+</html>

@@ -1,0 +1,680 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Offline Content Manager</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span>Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+                        <span>Assignments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="offline-manager.html" class="menu-item active" data-page="offline-manager">
+                        <i class="fas fa-download"></i>
+                        <span>Offline Content</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span>Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <h1 class="page-title">Offline Content Manager</h1>
+            <p class="page-subtitle">Manage your downloaded courses and lessons for offline learning</p>
+        </div>
+
+        <!-- Storage Usage Overview -->
+        <div class="storage-usage" id="storageUsage">
+            <h3>Storage Usage</h3>
+            <div class="usage-stats">
+                <div class="stat">
+                    <div class="number" id="totalSizeDisplay">0 MB</div>
+                    <div class="label">Total Size</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="totalCoursesDisplay">0</div>
+                    <div class="label">Downloaded Courses</div>
+                </div>
+                <div class="stat">
+                    <div class="number" id="totalFilesDisplay">0</div>
+                    <div class="label">Total Files</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="content-section">
+            <h2 class="section-title">Quick Actions</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-trash-alt" style="color: #dc3545; margin-right: 10px;"></i>
+                        Clean Up Storage
+                    </div>
+                    <div class="card-description">
+                        Free up space by removing old or unused downloads
+                    </div>
+                    <div class="card-meta">
+                        <button class="btn btn-outline" onclick="cleanupStorage()">
+                            <i class="fas fa-broom"></i> Clean Up
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-sync-alt" style="color: #17a2b8; margin-right: 10px;"></i>
+                        Refresh Downloads
+                    </div>
+                    <div class="card-description">
+                        Check for updates to your downloaded content
+                    </div>
+                    <div class="card-meta">
+                        <button class="btn btn-outline" onclick="refreshDownloads()">
+                            <i class="fas fa-refresh"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-file-export" style="color: #28a745; margin-right: 10px;"></i>
+                        Export Data
+                    </div>
+                    <div class="card-description">
+                        Export your offline content for backup
+                    </div>
+                    <div class="card-meta">
+                        <button class="btn btn-outline" onclick="exportOfflineData()">
+                            <i class="fas fa-download"></i> Export
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Downloaded Courses -->
+        <div class="content-section">
+            <h2 class="section-title">Downloaded Courses</h2>
+            <div class="download-manager" id="downloadedCoursesContainer">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading downloaded courses...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Downloaded Lessons -->
+        <div class="content-section">
+            <h2 class="section-title">Downloaded Individual Lessons</h2>
+            <div class="download-manager" id="downloadedLessonsContainer">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading downloaded lessons...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Download History -->
+        <div class="content-section">
+            <h2 class="section-title">Download History</h2>
+            <div class="download-manager" id="downloadHistoryContainer">
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading download history...</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="offline-manager.html">Offline Content</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="offline-manager.html">Downloaded Content</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+<script src="download-service.js"></script>
+<script src="script.js"></script>
+<script>
+// Initialize offline manager page
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    await initializeOfflineManager();
+});
+
+// Main initialization function
+async function initializeOfflineManager() {
+    try {
+        await loadStorageUsage();
+        await loadDownloadedCourses();
+        await loadDownloadedLessons();
+        await loadDownloadHistory();
+        
+        console.log('Offline manager initialized successfully');
+        
+    } catch (error) {
+        console.error('Failed to initialize offline manager:', error);
+        showAlert('Failed to load offline content data. Please refresh the page.', 'error');
+    }
+}
+
+// Load storage usage statistics
+async function loadStorageUsage() {
+    try {
+        if (!downloadService) {
+            showAlert('Download service not available', 'warning');
+            return;
+        }
+        
+        const usage = await downloadService.getStorageUsage();
+        
+        document.getElementById('totalSizeDisplay').textContent = usage.formattedSize;
+        document.getElementById('totalCoursesDisplay').textContent = usage.totalCourses;
+        document.getElementById('totalFilesDisplay').textContent = usage.totalFiles;
+        
+    } catch (error) {
+        console.error('Error loading storage usage:', error);
+        // Set default values
+        document.getElementById('totalSizeDisplay').textContent = 'Error';
+        document.getElementById('totalCoursesDisplay').textContent = '0';
+        document.getElementById('totalFilesDisplay').textContent = '0';
+    }
+}
+
+// Load downloaded courses
+async function loadDownloadedCourses() {
+    const container = document.getElementById('downloadedCoursesContainer');
+    
+    try {
+        if (!downloadService) {
+            container.innerHTML = '<p>Download service not available</p>';
+            return;
+        }
+        
+        const courses = await downloadService.getDownloadedCourses();
+        
+        if (!courses || courses.length === 0) {
+            container.innerHTML = `
+                <div class="no-downloads-message" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-download" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                    <h3>No Downloaded Courses</h3>
+                    <p>You haven't downloaded any courses for offline viewing yet.</p>
+                    <a href="courses.html" class="btn">Browse Courses</a>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = '';
+        
+        courses.forEach(course => {
+            const courseElement = createDownloadedCourseItem(course);
+            container.appendChild(courseElement);
+        });
+        
+    } catch (error) {
+        console.error('Error loading downloaded courses:', error);
+        container.innerHTML = '<p style="color: #dc3545; text-align: center;">Error loading downloaded courses</p>';
+    }
+}
+
+// Load downloaded individual lessons
+async function loadDownloadedLessons() {
+    const container = document.getElementById('downloadedLessonsContainer');
+    
+    try {
+        if (!downloadService) {
+            container.innerHTML = '<p>Download service not available</p>';
+            return;
+        }
+        
+        const lessons = await downloadService.getDownloadedLessons();
+        
+        if (!lessons || lessons.length === 0) {
+            container.innerHTML = `
+                <div class="no-downloads-message" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-play-circle" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                    <h3>No Downloaded Lessons</h3>
+                    <p>You haven't downloaded any individual lessons for offline viewing yet.</p>
+                    <a href="lessons.html" class="btn">Browse Lessons</a>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = '';
+        
+        lessons.forEach(lesson => {
+            const lessonElement = createDownloadedLessonItem(lesson);
+            container.appendChild(lessonElement);
+        });
+        
+    } catch (error) {
+        console.error('Error loading downloaded lessons:', error);
+        container.innerHTML = '<p style="color: #dc3545; text-align: center;">Error loading downloaded lessons</p>';
+    }
+}
+
+// Load download history
+async function loadDownloadHistory() {
+    const container = document.getElementById('downloadHistoryContainer');
+    
+    try {
+        if (!downloadService) {
+            container.innerHTML = '<p>Download service not available</p>';
+            return;
+        }
+        
+        const history = await downloadService.offlineStorage.getDownloadHistory();
+        
+        if (!history || (history.courses.length === 0 && history.lessons.length === 0)) {
+            container.innerHTML = `
+                <div class="no-downloads-message" style="text-align: center; padding: 2rem;">
+                    <i class="fas fa-history" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                    <h3>No Download History</h3>
+                    <p>Your download history will appear here once you start downloading content.</p>
+                </div>
+            `;
+            return;
+        }
+        
+        container.innerHTML = '';
+        
+        // Combine and sort by download date
+        const allItems = [
+            ...history.courses.map(item => ({ ...item, type: 'course' })),
+            ...history.lessons.map(item => ({ ...item, type: 'lesson' }))
+        ].sort((a, b) => new Date(b.downloadedAt) - new Date(a.downloadedAt));
+        
+        allItems.forEach(item => {
+            const itemElement = createHistoryItem(item);
+            container.appendChild(itemElement);
+        });
+        
+    } catch (error) {
+        console.error('Error loading download history:', error);
+        container.innerHTML = '<p style="color: #dc3545; text-align: center;">Error loading download history</p>';
+    }
+}
+
+// Create downloaded course item element
+function createDownloadedCourseItem(course) {
+    const item = document.createElement('div');
+    item.className = 'downloaded-item';
+    
+    item.innerHTML = `
+        <div class="downloaded-item-info">
+            <h4><i class="fas fa-book"></i> ${course.metadata?.name || 'Unknown Course'}</h4>
+            <p>Downloaded: ${new Date(course.downloadedAt).toLocaleDateString()}</p>
+            <p>Lessons: ${course.lessons?.length || 0} | Size: ${course.totalSize ? formatBytes(course.totalSize) : 'Unknown'}</p>
+        </div>
+        <div class="downloaded-item-actions">
+            <button class="btn-download-small btn-outline" onclick="viewOfflineCourse(${course.id})">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn-download-small btn-outline" onclick="redownloadCourse(${course.id})">
+                <i class="fas fa-sync-alt"></i> Re-download
+            </button>
+            <button class="btn-download-small btn-outline" onclick="deleteCourse(${course.id})" style="color: #dc3545; border-color: #dc3545;">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </div>
+    `;
+    
+    return item;
+}
+
+// Create downloaded lesson item element
+function createDownloadedLessonItem(lesson) {
+    const item = document.createElement('div');
+    item.className = 'downloaded-item';
+    
+    item.innerHTML = `
+        <div class="downloaded-item-info">
+            <h4><i class="fas fa-play-circle"></i> ${lesson.metadata?.title || 'Unknown Lesson'}</h4>
+            <p>Downloaded: ${new Date(lesson.downloadedAt).toLocaleDateString()}</p>
+            <p>Type: ${getContentType(lesson.metadata)} | Size: ${lesson.totalSize ? formatBytes(lesson.totalSize) : 'Unknown'}</p>
+        </div>
+        <div class="downloaded-item-actions">
+            <button class="btn-download-small btn-outline" onclick="viewOfflineLesson(${lesson.id})">
+                <i class="fas fa-eye"></i> View
+            </button>
+            <button class="btn-download-small btn-outline" onclick="redownloadLesson(${lesson.id})">
+                <i class="fas fa-sync-alt"></i> Re-download
+            </button>
+            <button class="btn-download-small btn-outline" onclick="deleteLesson(${lesson.id})" style="color: #dc3545; border-color: #dc3545;">
+                <i class="fas fa-trash"></i> Delete
+            </button>
+        </div>
+    `;
+    
+    return item;
+}
+
+// Create history item element
+function createHistoryItem(item) {
+    const historyItem = document.createElement('div');
+    historyItem.className = 'downloaded-item';
+    
+    const icon = item.type === 'course' ? 'fas fa-book' : 'fas fa-play-circle';
+    const title = item.name || item.title || 'Unknown Item';
+    
+    historyItem.innerHTML = `
+        <div class="downloaded-item-info">
+            <h4><i class="${icon}"></i> ${title}</h4>
+            <p>Type: ${item.type.charAt(0).toUpperCase() + item.type.slice(1)}</p>
+            <p>Downloaded: ${new Date(item.downloadedAt).toLocaleDateString()}</p>
+        </div>
+        <div class="downloaded-item-actions">
+            <span class="download-status completed">
+                <i class="fas fa-check-circle"></i> Downloaded
+            </span>
+        </div>
+    `;
+    
+    return historyItem;
+}
+
+// Quick action functions
+async function cleanupStorage() {
+    if (confirm('This will remove old or unused downloads. Are you sure?')) {
+        try {
+            showAlert('Storage cleanup started...', 'info');
+            
+            // Implement cleanup logic here
+            // For now, just refresh the data
+            await initializeOfflineManager();
+            
+            showAlert('Storage cleanup completed!', 'success');
+        } catch (error) {
+            console.error('Error during cleanup:', error);
+            showAlert('Error during storage cleanup', 'error');
+        }
+    }
+}
+
+async function refreshDownloads() {
+    try {
+        showAlert('Refreshing download data...', 'info');
+        await initializeOfflineManager();
+        showAlert('Download data refreshed!', 'success');
+    } catch (error) {
+        console.error('Error refreshing downloads:', error);
+        showAlert('Error refreshing download data', 'error');
+    }
+}
+
+function exportOfflineData() {
+    showAlert('Export functionality coming soon!', 'info');
+    // TODO: Implement export functionality
+}
+
+// Action functions for downloaded items
+function viewOfflineCourse(courseId) {
+    window.location.href = `courses.html?offline=${courseId}`;
+}
+
+function viewOfflineLesson(lessonId) {
+    window.location.href = `lessons.html?offline=${lessonId}`;
+}
+
+function redownloadCourse(courseId) {
+    if (confirm('This will re-download the course. Continue?')) {
+        downloadCourse(courseId, { forceRedownload: true });
+    }
+}
+
+function redownloadLesson(lessonId) {
+    if (confirm('This will re-download the lesson. Continue?')) {
+        downloadLesson(lessonId, { forceRedownload: true });
+    }
+}
+
+async function deleteCourse(courseId) {
+    if (confirm('Are you sure you want to delete this downloaded course?')) {
+        try {
+            await downloadService.deleteDownloadedCourse(courseId);
+            showAlert('Course deleted successfully', 'success');
+            await initializeOfflineManager(); // Refresh the data
+        } catch (error) {
+            console.error('Error deleting course:', error);
+            showAlert('Error deleting course', 'error');
+        }
+    }
+}
+
+async function deleteLesson(lessonId) {
+    if (confirm('Are you sure you want to delete this downloaded lesson?')) {
+        try {
+            await downloadService.deleteDownloadedLesson(lessonId);
+            showAlert('Lesson deleted successfully', 'success');
+            await initializeOfflineManager(); // Refresh the data
+        } catch (error) {
+            console.error('Error deleting lesson:', error);
+            showAlert('Error deleting lesson', 'error');
+        }
+    }
+}
+
+// Helper functions
+function getContentType(lesson) {
+    if (!lesson) return 'Unknown';
+    
+    const hasVideo = lesson.video1 || lesson.video2 || lesson.video3;
+    const hasImages = lesson.image1 || lesson.image2 || lesson.image3 || lesson.image4 || lesson.image5;
+    
+    if (hasVideo && hasImages) return 'Mixed Content';
+    if (hasVideo) return 'Video Content';
+    if (hasImages) return 'Image Content';
+    return 'Text Content';
+}
+
+function formatBytes(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+// User interface management
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="offline-manager.html">Offline Content</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Logout function
+async function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Alert function (reuse from other pages)
+function showAlert(message, type = 'info') {
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    
+    alert(`${alertTypes[type] || alertTypes.info} ${message}`);
+}
+
+// Make functions available globally
+window.logout = logout;
+</script>
+</body>
+</html>

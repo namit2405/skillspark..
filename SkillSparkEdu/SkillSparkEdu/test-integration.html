@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Integration Test - SkillSpark & Django</title>
+    <style>
+        body { 
+            font-family: Arial, sans-serif; 
+            max-width: 800px; 
+            margin: 50px auto; 
+            padding: 20px; 
+            background: #f5f5f5; 
+        }
+        .test-section { 
+            background: white; 
+            padding: 20px; 
+            margin: 20px 0; 
+            border-radius: 8px; 
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1); 
+        }
+        .success { color: green; }
+        .error { color: red; }
+        .loading { color: orange; }
+        button { 
+            background: #007bff; 
+            color: white; 
+            border: none; 
+            padding: 10px 20px; 
+            border-radius: 4px; 
+            cursor: pointer; 
+            margin: 5px; 
+        }
+        button:hover { background: #0056b3; }
+        pre { 
+            background: #f8f9fa; 
+            padding: 15px; 
+            border-radius: 4px; 
+            overflow-x: auto; 
+            white-space: pre-wrap; 
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 SkillSpark Frontend ↔ Django Backend Integration Test</h1>
+    
+    <div class="test-section">
+        <h2>Connection Status</h2>
+        <div id="connectionStatus" class="loading">Testing connection...</div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Authentication Test</h2>
+        <p>Test login with admin credentials:</p>
+        <button onclick="testLogin()">Test Login (admin/admin123)</button>
+        <button onclick="testLogout()">Test Logout</button>
+        <div id="authStatus"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Courses API Test</h2>
+        <button onclick="testCourses()">Fetch Courses</button>
+        <div id="coursesResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Lessons API Test</h2>
+        <button onclick="testLessons()">Fetch Lessons</button>
+        <div id="lessonsResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Blog API Test</h2>
+        <button onclick="testBlogs()">Fetch Blog Posts</button>
+        <div id="blogsResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Progress API Test</h2>
+        <button onclick="testProgress()">Fetch Progress (requires login)</button>
+        <div id="progressResult"></div>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script>
+        // Test connection on page load
+        document.addEventListener('DOMContentLoaded', async function() {
+            await testConnection();
+        });
+
+        async function testConnection() {
+            const statusDiv = document.getElementById('connectionStatus');
+            try {
+                const response = await fetch('http://127.0.0.1:8000/', {
+                    method: 'GET',
+                    mode: 'cors'
+                });
+                
+                if (response.ok) {
+                    statusDiv.innerHTML = '<span class="success">✅ Django backend is running and accessible!</span>';
+                } else {
+                    statusDiv.innerHTML = '<span class="error">❌ Django backend returned error: ' + response.status + '</span>';
+                }
+            } catch (error) {
+                statusDiv.innerHTML = '<span class="error">❌ Cannot connect to Django backend: ' + error.message + '</span>';
+            }
+        }
+
+        async function testLogin() {
+            const authDiv = document.getElementById('authStatus');
+            authDiv.innerHTML = '<div class="loading">Testing login...</div>';
+            
+            try {
+                const response = await API.auth.login('admin', 'admin123');
+                authDiv.innerHTML = '<div class="success">✅ Login successful!</div><pre>' + JSON.stringify(response, null, 2) + '</pre>';
+            } catch (error) {
+                authDiv.innerHTML = '<div class="error">❌ Login failed: ' + error.message + '</div>';
+            }
+        }
+
+        async function testLogout() {
+            const authDiv = document.getElementById('authStatus');
+            try {
+                await API.auth.logout();
+                authDiv.innerHTML = '<div class="success">✅ Logout successful!</div>';
+            } catch (error) {
+                authDiv.innerHTML = '<div class="error">❌ Logout failed: ' + error.message + '</div>';
+            }
+        }
+
+        async function testCourses() {
+            const coursesDiv = document.getElementById('coursesResult');
+            coursesDiv.innerHTML = '<div class="loading">Fetching courses...</div>';
+            
+            try {
+                const courses = await API.courses.getAll();
+                coursesDiv.innerHTML = '<div class="success">✅ Courses loaded successfully!</div><pre>' + JSON.stringify(courses.slice(0, 2), null, 2) + '</pre><p>Total courses: ' + courses.length + '</p>';
+            } catch (error) {
+                coursesDiv.innerHTML = '<div class="error">❌ Failed to load courses: ' + error.message + '</div>';
+            }
+        }
+
+        async function testLessons() {
+            const lessonsDiv = document.getElementById('lessonsResult');
+            lessonsDiv.innerHTML = '<div class="loading">Fetching lessons...</div>';
+            
+            try {
+                const lessons = await API.lessons.getAll();
+                lessonsDiv.innerHTML = '<div class="success">✅ Lessons loaded successfully!</div><pre>' + JSON.stringify(lessons.slice(0, 2), null, 2) + '</pre><p>Total lessons: ' + lessons.length + '</p>';
+            } catch (error) {
+                lessonsDiv.innerHTML = '<div class="error">❌ Failed to load lessons: ' + error.message + '</div>';
+            }
+        }
+
+        async function testBlogs() {
+            const blogsDiv = document.getElementById('blogsResult');
+            blogsDiv.innerHTML = '<div class="loading">Fetching blog posts...</div>';
+            
+            try {
+                const blogs = await API.blogs.getAll();
+                blogsDiv.innerHTML = '<div class="success">✅ Blog posts loaded successfully!</div><pre>' + JSON.stringify(blogs, null, 2) + '</pre>';
+            } catch (error) {
+                blogsDiv.innerHTML = '<div class="error">❌ Failed to load blog posts: ' + error.message + '</div>';
+            }
+        }
+
+        async function testProgress() {
+            const progressDiv = document.getElementById('progressResult');
+            progressDiv.innerHTML = '<div class="loading">Fetching progress...</div>';
+            
+            if (!isAuthenticated()) {
+                progressDiv.innerHTML = '<div class="error">❌ Please login first to test progress API</div>';
+                return;
+            }
+            
+            try {
+                const progress = await API.progress.getAll();
+                progressDiv.innerHTML = '<div class="success">✅ Progress data loaded successfully!</div><pre>' + JSON.stringify(progress, null, 2) + '</pre>';
+            } catch (error) {
+                progressDiv.innerHTML = '<div class="error">❌ Failed to load progress: ' + error.message + '</div>';
+            }
+        }
+    </script>
+</body>
+</html>

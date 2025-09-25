@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notes API Test</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; border-radius: 8px; }
+        textarea { width: 100%; height: 100px; padding: 10px; margin: 10px 0; }
+        button { padding: 10px 20px; margin: 5px; background: #667eea; color: white; border: none; border-radius: 5px; cursor: pointer; }
+        button:hover { background: #5a6fd8; }
+        .result { margin-top: 10px; padding: 10px; background: #f8f9fa; border-radius: 5px; }
+        .error { background: #ffebee; color: #c62828; }
+        .success { background: #e8f5e8; color: #2e7d32; }
+    </style>
+</head>
+<body>
+    <h1>📝 SkillSpark Notes API Test</h1>
+    
+    <div class="test-section">
+        <h2>🔐 Authentication</h2>
+        <div>
+            <label>Username: <input type="text" id="username" placeholder="Enter username"></label>
+            <label>Password: <input type="password" id="password" placeholder="Enter password"></label>
+            <button onclick="login()">Login</button>
+            <button onclick="logout()">Logout</button>
+        </div>
+        <div id="authResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📚 Load Available Lessons</h2>
+        <button onclick="loadLessons()">Load Lessons</button>
+        <div id="lessonsResult" class="result"></div>
+        <select id="lessonSelect" style="width: 100%; padding: 10px; margin: 10px 0;">
+            <option value="">Select a lesson...</option>
+        </select>
+    </div>
+    
+    <div class="test-section">
+        <h2>📝 Notes Operations</h2>
+        <div>
+            <label>Lesson ID: <input type="number" id="lessonId" placeholder="Enter lesson ID"></label>
+        </div>
+        <textarea id="notesContent" placeholder="Enter your notes here..."></textarea>
+        <div>
+            <button onclick="saveNotes()">💾 Save Notes</button>
+            <button onclick="loadNotes()">📖 Load Notes</button>
+        </div>
+        <div id="notesResult" class="result"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>📋 All My Notes</h2>
+        <button onclick="loadAllNotes()">Load All My Notes</button>
+        <div id="allNotesResult" class="result"></div>
+    </div>
+
+    <script src="api-config.js"></script>
+    <script>
+        let authToken = localStorage.getItem('authToken') || '';
+        
+        function updateAuthDisplay() {
+            const authResult = document.getElementById('authResult');
+            if (authToken) {
+                authResult.innerHTML = `<span class="success">✅ Authenticated with token: ${authToken.substring(0, 20)}...</span>`;
+            } else {
+                authResult.innerHTML = `<span class="error">❌ Not authenticated</span>`;
+            }
+        }
+        
+        async function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (!username || !password) {
+                alert('Please enter username and password');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/auth/login/', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    authToken = data.token;
+                    localStorage.setItem('authToken', authToken);
+                    updateAuthDisplay();
+                    document.getElementById('authResult').innerHTML += `<br><span class="success">Login successful!</span>`;
+                } else {
+                    const errorData = await response.json();
+                    document.getElementById('authResult').innerHTML = `<span class="error">Login failed: ${JSON.stringify(errorData)}</span>`;
+                }
+            } catch (error) {
+                document.getElementById('authResult').innerHTML = `<span class="error">Login error: ${error.message}</span>`;
+            }
+        }
+        
+        function logout() {
+            authToken = '';
+            localStorage.removeItem('authToken');
+            updateAuthDisplay();
+        }
+        
+        async function loadLessons() {
+            if (!authToken) {
+                alert('Please login first');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/lessons/', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Token ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const lessons = await response.json();
+                    document.getElementById('lessonsResult').innerHTML = `<span class="success">✅ Loaded ${lessons.length} lessons</span>`;
+                    
+                    const select = document.getElementById('lessonSelect');
+                    select.innerHTML = '<option value="">Select a lesson...</option>';
+                    
+                    lessons.forEach(lesson => {
+                        const option = document.createElement('option');
+                        option.value = lesson.id;
+                        option.textContent = `${lesson.id}: ${lesson.title} (${lesson.course_name})`;
+                        select.appendChild(option);
+                    });
+                    
+                    // Auto-fill first lesson ID
+                    if (lessons.length > 0) {
+                        document.getElementById('lessonId').value = lessons[0].id;
+                    }
+                } else {
+                    document.getElementById('lessonsResult').innerHTML = `<span class="error">❌ Failed to load lessons: ${response.status}</span>`;
+                }
+            } catch (error) {
+                document.getElementById('lessonsResult').innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+        
+        async function saveNotes() {
+            const lessonId = document.getElementById('lessonId').value;
+            const notesContent = document.getElementById('notesContent').value;
+            
+            if (!authToken) {
+                alert('Please login first');
+                return;
+            }
+            
+            if (!lessonId) {
+                alert('Please enter a lesson ID');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/lesson-notes/save_notes/', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Token ${authToken}`
+                    },
+                    body: JSON.stringify({
+                        lesson_id: parseInt(lessonId),
+                        notes: notesContent
+                    })
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('notesResult').innerHTML = `<span class="success">✅ Notes saved successfully! ID: ${data.id}</span>`;
+                } else {
+                    const errorData = await response.json();
+                    document.getElementById('notesResult').innerHTML = `<span class="error">❌ Save failed: ${JSON.stringify(errorData)}</span>`;
+                }
+            } catch (error) {
+                document.getElementById('notesResult').innerHTML = `<span class="error">❌ Save error: ${error.message}</span>`;
+            }
+        }
+        
+        async function loadNotes() {
+            const lessonId = document.getElementById('lessonId').value;
+            
+            if (!authToken) {
+                alert('Please login first');
+                return;
+            }
+            
+            if (!lessonId) {
+                alert('Please enter a lesson ID');
+                return;
+            }
+            
+            try {
+                const response = await fetch(`http://127.0.0.1:8000/api/lesson-notes/by_lesson/?lesson_id=${lessonId}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Token ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const data = await response.json();
+                    document.getElementById('notesContent').value = data.notes || '';
+                    document.getElementById('notesResult').innerHTML = `<span class="success">✅ Notes loaded successfully!</span>`;
+                } else if (response.status === 200) {
+                    const data = await response.json();
+                    document.getElementById('notesContent').value = '';
+                    document.getElementById('notesResult').innerHTML = `<span class="success">✅ No notes found for this lesson</span>`;
+                } else {
+                    document.getElementById('notesResult').innerHTML = `<span class="error">❌ Load failed: ${response.status}</span>`;
+                }
+            } catch (error) {
+                document.getElementById('notesResult').innerHTML = `<span class="error">❌ Load error: ${error.message}</span>`;
+            }
+        }
+        
+        async function loadAllNotes() {
+            if (!authToken) {
+                alert('Please login first');
+                return;
+            }
+            
+            try {
+                const response = await fetch('http://127.0.0.1:8000/api/lesson-notes/', {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': `Token ${authToken}`
+                    }
+                });
+                
+                if (response.ok) {
+                    const allNotes = await response.json();
+                    let html = `<span class="success">✅ Found ${allNotes.length} notes:</span><br><br>`;
+                    
+                    if (allNotes.length > 0) {
+                        allNotes.forEach(note => {
+                            html += `
+                                <div style="border: 1px solid #ddd; padding: 10px; margin: 10px 0; border-radius: 5px;">
+                                    <strong>📚 ${note.lesson_title}</strong> (${note.course_name})<br>
+                                    <em>📝 Notes:</em> ${note.notes || 'No notes'}<br>
+                                    <small>🕒 Updated: ${new Date(note.updated_at).toLocaleString()}</small>
+                                </div>
+                            `;
+                        });
+                    } else {
+                        html += '<em>No notes found. Save some notes first!</em>';
+                    }
+                    
+                    document.getElementById('allNotesResult').innerHTML = html;
+                } else {
+                    document.getElementById('allNotesResult').innerHTML = `<span class="error">❌ Failed to load notes: ${response.status}</span>`;
+                }
+            } catch (error) {
+                document.getElementById('allNotesResult').innerHTML = `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+        
+        // Auto-select lesson when dropdown changes
+        document.getElementById('lessonSelect').addEventListener('change', function() {
+            document.getElementById('lessonId').value = this.value;
+        });
+        
+        // Initialize
+        updateAuthDisplay();
+    </script>
+</body>
+</html>

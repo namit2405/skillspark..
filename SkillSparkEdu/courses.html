@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SkillSpark - Courses</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="header-content">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>SkillSpark</h1>
+                </div>
+            </div>
+            <div class="header-right">
+                <button class="text-to-speech-btn" id="textToSpeechBtn" title="Text to Speech">
+                    <i class="fas fa-volume-up"></i>
+                </button>
+                <button class="notification-btn" id="notificationBtn" title="Notifications">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge">3</span>
+                </button>
+                <div id="languageSelectorContainer"></div>
+                <div class="user-menu">
+                    <button class="user-btn" id="userBtn" title="User Menu">
+                        <i class="fas fa-user"></i>
+                    </button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="login.html">Login</a>
+                        <a href="register.html">Register</a>
+                        <a href="#" onclick="logout()">Logout</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Sidebar -->
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-content">
+            <ul class="sidebar-menu">
+                <li>
+                    <a href="index.html" class="menu-item" data-page="home">
+                        <i class="fas fa-home"></i>
+                        <span data-translate="common.home">Home</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="courses.html" class="menu-item active" data-page="courses">
+                        <i class="fas fa-book"></i>
+                        <span data-translate="common.courses">Courses</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="lessons.html" class="menu-item" data-page="lessons">
+                        <i class="fas fa-play-circle"></i>
+                        <span data-translate="common.lessons">Lessons</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="my-learning.html" class="menu-item" data-page="my-learning">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span data-translate="navigation.my_learning">My Learning</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="assignments.html" class="menu-item active" data-page="assignments">
+                        <i class="fas fa-tasks"></i>
+<span>Assessments</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="settings.html" class="menu-item" data-page="settings">
+                        <i class="fas fa-cog"></i>
+                        <span data-translate="common.settings">Settings</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="blog.html" class="menu-item" data-page="blog">
+                        <i class="fas fa-blog"></i>
+                        <span data-translate="navigation.blog">Blog</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <div class="page-header">
+            <h1 class="page-title" data-translate="pages.courses.title">Courses</h1>
+            <p class="page-subtitle" data-translate="pages.courses.subtitle">Explore our comprehensive collection of courses</p>
+        </div>
+
+        <!-- Course Statistics Dashboard -->
+        <div class="content-section">
+            <h2 class="section-title" data-translate="pages.courses.statistics">Course Statistics</h2>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-graduation-cap" style="color: #667eea; margin-right: 10px;"></i>
+                        Total Courses
+                    </div>
+                    <div class="card-description">
+                        <span id="totalCoursesCount" style="font-size: 32px; font-weight: bold; color: #667eea;">0</span>
+                        <span style="color: #28a745; margin-left: 10px;" id="newCoursesText">New this month</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-users" style="color: #ffc107; margin-right: 10px;"></i>
+                        Your Enrollments
+                    </div>
+                    <div class="card-description">
+                        <span id="userEnrollmentsCount" style="font-size: 32px; font-weight: bold; color: #ffc107;">0</span>
+                        <span style="color: #28a745; margin-left: 10px;">Active courses</span>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">
+                        <i class="fas fa-star" style="color: #17a2b8; margin-right: 10px;"></i>
+                        Course Completion
+                    </div>
+                    <div class="card-description">
+                        <span id="completionRate" style="font-size: 32px; font-weight: bold; color: #17a2b8;">0%</span>
+                        <span style="color: #28a745; margin-left: 10px;">Average completion</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Categories -->
+        <div class="content-section">
+            <h2 class="section-title">Popular Categories</h2>
+            <div class="cards-grid" id="categoriesGrid">
+                <!-- Categories will be loaded dynamically from Django backend -->
+                <div class="loading-placeholder" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading categories...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Courses -->
+        <div class="content-section">
+            <h2 class="section-title">All Available Courses</h2>
+            <div class="cards-grid" id="featuredCoursesGrid">
+                <!-- Courses will be dynamically loaded from Django backend -->
+                <div class="loading-placeholder">
+                    <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                    <p>Loading courses...</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Course Search and Filter -->
+        <div class="content-section">
+            <h2 class="section-title">Find Your Perfect Course</h2>
+            <div class="search-filter-container">
+                <div class="search-box">
+                    <input type="text" placeholder="Search courses by name, description, or skills..." class="form-input" id="courseSearch">
+                    <button class="btn" id="searchButton">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </div>
+                <div class="filter-options">
+                    <select class="form-input" id="levelFilter">
+                        <option value="">All Levels</option>
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+                    <select class="form-input" id="categoryFilter">
+                        <option value="">All Categories</option>
+                        <option value="web-development">Web Development</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="mobile-development">Mobile Development</option>
+                        <option value="programming">Programming</option>
+                        <option value="design">Design</option>
+                    </select>
+                    <select class="form-input" id="sortFilter">
+                        <option value="">Sort By</option>
+                        <option value="newest">Newest First</option>
+                        <option value="oldest">Oldest First</option>
+                        <option value="rating">Highest Rated</option>
+                        <option value="popular">Most Popular</option>
+                    </select>
+                    <button class="btn" id="clearFiltersBtn">Clear Filters</button>
+                </div>
+            </div>
+            
+            <!-- Search Results Summary -->
+            <div class="search-results-summary" id="searchResultsSummary" style="display: none;">
+                <p><span id="resultsCount">0</span> courses found</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" id="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>SkillSpark</h4>
+                <p>Empowering learners worldwide with quality education and innovative learning experiences.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-facebook"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                    <a href="#"><i class="fab fa-linkedin"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="courses.html">Browse Courses</a></li>
+                    <li><a href="blog.html">Learning Blog</a></li>
+                    <li><a href="#" onclick="showNotifications()">Help Center</a></li>
+                    <li><a href="settings.html">Account Settings</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Learning</h4>
+                <ul>
+                    <li><a href="my-learning.html">My Progress</a></li>
+                    <li><a href="assignments.html">Assignments</a></li>
+                    <li><a href="lessons.html">Latest Lessons</a></li>
+                    <li><a href="#" onclick="enrollInCourse('new')">Free Courses</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#" onclick="showAlert('Contact form coming soon!', 'info')">Contact Us</a></li>
+                    <li><a href="#" onclick="showAlert('FAQ page coming soon!', 'info')">FAQ</a></li>
+                    <li><a href="#" onclick="showAlert('Community forum coming soon!', 'info')">Community</a></li>
+                    <li><a href="#" onclick="showAlert('Feedback form coming soon!', 'info')">Feedback</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-copyright">
+                <p>&copy; 2025 SkillSpark. All rights reserved.</p>
+            </div>
+            <div class="footer-legal">
+                <a href="#" onclick="showAlert('Privacy policy coming soon!', 'info')">Privacy Policy</a>
+                <a href="#" onclick="showAlert('Terms of service coming soon!', 'info')">Terms of Service</a>
+                <a href="#" onclick="showAlert('Cookie policy coming soon!', 'info')">Cookie Policy</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Overlay for mobile menu -->
+    <div class="overlay" id="overlay"></div>
+
+<script src="api-config.js"></script>
+<script src="download-simple.js"></script>
+<script src="js/translation-service.js"></script>
+<script src="js/translation-init.js"></script>
+<script src="script.js"></script>
+<script>
+// Global variables for course management
+let allCourses = [];
+let filteredCourses = [];
+let enrolledCourseIds = [];
+let userProfile = null;
+
+// Initialize courses page with comprehensive backend integration
+document.addEventListener('DOMContentLoaded', async function() {
+    updateUserInterface();
+    await initializeCoursesPage();
+    setupEventListeners();
+});
+
+// Main initialization function
+async function initializeCoursesPage() {
+    try {
+        showLoadingState();
+        
+        // Load all necessary data in parallel
+        const [coursesData, profileData] = await Promise.all([
+            loadAllCourses(),
+            loadUserProfile()
+        ]);
+        
+        allCourses = coursesData;
+        filteredCourses = [...allCourses];
+        userProfile = profileData;
+        
+        // Update UI with loaded data
+        await updateDashboardStats();
+        await displayCategories();
+        displayCourses(filteredCourses);
+        
+        hideLoadingState();
+        console.log('Courses page initialized successfully');
+        
+    } catch (error) {
+        console.error('Failed to initialize courses page:', error);
+        showAlert('Failed to load courses data. Please refresh the page.', 'error');
+        hideLoadingState();
+    }
+}
+
+// Load all courses from Django backend
+async function loadAllCourses() {
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/courses/');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error('Error loading courses:', error);
+        return [];
+    }
+}
+
+// Load user profile and enrollment data
+async function loadUserProfile() {
+    if (!isAuthenticated()) return null;
+    
+    try {
+        const profile = await API.users.getProfile();
+        if (profile && Array.isArray(profile.enrollments)) {
+            enrolledCourseIds = profile.enrollments.map(e => e.course_id);
+        }
+        return profile;
+    } catch (error) {
+        console.error('Error loading user profile:', error);
+        return null;
+    }
+}
+
+// Update dashboard statistics
+async function updateDashboardStats() {
+    // Total courses count
+    const totalCoursesElement = document.getElementById('totalCoursesCount');
+    if (totalCoursesElement) {
+        totalCoursesElement.textContent = allCourses.length;
+        
+        // Calculate new courses this month (assuming created_at field)
+        const currentMonth = new Date().getMonth();
+        const currentYear = new Date().getFullYear();
+        const newCoursesCount = allCourses.filter(course => {
+            if (!course.created_at) return false;
+            const courseDate = new Date(course.created_at);
+            return courseDate.getMonth() === currentMonth && courseDate.getFullYear() === currentYear;
+        }).length;
+        
+        const newCoursesText = document.getElementById('newCoursesText');
+        if (newCoursesText) {
+            newCoursesText.textContent = `+${newCoursesCount} new this month`;
+        }
+    }
+    
+    // User enrollments count
+    const userEnrollmentsElement = document.getElementById('userEnrollmentsCount');
+    if (userEnrollmentsElement) {
+        userEnrollmentsElement.textContent = enrolledCourseIds.length;
+    }
+    
+    // Completion rate
+    const completionRateElement = document.getElementById('completionRate');
+    if (completionRateElement && userProfile && userProfile.enrollments) {
+        const completedCount = userProfile.enrollments.filter(e => e.completed).length;
+        const totalEnrolled = userProfile.enrollments.length;
+        const completionRate = totalEnrolled > 0 ? Math.round((completedCount / totalEnrolled) * 100) : 0;
+        completionRateElement.textContent = `${completionRate}%`;
+    }
+}
+
+// Load categories from Django backend
+async function loadCategories() {
+    try {
+        const response = await fetch('http://127.0.0.1:8000/api/categories/');
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+        return await response.json();
+    } catch (error) {
+        console.error('Error loading categories:', error);
+        return [];
+    }
+}
+
+// Display categories dynamically
+async function displayCategories() {
+    const categoriesGrid = document.getElementById('categoriesGrid');
+    if (!categoriesGrid) return;
+    
+    try {
+        // Show loading state
+        categoriesGrid.innerHTML = `
+            <div class="loading-placeholder" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                <p>Loading categories...</p>
+            </div>
+        `;
+        
+        // Load categories from backend
+        const categories = await loadCategories();
+        
+        if (!categories || categories.length === 0) {
+            categoriesGrid.innerHTML = `
+                <div class="no-categories-message" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                    <i class="fas fa-folder-open" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                    <h3>No categories found</h3>
+                    <p>Categories will appear here once added by administrators</p>
+                </div>
+            `;
+            return;
+        }
+        
+        // Clear loading state
+        categoriesGrid.innerHTML = '';
+        
+        // Count courses per category
+        const categoryStats = {};
+        allCourses.forEach(course => {
+            if (course.category && course.category.name) {
+                const categoryName = course.category.name;
+                categoryStats[categoryName] = (categoryStats[categoryName] || 0) + 1;
+            } else if (course.category && typeof course.category === 'string') {
+                categoryStats[course.category] = (categoryStats[course.category] || 0) + 1;
+            }
+        });
+        
+        // Create category cards dynamically
+        categories.forEach(category => {
+            const courseCount = categoryStats[category.name] || 0;
+            const categoryCard = createCategoryCard(category, courseCount);
+            categoriesGrid.appendChild(categoryCard);
+        });
+        
+        // Update category filter dropdown
+        updateCategoryFilterDropdown(categories);
+        
+    } catch (error) {
+        console.error('Error displaying categories:', error);
+        categoriesGrid.innerHTML = `
+            <div class="error-message" style="grid-column: 1 / -1; text-align: center; padding: 2rem; color: #dc3545;">
+                <i class="fas fa-exclamation-triangle" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3>Failed to load categories</h3>
+                <p>Please refresh the page or try again later</p>
+            </div>
+        `;
+    }
+}
+
+// Create a dynamic category card
+function createCategoryCard(category, courseCount) {
+    const card = document.createElement('div');
+    card.className = 'card';
+    
+    // Map category names to appropriate icons and colors
+    const categoryIcons = {
+        'Web Development': { icon: 'fab fa-html5', color: '#e34f26' },
+        'Data Science': { icon: 'fas fa-chart-bar', color: '#28a745' },
+        'Mobile Development': { icon: 'fas fa-mobile-alt', color: '#007bff' },
+        'Programming': { icon: 'fas fa-code', color: '#6f42c1' },
+        'Design': { icon: 'fas fa-palette', color: '#fd7e14' },
+        'Business': { icon: 'fas fa-briefcase', color: '#20c997' },
+        'Marketing': { icon: 'fas fa-bullhorn', color: '#e83e8c' },
+        'Photography': { icon: 'fas fa-camera', color: '#6c757d' },
+        'Music': { icon: 'fas fa-music', color: '#17a2b8' },
+        'Language': { icon: 'fas fa-language', color: '#ffc107' }
+    };
+    
+    const iconInfo = categoryIcons[category.name] || { icon: 'fas fa-folder', color: '#6c757d' };
+    
+    card.innerHTML = `
+        <div class="card-title">
+            <i class="${iconInfo.icon}" style="color: ${iconInfo.color}; margin-right: 10px;"></i>
+            ${category.name}
+        </div>
+        <div class="card-description">
+            ${category.description || 'Explore courses in this category'}
+        </div>
+        <div class="card-meta">
+            <span>${courseCount} Course${courseCount !== 1 ? 's' : ''}</span>
+            <a href="#" class="btn category-browse-btn" data-category-id="${category.id}" data-category-name="${category.name.toLowerCase().replace(/\s+/g, '-')}">Browse</a>
+        </div>
+    `;
+    
+    return card;
+}
+
+// Update category filter dropdown with dynamic categories
+function updateCategoryFilterDropdown(categories) {
+    const categoryFilter = document.getElementById('categoryFilter');
+    if (!categoryFilter) return;
+    
+    // Keep the "All Categories" option
+    const allCategoriesOption = categoryFilter.querySelector('option[value=""]');
+    categoryFilter.innerHTML = '';
+    
+    // Re-add "All Categories" option
+    if (allCategoriesOption) {
+        categoryFilter.appendChild(allCategoriesOption);
+    } else {
+        const defaultOption = document.createElement('option');
+        defaultOption.value = '';
+        defaultOption.textContent = 'All Categories';
+        categoryFilter.appendChild(defaultOption);
+    }
+    
+    // Add dynamic categories
+    categories.forEach(category => {
+        const option = document.createElement('option');
+        option.value = category.id;
+        option.textContent = category.name;
+        categoryFilter.appendChild(option);
+    });
+}
+
+// Update category statistics (legacy function for compatibility)
+async function updateCategoryStats() {
+    // This function is now handled by displayCategories()
+    // Keep it for backward compatibility but it will be replaced
+    console.log('Legacy updateCategoryStats called - now handled by displayCategories()');
+}
+
+// Display courses with enhanced card layout
+function displayCourses(courses) {
+    const featuredCoursesGrid = document.getElementById('featuredCoursesGrid');
+    if (!featuredCoursesGrid) return;
+    
+    featuredCoursesGrid.innerHTML = '';
+    
+    if (!courses || courses.length === 0) {
+        featuredCoursesGrid.innerHTML = `
+            <div class="no-courses-message" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                <i class="fas fa-search" style="font-size: 3rem; color: #ccc; margin-bottom: 1rem;"></i>
+                <h3>No courses found</h3>
+                <p>Try adjusting your search or filter criteria</p>
+            </div>
+        `;
+        return;
+    }
+    
+    courses.forEach(course => {
+        const card = createEnhancedCourseCard(course);
+        featuredCoursesGrid.appendChild(card);
+    });
+    
+    // Update search results summary
+    updateSearchResultsSummary(courses.length);
+}
+
+// Helper function to generate star rating HTML
+function generateStarRating(rating) {
+    const fullStars = Math.floor(rating);
+    const hasHalfStar = rating % 1 !== 0;
+    const emptyStars = 5 - fullStars - (hasHalfStar ? 1 : 0);
+    
+    let starsHtml = '';
+    
+    // Full stars
+    for (let i = 0; i < fullStars; i++) {
+        starsHtml += '<i class="fas fa-star"></i>';
+    }
+    
+    // Half star
+    if (hasHalfStar) {
+        starsHtml += '<i class="fas fa-star-half-alt"></i>';
+    }
+    
+    // Empty stars
+    for (let i = 0; i < emptyStars; i++) {
+        starsHtml += '<i class="far fa-star"></i>';
+    }
+    
+    return starsHtml;
+}
+
+// Create enhanced course card with all features
+function createEnhancedCourseCard(course) {
+    const isEnrolled = enrolledCourseIds.includes(course.id);
+    const card = document.createElement('div');
+    card.className = 'card course-card enhanced-course-card';
+    card.setAttribute('data-course-id', course.id);
+    card.setAttribute('data-category', course.category || 'general');
+    card.setAttribute('data-level', course.level || 'beginner');
+    
+    // Get enrollment data if enrolled
+    let enrollment = null;
+    let isCompleted = false;
+    let progressPercentage = 0; // will be recalculated from lessons if possible
+    
+    if (isEnrolled && userProfile && userProfile.enrollments) {
+        enrollment = userProfile.enrollments.find(e => e.course_id === course.id);
+        if (enrollment) {
+            isCompleted = enrollment.completed || false;
+            progressPercentage = enrollment.progress_percentage || 0;
+        }
+    }
+    
+    // Build progress HTML
+    let progressHtml = '';
+    if (isEnrolled && enrollment) {
+        if (isCompleted) {
+            progressHtml = `
+                <div class="course-completion-status completed">
+                    <div class="completion-badge">
+                        <i class="fas fa-check-circle"></i>
+                        <span>Completed</span>
+                    </div>
+                    <div class="completion-date">
+                        <small>Completed: ${formatDate(enrollment.completed_at || 'Recently')}</small>
+                    </div>
+                </div>
+            `;
+        } else {
+            progressHtml = `
+                <div class="course-progress-section">
+                    <div class="progress-info">
+                        <span class="progress-label">Progress</span>
+                        <span class="progress-percentage">${Math.round(progressPercentage)}%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: ${progressPercentage}%; background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);"></div>
+                    </div>
+                </div>
+            `;
+        }
+    }
+    
+    card.innerHTML = `
+        <div class="enhanced-card-container ${isCompleted ? 'completed-course' : (isEnrolled ? 'enrolled-course' : '')}" id="course-card-${course.id}">
+            <!-- Course Thumbnail/Image -->
+            <div class="course-thumbnail">
+                <div class="course-image-placeholder">
+                    <i class="fas fa-graduation-cap" style="font-size: 2.5rem; color: #667eea;"></i>
+                </div>
+                <div class="course-badges">
+                    ${course.featured ? '<span class="badge badge-featured"><i class="fas fa-star"></i> Featured</span>' : ''}
+                    ${isNewCourse(course) ? '<span class="badge badge-new">New</span>' : ''}
+                    ${isCompleted ? '<span class="badge badge-completed"><i class="fas fa-check-circle"></i> Completed</span>' : ''}
+                    ${isEnrolled && !isCompleted ? '<span class="badge badge-enrolled">Enrolled</span>' : ''}
+                </div>
+                <div class="course-overlay">
+                    <button class="preview-btn" data-course-id="${course.id}" title="Preview Course">
+                        <i class="fas fa-play"></i> Preview
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Course Content -->
+            <div class="enhanced-card-content">
+                <div class="course-header">
+                    <div class="course-title-section">
+                        <h3 class="course-title">${course.name}</h3>
+                        <div class="course-level">
+                            <span class="level-badge level-${course.level || 'beginner'}">${(course.level || 'beginner').toUpperCase()}</span>
+                        </div>
+                    </div>
+                    <div class="course-rating">
+                        <div class="stars">
+                            ${generateStarRating(course.rating || 4.5)}
+                        </div>
+                        <span class="rating-text">${course.rating || '4.5'}</span>
+                    </div>
+                </div>
+                
+                <div class="course-description">
+                    <p>${course.description || 'Enhance your skills with this comprehensive course designed for learners at all levels.'}</p>
+                </div>
+                
+                <!-- Progress or Completion Status -->
+                ${progressHtml}
+                
+                <!-- Course Stats -->
+                <div class="course-stats-enhanced">
+                    <div class="stat-item">
+                        <i class="fas fa-users"></i>
+                        <span>${formatNumber(course.students_count || 0)} students</span>
+                    </div>
+                    <div class="stat-item">
+                        <i class="fas fa-clock"></i>
+                        <span>${course.duration || 'Self-paced'}</span>
+                    </div>
+                    <div class="stat-item price-stat">
+                        ${course.price ? `<i class="fas fa-tag"></i><span>$${course.price}</span>` : '<span class="free-badge"><i class="fas fa-gift"></i>FREE</span>'}
+                    </div>
+                </div>
+                
+                <!-- Course Meta Info -->
+                <div class="course-meta-info">
+                    ${course.instructor ? `<div class="instructor-info"><i class="fas fa-chalkboard-teacher"></i><span>by ${course.instructor}</span></div>` : ''}
+                    ${course.created_at ? `<div class="creation-date"><i class="fas fa-calendar-plus"></i><small>${formatDate(course.created_at)}</small></div>` : ''}
+                </div>
+            </div>
+            
+            <!-- Enhanced Action Buttons -->
+            <div class="enhanced-course-actions">
+                ${isCompleted 
+                    ? `<div class="completed-actions">
+                        <button class="btn btn-completed" disabled>
+                            <i class="fas fa-trophy"></i> Completed
+                        </button>
+                        <a href="lessons.html?course=${course.id}" class="btn btn-outline">
+                            <i class="fas fa-eye"></i> Review
+                        </a>
+                        <div class="download-dropdown">
+                            <button class="btn-download btn-outline" data-course-id="${course.id}" title="Download Options">
+                                <i class="fas fa-download"></i>
+                            </button>
+                            <div class="download-dropdown-content">
+                                <a href="#" onclick="downloadCourseAsPDF(${course.id})"><i class="fas fa-file-pdf"></i> Course PDF</a>
+                                <a href="#" onclick="showOfflineContent(${course.id})"><i class="fas fa-eye"></i> View Offline</a>
+                            </div>
+                        </div>
+                       </div>`
+                    : isEnrolled 
+                        ? `<div class="enrolled-actions">
+                            <a href="lessons.html?course=${course.id}" class="btn btn-primary">
+                                <i class="fas fa-play"></i> ${progressPercentage > 0 ? 'Continue' : 'Start Course'}
+                            </a>
+                            <div class="download-dropdown">
+                                <button class="btn-download btn-outline" data-course-id="${course.id}" title="Download Options">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                                <div class="download-dropdown-content">
+                                    <a href="#" onclick="downloadCourseAsPDF(${course.id})"><i class="fas fa-file-pdf"></i> Course PDF</a>
+                                    <a href="#" onclick="showOfflineContent(${course.id})"><i class="fas fa-eye"></i> View Offline</a>
+                                </div>
+                            </div>
+                           </div>`
+                        : `<div class="enrollment-actions">
+                            <button class="btn btn-primary enroll-btn" data-course-id="${course.id}">
+                                <i class="fas fa-plus"></i> Enroll Now
+                            </button>
+                            <button class="btn btn-outline btn-preview" data-course-id="${course.id}" title="Preview Course">
+                                <i class="fas fa-eye"></i> Preview
+                            </button>
+                           </div>`
+                }
+            </div>
+        </div>
+    `;
+    
+    // After rendering, recalc progress from lessons for enrolled users
+    if (isEnrolled) {
+        computeCourseProgressFromLessons(course.id).then(pct => {
+            const root = card.querySelector(`#course-card-${course.id}`);
+            if (!root) return;
+            const pctEl = root.querySelector('.progress-percentage');
+            const fill = root.querySelector('.progress-fill');
+            if (pctEl) pctEl.textContent = `${Math.round(pct)}%`;
+            if (fill) fill.style.width = `${pct}%`;
+        }).catch(()=>{});
+    }
+    return card;
+}
+
+// Setup all event listeners
+function setupEventListeners() {
+    // Search functionality
+    const searchInput = document.getElementById('courseSearch');
+    const searchButton = document.getElementById('searchButton');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', handleSearch);
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                handleSearch();
+            }
+        });
+    }
+    
+    if (searchButton) {
+        searchButton.addEventListener('click', handleSearch);
+    }
+    
+    // Filter functionality
+    const levelFilter = document.getElementById('levelFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const sortFilter = document.getElementById('sortFilter');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    
+    if (levelFilter) levelFilter.addEventListener('change', applyFilters);
+    if (categoryFilter) categoryFilter.addEventListener('change', applyFilters);
+    if (sortFilter) sortFilter.addEventListener('change', applyFilters);
+    if (clearFiltersBtn) clearFiltersBtn.addEventListener('click', clearAllFilters);
+    
+    // Category browse buttons (using event delegation for dynamic content)
+    document.addEventListener('click', function(e) {
+        if (e.target.classList.contains('category-browse-btn')) {
+            e.preventDefault();
+            const categoryId = e.target.getAttribute('data-category-id');
+            const categoryName = e.target.getAttribute('data-category-name');
+            filterByCategoryId(categoryId, categoryName);
+        }
+    });
+    
+    // Dynamic event delegation for course actions
+    document.addEventListener('click', handleCourseActions);
+}
+
+// Handle search functionality
+function handleSearch() {
+    const searchTerm = document.getElementById('courseSearch').value.toLowerCase().trim();
+    
+    if (searchTerm === '') {
+        filteredCourses = [...allCourses];
+    } else {
+        filteredCourses = allCourses.filter(course => {
+            return (
+                course.name.toLowerCase().includes(searchTerm) ||
+                (course.description && course.description.toLowerCase().includes(searchTerm)) ||
+                (course.instructor && course.instructor.toLowerCase().includes(searchTerm)) ||
+                (course.category && course.category.toLowerCase().includes(searchTerm))
+            );
+        });
+    }
+    
+    applyFilters();
+}
+
+// Apply all active filters
+function applyFilters() {
+    const levelFilter = document.getElementById('levelFilter').value;
+    const categoryFilter = document.getElementById('categoryFilter').value;
+    const sortFilter = document.getElementById('sortFilter').value;
+    
+    let filtered = [...filteredCourses];
+    
+    // Apply level filter
+    if (levelFilter) {
+        filtered = filtered.filter(course => (course.level || 'beginner') === levelFilter);
+    }
+    
+    // Apply category filter
+    if (categoryFilter) {
+        filtered = filtered.filter(course => {
+            if (course.category && typeof course.category === 'object') {
+                return course.category.id == categoryFilter;
+            } else if (course.category && typeof course.category === 'string') {
+                return course.category === categoryFilter;
+            }
+            return false;
+        });
+    }
+    
+    // Apply sorting
+    if (sortFilter) {
+        filtered = sortCourses(filtered, sortFilter);
+    }
+    
+    displayCourses(filtered);
+}
+
+// Sort courses based on selected criteria
+function sortCourses(courses, sortBy) {
+    const sorted = [...courses];
+    
+    switch (sortBy) {
+        case 'newest':
+            return sorted.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+        case 'oldest':
+            return sorted.sort((a, b) => new Date(a.created_at || 0) - new Date(b.created_at || 0));
+        case 'rating':
+            return sorted.sort((a, b) => (b.rating || 0) - (a.rating || 0));
+        case 'popular':
+            return sorted.sort((a, b) => (b.students_count || 0) - (a.students_count || 0));
+        default:
+            return sorted;
+    }
+}
+
+// Clear all filters
+function clearAllFilters() {
+    document.getElementById('courseSearch').value = '';
+    document.getElementById('levelFilter').value = '';
+    document.getElementById('categoryFilter').value = '';
+    document.getElementById('sortFilter').value = '';
+    
+    filteredCourses = [...allCourses];
+    displayCourses(filteredCourses);
+    hideSearchResultsSummary();
+}
+
+// Filter by specific category (legacy function for backward compatibility)
+function filterByCategory(category) {
+    document.getElementById('categoryFilter').value = category;
+    applyFilters();
+    
+    // Scroll to courses section
+    document.getElementById('featuredCoursesGrid').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+// Filter by category ID (new function for dynamic categories)
+function filterByCategoryId(categoryId, categoryName) {
+    // Update the category filter dropdown if it exists
+    const categoryFilter = document.getElementById('categoryFilter');
+    if (categoryFilter) {
+        // Try to find the option with matching value
+        const option = Array.from(categoryFilter.options).find(opt => 
+            opt.value === categoryId || opt.value === categoryName
+        );
+        if (option) {
+            categoryFilter.value = option.value;
+        }
+    }
+    
+    // Apply custom filter for courses with this category ID
+    filteredCourses = allCourses.filter(course => {
+        if (course.category && typeof course.category === 'object') {
+            return course.category.id == categoryId;
+        } else if (course.category && typeof course.category === 'string') {
+            return course.category === categoryName || course.category.toLowerCase() === categoryName.toLowerCase();
+        }
+        return false;
+    });
+    
+    displayCourses(filteredCourses);
+    
+    // Scroll to courses section
+    document.getElementById('featuredCoursesGrid').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+}
+
+// Handle course action buttons (enroll, preview, etc.)
+async function handleCourseActions(event) {
+    const target = event.target.closest('button');
+    if (!target) return;
+    
+    const courseId = target.getAttribute('data-course-id');
+    if (!courseId) return;
+    
+    if (target.classList.contains('enroll-btn')) {
+        event.preventDefault();
+        await handleCourseEnrollment(courseId, target);
+    } else if (target.classList.contains('btn-preview')) {
+        event.preventDefault();
+        handleCoursePreview(courseId);
+    }
+}
+
+// Handle course enrollment with comprehensive error handling
+async function handleCourseEnrollment(courseId, buttonElement) {
+    if (!isAuthenticated()) {
+        showAlert('Please login to enroll in courses.', 'warning');
+        setTimeout(() => {
+            window.location.href = 'login.html';
+        }, 1500);
+        return;
+    }
+    
+    // Show loading state
+    const originalText = buttonElement.innerHTML;
+    buttonElement.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enrolling...';
+    buttonElement.disabled = true;
+    
+    try {
+        const token = getAuthToken();
+        const headers = {
+            'Content-Type': 'application/json',
+            ...(token && { 'Authorization': `Token ${token}` })
+        };
+        
+        const response = await fetch(`http://127.0.0.1:8000/api/courses/${courseId}/enroll/`, {
+            method: 'POST',
+            headers: headers
+        });
+        
+        if (response.status === 401) {
+            showAlert('Your session has expired. Please login again.', 'error');
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 1500);
+            return;
+        }
+        
+        const result = await response.json();
+        
+        if (response.ok) {
+            showAlert('Successfully enrolled in course!', 'success');
+            
+            // Update button state
+            buttonElement.innerHTML = '<i class="fas fa-check"></i> Enrolled';
+            buttonElement.classList.remove('enroll-btn');
+            buttonElement.classList.add('btn-enrolled');
+            
+            // Add continue button
+            const continueBtn = document.createElement('a');
+            continueBtn.href = `lessons.html?course=${courseId}`;
+            continueBtn.className = 'btn btn-continue';
+            continueBtn.innerHTML = 'Continue';
+            buttonElement.parentNode.appendChild(continueBtn);
+            
+            // Update enrolled courses list
+            enrolledCourseIds.push(parseInt(courseId));
+            await updateDashboardStats();
+            
+        } else {
+            showAlert(result.message || 'Failed to enroll in course.', 'error');
+            buttonElement.innerHTML = originalText;
+            buttonElement.disabled = false;
+        }
+        
+    } catch (error) {
+        console.error('Enrollment error:', error);
+        showAlert('Failed to enroll. Please try again.', 'error');
+        buttonElement.innerHTML = originalText;
+        buttonElement.disabled = false;
+    }
+}
+
+// Handle course preview
+function handleCoursePreview(courseId) {
+    const course = allCourses.find(c => c.id == courseId);
+    if (!course) return;
+    
+    // Create and show preview modal (you can expand this)
+    showAlert(`Preview for "${course.name}"\n\n${course.description}\n\nDuration: ${course.duration || 'Self-paced'}\nLevel: ${course.level || 'Beginner'}`, 'info');
+}
+
+// Utility functions
+function isNewCourse(course) {
+    if (!course.created_at) return false;
+    const courseDate = new Date(course.created_at);
+    const thirtyDaysAgo = new Date();
+    thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+    return courseDate > thirtyDaysAgo;
+}
+
+function formatNumber(num) {
+    if (num >= 1000) {
+        return (num / 1000).toFixed(1) + 'K';
+    }
+    return num.toString();
+}
+
+function formatDate(dateString) {
+    const date = new Date(dateString);
+    return date.toLocaleDateString('en-US', {
+        year: 'numeric',
+        month: 'short',
+        day: 'numeric'
+    });
+}
+
+// Helpers to compute progress by lessons
+function getLessonProgressMap(){
+    try { return JSON.parse(localStorage.getItem('lessonProgress') || '{}'); } catch { return {}; }
+}
+async function fetchLessonsByCourse(courseId){
+    try{
+        const token = getAuthToken();
+        const headers = { 'Content-Type': 'application/json', ...(token && { 'Authorization': `Token ${token}` }) };
+        const resp = await fetch(`http://127.0.0.1:8000/api/lessons/?course=${courseId}`, { headers });
+        return resp.ok ? await resp.json() : [];
+    }catch{ return []; }
+}
+async function computeCourseProgressFromLessons(courseId){
+    const lessons = await fetchLessonsByCourse(courseId);
+    if (!lessons || lessons.length === 0) return 0;
+    const lp = getLessonProgressMap();
+    const completed = lessons.filter(l => lp[String(l.id ?? l.lesson_id ?? l.pk)]?.completed).length;
+    return Math.round((completed / lessons.length) * 100);
+}
+
+function showLoadingState() {
+    const featuredGrid = document.getElementById('featuredCoursesGrid');
+    if (featuredGrid) {
+        featuredGrid.innerHTML = `
+            <div class="loading-placeholder" style="grid-column: 1 / -1; text-align: center; padding: 2rem;">
+                <i class="fas fa-spinner fa-spin" style="font-size: 2em; color: #667eea;"></i>
+                <p>Loading courses...</p>
+            </div>
+        `;
+    }
+}
+
+function hideLoadingState() {
+    // Loading state is automatically hidden when courses are displayed
+}
+
+function updateSearchResultsSummary(count) {
+    const summaryElement = document.getElementById('searchResultsSummary');
+    const resultsCountElement = document.getElementById('resultsCount');
+    
+    if (summaryElement && resultsCountElement) {
+        resultsCountElement.textContent = count;
+        summaryElement.style.display = count !== allCourses.length ? 'block' : 'none';
+    }
+}
+
+function hideSearchResultsSummary() {
+    const summaryElement = document.getElementById('searchResultsSummary');
+    if (summaryElement) {
+        summaryElement.style.display = 'none';
+    }
+}
+
+function showAlert(message, type = 'info') {
+    // Enhanced alert system (you can replace with custom modal)
+    const alertTypes = {
+        'success': '✅',
+        'error': '❌',
+        'warning': '⚠️',
+        'info': 'ℹ️'
+    };
+    
+    alert(`${alertTypes[type] || alertTypes.info} ${message}`);
+}
+
+// User interface management (inherited from index.html pattern)
+function updateUserInterface() {
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (isAuthenticated()) {
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const username = userData.username || userData.email || 'User';
+        
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="my-learning.html">My Learning</a>
+                <a href="settings.html">Settings</a>
+                <a href="#" onclick="logout()">Logout</a>
+            `;
+        }
+        
+        const userBtn = document.getElementById('userBtn');
+        if (userBtn) {
+            userBtn.innerHTML = `<i class="fas fa-user"></i> ${username.substring(0, 10)}`;
+        }
+    } else {
+        if (userDropdown) {
+            userDropdown.innerHTML = `
+                <a href="login.html">Login</a>
+                <a href="register.html">Register</a>
+            `;
+        }
+    }
+}
+
+// Enhanced logout function
+async function logout() {
+    if (confirm('Are you sure you want to logout?')) {
+        try {
+            await API.auth.logout();
+        } catch (error) {
+            console.error('Logout error:', error);
+        }
+        
+        localStorage.clear();
+        updateUserInterface();
+        showAlert('Logged out successfully!', 'success');
+        
+        setTimeout(() => {
+            window.location.href = 'index.html';
+        }, 1500);
+    }
+}
+
+// Make functions available globally
+window.logout = logout;
+
+// Global download functions
+window.showOfflineContent = showOfflineContent;
+
+// Note: downloadCourse is now defined in download-service.js
+
+// Show offline content for a course
+function showOfflineContent(courseId) {
+    if (!downloadService) {
+        showAlert('Download service not available', 'error');
+        return;
+    }
+    
+    downloadService.offlineStorage.getCourse(courseId)
+        .then(offlineData => {
+            if (offlineData) {
+                showOfflineCourseModal(offlineData);
+            } else {
+                showAlert('This course is not downloaded for offline viewing', 'info');
+            }
+        })
+        .catch(error => {
+            console.error('Error loading offline content:', error);
+            showAlert('Error loading offline content', 'error');
+        });
+}
+
+// Show offline course modal
+function showOfflineCourseModal(courseData) {
+    const modal = document.createElement('div');
+    modal.className = 'download-options-modal';
+    modal.innerHTML = `
+        <div class="modal-backdrop" onclick="closeOfflineCourseModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Offline Course - ${courseData.metadata.name}</h3>
+                <button class="close-btn" onclick="closeOfflineCourseModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="course-info">
+                    <p><strong>Course:</strong> ${courseData.metadata.name}</p>
+                    <p><strong>Lessons:</strong> ${courseData.lessons?.length || 0} lessons</p>
+                    <p><strong>Downloaded:</strong> ${new Date(courseData.downloadedAt).toLocaleDateString()}</p>
+                    <p><strong>Size:</strong> ${courseData.totalSize ? formatBytes(courseData.totalSize) : 'Unknown'}</p>
+                </div>
+                <div class="offline-lessons">
+                    <h4>Available Lessons:</h4>
+                    <div class="lesson-list-offline">
+                        ${courseData.lessons?.map(lesson => `
+                            <div class="offline-lesson-item">
+                                <i class="fas fa-play-circle"></i>
+                                <span>${lesson.title}</span>
+                            </div>
+                        `).join('') || '<p>No lessons available</p>'}
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" onclick="deleteOfflineCourse(${courseData.courseId})">Delete Download</button>
+                <button class="btn btn-primary" onclick="closeOfflineCourseModal()">Close</button>
+            </div>
+        </div>
+    `;
+    
+    document.body.appendChild(modal);
+    
+    window.closeOfflineCourseModal = () => {
+        document.body.removeChild(modal);
+        delete window.closeOfflineCourseModal;
+    };
+}
+
+// Delete offline course
+function deleteOfflineCourse(courseId) {
+    if (confirm('Are you sure you want to delete this downloaded course?')) {
+        downloadService.deleteDownloadedCourse(courseId)
+            .then(() => {
+                showAlert('Downloaded course deleted successfully', 'success');
+                closeOfflineCourseModal();
+            })
+            .catch(error => {
+                console.error('Error deleting offline course:', error);
+                showAlert('Error deleting downloaded course', 'error');
+            });
+    }
+}
+
+// Format bytes helper function
+function formatBytes(bytes) {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+}
+
+</script>
+<script src="js/file-download-service.js"></script>
+</body>
+</html>
